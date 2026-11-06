@@ -983,6 +983,7 @@ ul[role="list"] {
 .panel {
   display: flex;
   flex-direction: column;
+  min-width: 0; /* lets the tools carousel scroll inside the box */
   padding: clamp(var(--space-3), 4vw, var(--space-4));
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
@@ -1026,7 +1027,7 @@ ul[role="list"] {
 .panel--ink .panel__title { color: var(--color-feature-text); }
 .panel--ink p:last-child { max-width: 36ch; opacity: 0.8; }
 
-/* Icons sit in equal tiles so different logo shapes line up */
+/* Icons sit in equal tiles, each drawn at the same size */
 .icon-row {
   display: flex;
   flex-wrap: wrap;
@@ -1038,6 +1039,7 @@ ul[role="list"] {
 
 .icon-row li {
   display: grid;
+  flex: none;
   place-items: center;
   width: 64px;
   height: 64px;
@@ -1049,6 +1051,55 @@ ul[role="list"] {
   width: 40px;
   height: 40px;
   object-fit: contain;
+}
+
+/* Outline icons (hobbies) */
+.icon-row--line li { color: var(--color-ink); }
+
+.icon-row--line svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* Tools: a running carousel. Two copies of the list slide left forever;
+   it pauses on hover and stays still for visitors who prefer less motion. */
+.marquee {
+  display: flex;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee__track {
+  flex-wrap: nowrap;
+  margin-top: 0;
+  padding-top: 0;
+  animation: marquee 22s linear infinite;
+}
+
+.marquee:hover .marquee__track { animation-play-state: paused; }
+
+@keyframes marquee {
+  to { transform: translateX(calc(-100% - var(--space-1))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee__track { flex-wrap: wrap; animation: none; }
+  .marquee__track[aria-hidden="true"] { display: none; }
+}
+
+/* Visually hidden text that screen readers still read */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* Facts read like the stats row on Home: big value, small label */

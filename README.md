@@ -41,6 +41,11 @@ Tips:
 
 Each page is one `index.html` file. Find the sentence and edit it. The header and footer are repeated in every page, so a change there goes in every file.
 
+## About page icons
+
+- Tool logos live in `images/shared/icons/` as 160×160 squares, so they all show at the same size. The tools row is a running carousel with two copies of the list in `about/index.html`. Add a new tool to both.
+- Hobby icons are simple outline SVGs written into `about/index.html`. They follow light and dark mode on their own.
+
 ## Add a certificate or course
 
 In `about/index.html`, copy one `<li class="course">` block and edit it. To give it a "View certificate" button, put the image in `images/about/certificates/` and point `data-cert` to it.
