@@ -29,7 +29,8 @@
   --color-overlay: rgba(20, 20, 20, 0.6); /* pop-up backdrop */
 
   /* Type */
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;     /* body text */
+  --font-heading: "Poppins", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; /* headings */
   --text-xs: 0.8125rem;   /* 13px */
   --text-sm: 0.9375rem;   /* 15px */
   --text-md: 1.0625rem;   /* 17px */
@@ -117,18 +118,43 @@ body {
   overflow-x: hidden;
 }
 
+/* Headings use Poppins. Other big display text joins the same list. */
+h1,
+h2,
+h3,
+h4,
+.site-header__name,
+.stats__value,
+.touchpoints__name,
+.values strong,
+.course__name,
+.case-nav__title {
+  font-family: var(--font-heading);
+}
+
 h1,
 h2,
 h3,
 h4 {
   color: var(--color-ink);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   font-weight: 600;
   text-wrap: balance;
 }
 
-h1 { font-size: var(--text-2xl); letter-spacing: -0.035em; }
+h1 { font-size: var(--text-2xl); letter-spacing: -0.02em; }
+
+/* Bold text uses the 600 weight we load. Without this the browser asks for
+   700, which isn't loaded, and fakes a heavier "bold" that looks off. */
+strong,
+b {
+  font-weight: 600;
+}
+
+h1 strong, h2 strong, h3 strong, h4 strong {
+  font-weight: inherit;
+}
 h2 { font-size: var(--text-xl); }
 h3 { font-size: var(--text-lg); }
 h4 { font-size: var(--text-md); }
@@ -465,6 +491,7 @@ ul[role="list"] {
 }
 
 .hero__title {
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
   text-wrap: wrap;
 }
 
@@ -500,7 +527,7 @@ ul[role="list"] {
   .hero__slot { display: block; }
 
   .hero {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 7fr 5fr;
     gap: var(--space-8);
     min-height: min(640px, 78vh);
   }
@@ -618,7 +645,7 @@ ul[role="list"] {
   max-width: 12ch;
   color: var(--color-on-ink);
   font-size: var(--text-2xl);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
 }
 
 .touchpoints__link {

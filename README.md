@@ -59,7 +59,7 @@ At the top of `css/styles.css`:
 | `--color-surface` | #F2F2F2 | Cards and soft sections |
 | `--color-bg` | #FFFFFF | Page background |
 
-The font is Inter, loaded from Google Fonts. Dark mode values sit right below the light ones.
+Headings use Poppins (`--font-heading`) and body text uses Inter (`--font-sans`), both loaded from Google Fonts. Bold text uses weight 600, the heaviest weight loaded, so add a weight to the Google Fonts link before using a new one. Dark mode values sit right below the light ones.
 
 ## Preview on your computer
 
