@@ -4,6 +4,7 @@
    2. Fade-up on scroll
    3. Videos play only while on screen
    4. Certificate pop-up
+   5. Sort projects (Work page)
    ========================================================================== */
 
 (function () {
@@ -103,6 +104,30 @@
     // A click on the backdrop lands on the dialog element itself
     dialog.addEventListener("click", function (event) {
       if (event.target === dialog) dialog.close();
+    });
+  }
+  /* 5. Sort projects (Work page)
+     Each project <li> has data-date="YYYY-MM". Latest is the default order. */
+  var sortList = document.querySelector("[data-sort-list]");
+  var sortButtons = document.querySelectorAll("[data-sort-order]");
+
+  if (sortList && sortButtons.length) {
+    sortButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var order = button.getAttribute("data-sort-order");
+        var items = Array.prototype.slice.call(sortList.children);
+
+        items.sort(function (a, b) {
+          var da = a.getAttribute("data-date");
+          var db = b.getAttribute("data-date");
+          return order === "oldest" ? da.localeCompare(db) : db.localeCompare(da);
+        });
+        items.forEach(function (item) { sortList.appendChild(item); });
+
+        sortButtons.forEach(function (other) {
+          other.setAttribute("aria-pressed", other === button ? "true" : "false");
+        });
+      });
     });
   }
 })();

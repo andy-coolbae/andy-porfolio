@@ -9,8 +9,8 @@
   <meta property="og:description" content="About Andy Nguyen: graphic designer with 8 years of in-house experience in UI and digital visuals.">
   <link rel="icon" href="/images/shared/favicon.svg" type="image/svg+xml">
 
-  <!-- Remember the visitor's light/dark choice before the page paints -->
-  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <!-- Before the page paints: mark that scripts run (for fade-ups) and restore light/dark choice -->
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 
   <!-- Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,7 +49,7 @@
   <!-- ===== Page content ===== -->
   <main id="main">
     <!-- ===== Intro ===== -->
-    <section class="container about-intro">
+    <section class="container about-intro reveal">
       <p class="eyebrow">About</p>
       <h1>Hello, I'm Andy Nguyen.</h1>
       <p>With 8 years of in-house experience, focused on UI and digital visuals, I enjoy turning ideas into thoughtful, practical work, from company websites to campaign, social and event materials. Working closely with the marketing team, I value clear communication, open feedback, and delivering on time.</p>
@@ -172,7 +172,7 @@
         <h2 id="experience-title">Experience</h2>
       </div>
       <ul class="experience" role="list">
-        <li class="job">
+        <li class="job reveal">
           <img class="job__logo" src="/images/shared/icons/logo-gridly.jpg" alt="Gridly logo" width="200" height="200" loading="lazy" decoding="async">
           <div>
             <div class="job__head">
@@ -185,7 +185,7 @@
             <p>Leads the design and visual direction for the company website, shaping its interface and visual language. Builds out brand visuals across digital, print, and event touchpoints. Partnering with marketing to turn business needs into clear and creative design solutions.</p>
           </div>
         </li>
-        <li class="job">
+        <li class="job reveal">
           <img class="job__logo" src="/images/shared/icons/logo-sibai.jpg" alt="SIBAI logo" width="200" height="200" loading="lazy" decoding="async">
           <div>
             <div class="job__head">
@@ -198,7 +198,7 @@
             <p>Redesign website interface and logo for SIBAI Vietnam, including color system, visual assets, and marketing materials like brochures and social posts.</p>
           </div>
         </li>
-        <li class="job">
+        <li class="job reveal">
           <img class="job__logo" src="/images/shared/icons/logo-nimbus9.jpg" alt="Nimbus9 logo" width="200" height="200" loading="lazy" decoding="async">
           <div>
             <div class="job__head">

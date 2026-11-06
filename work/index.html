@@ -9,8 +9,8 @@
   <meta property="og:description" content="All projects by Andy Nguyen: websites, visual identity, events and product campaigns.">
   <link rel="icon" href="/images/shared/favicon.svg" type="image/svg+xml">
 
-  <!-- Remember the visitor's light/dark choice before the page paints -->
-  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <!-- Before the page paints: mark that scripts run (for fade-ups) and restore light/dark choice -->
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 
   <!-- Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,106 +48,113 @@
 
   <!-- ===== Page content ===== -->
   <main id="main">
-    <section class="container page-intro">
+    <section class="container page-intro page-intro--split reveal">
       <h1>All Projects</h1>
+
+      <!-- Sort: Latest is the default. The order comes from data-date on each project below. -->
+      <div class="sort" role="group" aria-label="Sort projects">
+        <span class="sort__label">Sort by</span>
+        <button class="sort__btn" type="button" data-sort-order="latest" aria-pressed="true">Latest</button>
+        <button class="sort__btn" type="button" data-sort-order="oldest" aria-pressed="false">Oldest</button>
+      </div>
     </section>
 
     <section class="container" aria-label="Projects">
-      <ul class="work-list" role="list">
-        <li>
-          <a class="work-row" href="/work/gridly-website/">
-            <div class="work-row__media">
-              <img src="/images/gridly-website/00-cover.jpg" alt="Gridly website hero on a laptop-style frame with the mascot and customer logos" width="2400" height="1737" loading="lazy" decoding="async">
-            </div>
-            <div>
-              <h2 class="work-row__title">Gridly Website</h2>
-              <p class="work-row__meta">
-                <span>Website / UI</span>
-                <span>2026</span>
-                <span>Graphic Designer</span>
-              </p>
-            </div>
-            <span class="btn btn--secondary btn--small">View</span>
-          </a>
-        </li>
-        <li>
-          <a class="work-row" href="/work/digital-identity/">
-            <div class="work-row__media">
-              <img src="/images/digital-identity/00-cover.jpg" alt="Gridly campaign visuals featuring the mascot on three stacked cards" width="2400" height="1737" loading="lazy" decoding="async">
-            </div>
-            <div>
-              <h2 class="work-row__title">Digital Identity</h2>
-              <p class="work-row__meta">
-                <span>Visual Design</span>
-                <span>2026</span>
-                <span>Graphic Designer</span>
-              </p>
-            </div>
-            <span class="btn btn--secondary btn--small">View</span>
-          </a>
-        </li>
-        <li>
-          <a class="work-row" href="/work/events/">
-            <div class="work-row__media">
-              <img src="/images/brand-merch-event/00-cover.jpg" alt="Gridly trade show booth with the mascot, customer logos and a branded counter" width="1762" height="1321" loading="lazy" decoding="async">
-            </div>
-            <div>
-              <h2 class="work-row__title">Brand Merch &amp; Event</h2>
-              <p class="work-row__meta">
-                <span>Event / POSM</span>
-                <span>2026</span>
-                <span>Graphic Designer</span>
-              </p>
-            </div>
-            <span class="btn btn--secondary btn--small">View</span>
-          </a>
-        </li>
-        <li>
-          <a class="work-row" href="/work/n9-product-launch/">
-            <div class="work-row__media">
-              <img src="/images/n9-product-visual/00-cover.jpg" alt="Nimbus9 phone case key visual on a dark background" width="2400" height="1737" loading="lazy" decoding="async">
-            </div>
-            <div>
-              <h2 class="work-row__title">N9 Product Visual</h2>
-              <p class="work-row__meta">
-                <span>Product Campaign</span>
-                <span>2021</span>
-                <span>Graphic Designer</span>
-              </p>
-            </div>
-            <span class="btn btn--secondary btn--small">View</span>
-          </a>
-        </li>
-        <li>
-          <a class="work-row" href="/work/freelance-landing/">
-            <div class="work-row__media">
-              <img src="/images/freelance-landing-pages/00-cover.jpg" alt="SIBAI Vietnam landing page hero over an ocean background" width="2400" height="1737" loading="lazy" decoding="async">
-            </div>
-            <div>
-              <h2 class="work-row__title">Freelance Landing Pages</h2>
-              <p class="work-row__meta">
-                <span>Website / UI</span>
-                <span>2021</span>
-                <span>Graphic Designer</span>
-              </p>
-            </div>
-            <span class="btn btn--secondary btn--small">View</span>
-          </a>
-        </li>
-        <li>
+      <ul class="work-list" role="list" data-sort-list>
+        <li class="reveal" data-date="2026-11">
           <a class="work-row" href="/work/vibe-coding-gridly/">
             <div class="work-row__media">
               <img src="/images/ai-vibe-coding/00-cover.jpg" alt="Rebuilt Gridly homepage shown in a browser frame on a soft gradient" width="2400" height="1737" loading="lazy" decoding="async">
             </div>
-            <div>
+            <div class="work-row__info">
+              <span class="tag">AI</span>
               <h2 class="work-row__title">AI Vibe Coding</h2>
-              <p class="work-row__meta">
-                <span>AI</span>
-                <span>2026</span>
-                <span>Graphic Designer</span>
-              </p>
+              <p class="work-row__role">Graphic Designer</p>
             </div>
-            <span class="btn btn--secondary btn--small">View</span>
+            <div class="work-row__side">
+              <span class="work-row__year">2026</span>
+              <span class="btn btn--secondary btn--small">View</span>
+            </div>
+          </a>
+        </li>
+        <li class="reveal" data-date="2026-10">
+          <a class="work-row" href="/work/gridly-website/">
+            <div class="work-row__media">
+              <img src="/images/gridly-website/00-cover.jpg" alt="Gridly website hero on a laptop-style frame with the mascot and customer logos" width="2400" height="1737" loading="lazy" decoding="async">
+            </div>
+            <div class="work-row__info">
+              <span class="tag">Website / UI</span>
+              <h2 class="work-row__title">Gridly Website</h2>
+              <p class="work-row__role">Graphic Designer</p>
+            </div>
+            <div class="work-row__side">
+              <span class="work-row__year">2022–2026</span>
+              <span class="btn btn--secondary btn--small">View</span>
+            </div>
+          </a>
+        </li>
+        <li class="reveal" data-date="2026-09">
+          <a class="work-row" href="/work/digital-identity/">
+            <div class="work-row__media">
+              <img src="/images/digital-identity/00-cover.jpg" alt="Gridly campaign visuals featuring the mascot on three stacked cards" width="2400" height="1737" loading="lazy" decoding="async">
+            </div>
+            <div class="work-row__info">
+              <span class="tag">Visual Design</span>
+              <h2 class="work-row__title">Digital Identity</h2>
+              <p class="work-row__role">Graphic Designer</p>
+            </div>
+            <div class="work-row__side">
+              <span class="work-row__year">2022–2026</span>
+              <span class="btn btn--secondary btn--small">View</span>
+            </div>
+          </a>
+        </li>
+        <li class="reveal" data-date="2026-08">
+          <a class="work-row" href="/work/events/">
+            <div class="work-row__media">
+              <img src="/images/brand-merch-event/00-cover.jpg" alt="Gridly trade show booth with the mascot, customer logos and a branded counter" width="1762" height="1321" loading="lazy" decoding="async">
+            </div>
+            <div class="work-row__info">
+              <span class="tag">Event / POSM</span>
+              <h2 class="work-row__title">Brand Merch &amp; Event</h2>
+              <p class="work-row__role">Graphic Designer</p>
+            </div>
+            <div class="work-row__side">
+              <span class="work-row__year">2025–2026</span>
+              <span class="btn btn--secondary btn--small">View</span>
+            </div>
+          </a>
+        </li>
+        <li class="reveal" data-date="2021-09">
+          <a class="work-row" href="/work/freelance-landing/">
+            <div class="work-row__media">
+              <img src="/images/freelance-landing-pages/00-cover.jpg" alt="SIBAI Vietnam landing page hero over an ocean background" width="2400" height="1737" loading="lazy" decoding="async">
+            </div>
+            <div class="work-row__info">
+              <span class="tag">Website / UI</span>
+              <h2 class="work-row__title">Freelance Landing Pages</h2>
+              <p class="work-row__role">Graphic Designer</p>
+            </div>
+            <div class="work-row__side">
+              <span class="work-row__year">2020–2021</span>
+              <span class="btn btn--secondary btn--small">View</span>
+            </div>
+          </a>
+        </li>
+        <li class="reveal" data-date="2021-04">
+          <a class="work-row" href="/work/n9-product-launch/">
+            <div class="work-row__media">
+              <img src="/images/n9-product-visual/00-cover.jpg" alt="Nimbus9 phone case key visual on a dark background" width="2400" height="1737" loading="lazy" decoding="async">
+            </div>
+            <div class="work-row__info">
+              <span class="tag">Product Campaign</span>
+              <h2 class="work-row__title">N9 Product Visual</h2>
+              <p class="work-row__role">Graphic Designer</p>
+            </div>
+            <div class="work-row__side">
+              <span class="work-row__year">2018–2021</span>
+              <span class="btn btn--secondary btn--small">View</span>
+            </div>
           </a>
         </li>
       </ul>

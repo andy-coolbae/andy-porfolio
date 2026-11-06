@@ -9,8 +9,8 @@
   <meta property="og:description" content="Brand Merch &amp; Event: a Event / POSM project by Andy Nguyen, graphic designer.">
   <link rel="icon" href="/images/shared/favicon.svg" type="image/svg+xml">
 
-  <!-- Remember the visitor's light/dark choice before the page paints -->
-  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <!-- Before the page paints: mark that scripts run (for fade-ups) and restore light/dark choice -->
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 
   <!-- Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +51,7 @@
     <!-- Project: Brand Merch & Event
          Images live in /images/brand-merch-event/. To swap one, replace the file and keep its name. -->
     <article>
-      <header class="container case-header">
+      <header class="container case-header reveal">
         <a class="case-header__back" href="/work/">&larr; All work</a>
         <h1>Brand Merch &amp; Event</h1>
         <dl class="case-meta">
@@ -78,7 +78,7 @@
         </dl>
       </header>
 
-      <div class="container">
+      <div class="container reveal">
         <figure class="case-cover">
           <img src="/images/brand-merch-event/00-cover.jpg" alt="Gridly trade show booth with the mascot, customer logos and a branded counter" width="1762" height="1321">
         </figure>
@@ -137,15 +137,17 @@
         </section>
       </div>
 
-      <div class="container">
-        <a class="case-next" href="/work/n9-product-launch/">
-          <span>
-            <span class="eyebrow">Next project</span>
-            <span class="case-next__title">N9 Product Visual</span>
-          </span>
-          <span class="link-arrow">View</span>
+      <!-- Previous / next project -->
+      <nav class="container case-nav" aria-label="More projects">
+        <a class="case-nav__link" href="/work/digital-identity/">
+          <span class="eyebrow">&larr; Previous project</span>
+          <span class="case-nav__title">Digital Identity</span>
         </a>
-      </div>
+        <a class="case-nav__link case-nav__link--next" href="/work/n9-product-launch/">
+          <span class="eyebrow">Next project &rarr;</span>
+          <span class="case-nav__title">N9 Product Visual</span>
+        </a>
+      </nav>
     </article>
   </main>
 
