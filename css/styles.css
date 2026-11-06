@@ -1048,8 +1048,8 @@ ul[role="list"] {
 }
 
 .icon-row img {
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
 }
 
@@ -1057,8 +1057,8 @@ ul[role="list"] {
 .icon-row--line li { color: var(--color-ink); }
 
 .icon-row--line svg {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
 }
 
 /* Tools: a running carousel. Two copies of the list slide left forever;
