@@ -26,6 +26,8 @@
   --color-surface: #f2f2f2;    /* cards and soft sections */
   --color-bg: #ffffff;         /* page background */
   --color-on-ink: #ffffff;     /* text on ink buttons */
+  --color-feature-bg: #141414;   /* bold blocks: touchpoints, How I work */
+  --color-feature-text: #ffffff;
   --color-overlay: rgba(20, 20, 20, 0.6); /* pop-up backdrop */
 
   /* Type */
@@ -67,6 +69,8 @@
     --color-surface: #1e1e1e;
     --color-bg: #141414;
     --color-on-ink: #141414;
+  --color-feature-bg: #1e1e1e;   /* stays dark, like the quote card */
+  --color-feature-text: #f2f2f2;
     --color-overlay: rgba(0, 0, 0, 0.7);
   }
 }
@@ -81,6 +85,8 @@
   --color-surface: #1e1e1e;
   --color-bg: #141414;
   --color-on-ink: #141414;
+  --color-feature-bg: #1e1e1e;   /* stays dark, like the quote card */
+  --color-feature-text: #f2f2f2;
   --color-overlay: rgba(0, 0, 0, 0.7);
 }
 
@@ -633,8 +639,8 @@ ul[role="list"] {
   gap: var(--space-4);
   padding: clamp(var(--space-3), 5vw, var(--space-8));
   border-radius: var(--radius-lg);
-  background: var(--color-ink);
-  color: var(--color-on-ink);
+  background: var(--color-feature-bg);
+  color: var(--color-feature-text);
 }
 
 .touchpoints__intro {
@@ -647,7 +653,7 @@ ul[role="list"] {
 
 .touchpoints h2 {
   max-width: 12ch;
-  color: var(--color-on-ink);
+  color: var(--color-feature-text);
   font-size: var(--text-2xl);
   letter-spacing: -0.02em;
 }
@@ -655,7 +661,7 @@ ul[role="list"] {
 .touchpoints__link {
   font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--color-on-ink);
+  color: var(--color-feature-text);
   text-decoration: none;
   opacity: 0.8;
 }
@@ -699,12 +705,12 @@ ul[role="list"] {
   min-height: 132px;
   padding: var(--space-2);
   border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--color-on-ink) 8%, var(--color-ink));
+  background: color-mix(in srgb, var(--color-feature-text) 8%, var(--color-feature-bg));
   transition: background-color 0.2s;
 }
 
 .touchpoints__tile:hover {
-  background: color-mix(in srgb, var(--color-on-ink) 14%, var(--color-ink));
+  background: color-mix(in srgb, var(--color-feature-text) 14%, var(--color-feature-bg));
 }
 
 .touchpoints__num {
@@ -986,8 +992,8 @@ ul[role="list"] {
 .panel--ink {
   justify-content: space-between;
   border-color: transparent;
-  background: var(--color-ink);
-  color: var(--color-on-ink);
+  background: var(--color-feature-bg);
+  color: var(--color-feature-text);
 }
 
 .panel__label {
@@ -1017,7 +1023,7 @@ ul[role="list"] {
   letter-spacing: -0.02em;
 }
 
-.panel--ink .panel__title { color: var(--color-on-ink); }
+.panel--ink .panel__title { color: var(--color-feature-text); }
 .panel--ink p:last-child { max-width: 36ch; opacity: 0.8; }
 
 /* Icons sit in equal tiles so different logo shapes line up */
