@@ -58,8 +58,8 @@
     <!-- ===== Tools, values, outside the screen, facts ===== -->
     <section class="container about-grid reveal" aria-label="More about me">
       <div class="panel">
-        <h2>Tools I use all day, everyday</h2>
-        <p>Figma, Adobe, Canva, and more.</p>
+        <p class="panel__label">Tools I use every day</p>
+        <h2 class="panel__title">Figma, Adobe, Canva, and more.</h2>
         <p>Currently expanding to Framer.</p>
         <ul class="icon-row" role="list">
             <li>
@@ -83,18 +83,16 @@
         </ul>
       </div>
 
-      <div class="panel">
-        <h2>How I work</h2>
-        <ul class="values" role="list">
-          <li><strong>Simplicity over complexity</strong></li>
-          <li><strong>Strategy over trends</strong></li>
-          <li><strong>Design with purpose</strong>Great design is more than looking good. It should solve real problems.</li>
-        </ul>
+      <div class="panel panel--ink">
+        <p class="panel__label">How I work</p>
+        <h2 class="panel__title panel__title--big">Design with purpose</h2>
+        <p>Great design is more than looking good. It should solve real problems.</p>
       </div>
 
-      <div class="panel panel--soft">
-        <h2>Outside the screen</h2>
-        <p>When I&rsquo;m not designing, you&rsquo;ll probably find me playing games, making aquariums.</p>
+      <div class="panel">
+        <p class="panel__label">Outside the screen</p>
+        <h2 class="panel__title">Playing games and making aquariums.</h2>
+        <p>That&rsquo;s where you&rsquo;ll find me when I&rsquo;m not designing.</p>
         <ul class="icon-row" role="list">
             <li>
               <img src="/images/shared/icons/fun-controller.webp" alt="Game controller" width="192" height="192" loading="lazy" decoding="async">
@@ -121,50 +119,19 @@
       </div>
 
       <div class="panel">
+        <p class="panel__label">Background</p>
         <dl class="fact-list">
           <div>
-            <dt>Years of Experience</dt>
-            <dd>8 years, 2018-2026</dd>
+            <dt>Years of experience, 2018&ndash;2026</dt>
+            <dd>8 years</dd>
           </div>
           <div>
             <dt>Education</dt>
-            <dd>Graduated in Hong Bang International University</dd>
+            <dd>Hong Bang International University</dd>
           </div>
         </dl>
       </div>
     </section>
-
-    <!-- ===== Certificates & courses =====
-         To add one: copy a <li class="course"> block. For a certificate image,
-         put it in /images/about/certificates/ and set data-cert to its path. -->
-    <section class="container section reveal" aria-labelledby="courses-title">
-      <div class="section__header">
-        <h2 id="courses-title">Certificates &amp; courses</h2>
-      </div>
-      <ul class="course-list" role="list">
-          <li class="course">
-            <div>
-              <p class="course__name">HTML &amp; CSS for Absolute Beginners</p>
-              <p class="course__meta">Kevin Powell, The Cascade &middot; 2026</p>
-            </div>
-            <button class="btn btn--secondary btn--small" type="button" data-cert="/images/about/certificates/2026-html-css-for-absolute-beginners.jpg" data-cert-alt="Certificate of completion for HTML &amp; CSS for Absolute Beginners, awarded to Andy Nguyen">View certificate</button>
-          </li>
-          <li class="course">
-            <div>
-              <p class="course__name">Figma Basics &amp; UI/UX Fundamentals</p>
-              <p class="course__meta">Eggcademy &middot; 2021</p>
-            </div>
-          </li>
-      </ul>
-    </section>
-
-    <!-- Certificate pop-up: filled and opened by js/main.js -->
-    <dialog class="cert-dialog" data-cert-dialog aria-label="Certificate">
-      <button class="cert-dialog__close" type="button" data-cert-close aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-      <img src="" alt="">
-    </dialog>
 
     <!-- ===== Experience ===== -->
     <section class="container section" aria-labelledby="experience-title">
@@ -213,6 +180,38 @@
         </li>
       </ul>
     </section>
+
+    <!-- ===== Certificates & courses =====
+         To add one: copy a <li class="course"> block. For a certificate image,
+         put it in /images/about/certificates/ and set data-cert to its path. -->
+    <section class="container section reveal" aria-labelledby="courses-title">
+      <div class="section__header">
+        <h2 id="courses-title">Certificates &amp; courses</h2>
+      </div>
+      <ul class="course-list" role="list">
+          <li class="course">
+            <div>
+              <p class="course__name">HTML &amp; CSS for Absolute Beginners</p>
+              <p class="course__meta">Kevin Powell, The Cascade &middot; 2026</p>
+            </div>
+            <button class="btn btn--secondary btn--small" type="button" data-cert="/images/about/certificates/2026-html-css-for-absolute-beginners.jpg" data-cert-alt="Certificate of completion for HTML &amp; CSS for Absolute Beginners, awarded to Andy Nguyen">View certificate</button>
+          </li>
+          <li class="course">
+            <div>
+              <p class="course__name">Figma Basics &amp; UI/UX Fundamentals</p>
+              <p class="course__meta">Eggcademy &middot; 2021</p>
+            </div>
+          </li>
+      </ul>
+    </section>
+
+    <!-- Certificate pop-up: filled and opened by js/main.js -->
+    <dialog class="cert-dialog" data-cert-dialog aria-label="Certificate">
+      <button class="cert-dialog__close" type="button" data-cert-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <img src="" alt="">
+    </dialog>
   </main>
 
   <!-- ===== Footer ===== -->
