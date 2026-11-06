@@ -9,13 +9,13 @@
   <meta property="og:description" content="Page not found.">
   <link rel="icon" href="/images/shared/favicon.svg" type="image/svg+xml">
 
-  <!-- Remember the visitor's light/dark choice before the page paints -->
-  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <!-- Before the page paints: mark that scripts run (for fade-ups) and restore light/dark choice -->
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 
   <!-- Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@500;600&display=swap">
 
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/main.js" defer></script>

@@ -9,13 +9,13 @@
   <meta property="og:description" content="Digital Identity: a Visual Design project by Andy Nguyen, graphic designer.">
   <link rel="icon" href="/images/shared/favicon.svg" type="image/svg+xml">
 
-  <!-- Remember the visitor's light/dark choice before the page paints -->
-  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <!-- Before the page paints: mark that scripts run (for fade-ups) and restore light/dark choice -->
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 
   <!-- Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@500;600&display=swap">
 
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/main.js" defer></script>
@@ -51,7 +51,7 @@
     <!-- Project: Digital Identity
          Images live in /images/digital-identity/. To swap one, replace the file and keep its name. -->
     <article>
-      <header class="container case-header">
+      <header class="container case-header reveal">
         <a class="case-header__back" href="/work/">&larr; All work</a>
         <h1>Digital Identity</h1>
         <dl class="case-meta">
@@ -78,7 +78,7 @@
         </dl>
       </header>
 
-      <div class="container">
+      <div class="container reveal">
         <figure class="case-cover">
           <img src="/images/digital-identity/00-cover.jpg" alt="Gridly campaign visuals featuring the mascot on three stacked cards" width="2400" height="1737">
         </figure>
@@ -130,15 +130,17 @@
         </section>
       </div>
 
-      <div class="container">
-        <a class="case-next" href="/work/events/">
-          <span>
-            <span class="eyebrow">Next project</span>
-            <span class="case-next__title">Brand Merch &amp; Event</span>
-          </span>
-          <span class="link-arrow">View</span>
+      <!-- Previous / next project -->
+      <nav class="container case-nav" aria-label="More projects">
+        <a class="case-nav__link" href="/work/gridly-website/">
+          <span class="eyebrow">&larr; Previous project</span>
+          <span class="case-nav__title">Gridly Website</span>
         </a>
-      </div>
+        <a class="case-nav__link case-nav__link--next" href="/work/events/">
+          <span class="eyebrow">Next project &rarr;</span>
+          <span class="case-nav__title">Brand Merch &amp; Event</span>
+        </a>
+      </nav>
     </article>
   </main>
 

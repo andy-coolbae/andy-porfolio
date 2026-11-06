@@ -9,13 +9,13 @@
   <meta property="og:description" content="About Andy Nguyen: graphic designer with 8 years of in-house experience in UI and digital visuals.">
   <link rel="icon" href="/images/shared/favicon.svg" type="image/svg+xml">
 
-  <!-- Remember the visitor's light/dark choice before the page paints -->
-  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <!-- Before the page paints: mark that scripts run (for fade-ups) and restore light/dark choice -->
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 
   <!-- Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@500;600&display=swap">
 
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/main.js" defer></script>
@@ -49,7 +49,7 @@
   <!-- ===== Page content ===== -->
   <main id="main">
     <!-- ===== Intro ===== -->
-    <section class="container about-intro">
+    <section class="container about-intro reveal">
       <p class="eyebrow">About</p>
       <h1>Hello, I'm Andy Nguyen.</h1>
       <p>With 8 years of in-house experience, focused on UI and digital visuals, I enjoy turning ideas into thoughtful, practical work, from company websites to campaign, social and event materials. Working closely with the marketing team, I value clear communication, open feedback, and delivering on time.</p>
@@ -58,8 +58,8 @@
     <!-- ===== Tools, values, outside the screen, facts ===== -->
     <section class="container about-grid reveal" aria-label="More about me">
       <div class="panel">
-        <h2>Tools I use all day, everyday</h2>
-        <p>Figma, Adobe, Canva, and more.</p>
+        <p class="panel__label">Tools I use every day</p>
+        <h2 class="panel__title">Figma, Adobe, Canva, and more.</h2>
         <p>Currently expanding to Framer.</p>
         <ul class="icon-row" role="list">
             <li>
@@ -83,18 +83,16 @@
         </ul>
       </div>
 
-      <div class="panel">
-        <h2>How I work</h2>
-        <ul class="values" role="list">
-          <li><strong>Simplicity over complexity</strong></li>
-          <li><strong>Strategy over trends</strong></li>
-          <li><strong>Design with purpose</strong>Great design is more than looking good. It should solve real problems.</li>
-        </ul>
+      <div class="panel panel--ink">
+        <p class="panel__label">How I work</p>
+        <h2 class="panel__title panel__title--big">Design with purpose</h2>
+        <p>Great design is more than looking good. It should solve real problems.</p>
       </div>
 
-      <div class="panel panel--soft">
-        <h2>Outside the screen</h2>
-        <p>When I&rsquo;m not designing, you&rsquo;ll probably find me playing games, making aquariums.</p>
+      <div class="panel">
+        <p class="panel__label">Outside the screen</p>
+        <h2 class="panel__title">Playing games and making aquariums.</h2>
+        <p>That&rsquo;s where you&rsquo;ll find me when I&rsquo;m not designing.</p>
         <ul class="icon-row" role="list">
             <li>
               <img src="/images/shared/icons/fun-controller.webp" alt="Game controller" width="192" height="192" loading="lazy" decoding="async">
@@ -121,17 +119,66 @@
       </div>
 
       <div class="panel">
+        <p class="panel__label">Background</p>
         <dl class="fact-list">
           <div>
-            <dt>Years of Experience</dt>
-            <dd>8 years, 2018-2026</dd>
+            <dt>Years of experience, 2018&ndash;2026</dt>
+            <dd>8 years</dd>
           </div>
           <div>
             <dt>Education</dt>
-            <dd>Graduated in Hong Bang International University</dd>
+            <dd>Hong Bang International University</dd>
           </div>
         </dl>
       </div>
+    </section>
+
+    <!-- ===== Experience ===== -->
+    <section class="container section" aria-labelledby="experience-title">
+      <div class="section__header">
+        <h2 id="experience-title">Experience</h2>
+      </div>
+      <ul class="experience" role="list">
+        <li class="job reveal">
+          <img class="job__logo" src="/images/shared/icons/logo-gridly.jpg" alt="Gridly logo" width="200" height="200" loading="lazy" decoding="async">
+          <div>
+            <div class="job__head">
+              <div>
+                <h3 class="job__company">Gridly</h3>
+                <span class="job__role">Graphic Designer - Full Time</span>
+              </div>
+              <span class="job__dates">Jan 2022 - Oct 2026</span>
+            </div>
+            <p>Leads the design and visual direction for the company website, shaping its interface and visual language. Builds out brand visuals across digital, print, and event touchpoints. Partnering with marketing to turn business needs into clear and creative design solutions.</p>
+          </div>
+        </li>
+        <li class="job reveal">
+          <img class="job__logo" src="/images/shared/icons/logo-sibai.jpg" alt="SIBAI logo" width="200" height="200" loading="lazy" decoding="async">
+          <div>
+            <div class="job__head">
+              <div>
+                <h3 class="job__company">SIBAI</h3>
+                <span class="job__role">Graphic Designer - Freelance</span>
+              </div>
+              <span class="job__dates">Jun 2021 - Sep 2021</span>
+            </div>
+            <p>Redesign website interface and logo for SIBAI Vietnam, including color system, visual assets, and marketing materials like brochures and social posts.</p>
+          </div>
+        </li>
+        <li class="job reveal">
+          <img class="job__logo" src="/images/shared/icons/logo-nimbus9.jpg" alt="Nimbus9 logo" width="200" height="200" loading="lazy" decoding="async">
+          <div>
+            <div class="job__head">
+              <div>
+                <h3 class="job__company">Nimbus9</h3>
+                <span class="job__role">Graphic Designer - Full Time</span>
+              </div>
+              <span class="job__dates">Feb 2018 - Apr 2021</span>
+            </div>
+            <p>Worked across digital content, campaign materials, website design, product packaging, and visual assets. Collaborated with internal teams on created 3D product mockups, enhanced product imagery from 3d to 2d, and produced short-form videos.</p>
+          </div>
+        </li>
+      </ul>
     </section>
 
     <!-- ===== Certificates & courses =====
@@ -165,54 +212,6 @@
       </button>
       <img src="" alt="">
     </dialog>
-
-    <!-- ===== Experience ===== -->
-    <section class="container section" aria-labelledby="experience-title">
-      <div class="section__header">
-        <h2 id="experience-title">Experience</h2>
-      </div>
-      <ul class="experience" role="list">
-        <li class="job">
-          <img class="job__logo" src="/images/shared/icons/logo-gridly.jpg" alt="Gridly logo" width="200" height="200" loading="lazy" decoding="async">
-          <div>
-            <div class="job__head">
-              <div>
-                <h3 class="job__company">Gridly</h3>
-                <span class="job__role">Graphic Designer - Full Time</span>
-              </div>
-              <span class="job__dates">Jan 2022 - Oct 2026</span>
-            </div>
-            <p>Leads the design and visual direction for the company website, shaping its interface and visual language. Builds out brand visuals across digital, print, and event touchpoints. Partnering with marketing to turn business needs into clear and creative design solutions.</p>
-          </div>
-        </li>
-        <li class="job">
-          <img class="job__logo" src="/images/shared/icons/logo-sibai.jpg" alt="SIBAI logo" width="200" height="200" loading="lazy" decoding="async">
-          <div>
-            <div class="job__head">
-              <div>
-                <h3 class="job__company">SIBAI</h3>
-                <span class="job__role">Graphic Designer - Freelance</span>
-              </div>
-              <span class="job__dates">Jun 2021 - Sep 2021</span>
-            </div>
-            <p>Redesign website interface and logo for SIBAI Vietnam, including color system, visual assets, and marketing materials like brochures and social posts.</p>
-          </div>
-        </li>
-        <li class="job">
-          <img class="job__logo" src="/images/shared/icons/logo-nimbus9.jpg" alt="Nimbus9 logo" width="200" height="200" loading="lazy" decoding="async">
-          <div>
-            <div class="job__head">
-              <div>
-                <h3 class="job__company">Nimbus9</h3>
-                <span class="job__role">Graphic Designer - Full Time</span>
-              </div>
-              <span class="job__dates">Feb 2018 - Apr 2021</span>
-            </div>
-            <p>Worked across digital content, campaign materials, website design, product packaging, and visual assets. Collaborated with internal teams on created 3D product mockups, enhanced product imagery from 3d to 2d, and produced short-form videos.</p>
-          </div>
-        </li>
-      </ul>
-    </section>
   </main>
 
   <!-- ===== Footer ===== -->
