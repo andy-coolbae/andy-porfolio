@@ -8,10 +8,12 @@
   to = "/work/:splat"
   status = 301
 
+# Images keep their file names when swapped, so browsers check for a new
+# version on each visit (a quick "not modified" when nothing changed).
 [[headers]]
   for = "/images/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/*"
