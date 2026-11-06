@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Vibe Coding | Andy Nguyen</title>
+  <meta name="description" content="AI Vibe Coding: a AI project by Andy Nguyen, graphic designer.">
+  <meta property="og:title" content="AI Vibe Coding | Andy Nguyen">
+  <meta property="og:description" content="AI Vibe Coding: a AI project by Andy Nguyen, graphic designer.">
+  <link rel="icon" href="/images/shared/favicon.svg" type="image/svg+xml">
+
+  <!-- Remember the visitor's light/dark choice before the page paints -->
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+
+  <!-- Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="/">
+        <span class="site-header__name">Andy Nguyen</span>
+        <span class="site-header__location">Ho Chi Minh City, Vietnam</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main">
+        <ul class="site-nav__links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/work/" aria-current="page">Work</a></li>
+            <li><a href="/about/">About</a></li>
+        </ul>
+        <a class="btn btn--primary btn--small" href="mailto:thanhnha.nguyen04@gmail.com">Contact me</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Page content ===== -->
+  <main id="main">
+    <!-- Project: AI Vibe Coding
+         Images live in /images/ai-vibe-coding/. To swap one, replace the file and keep its name. -->
+    <article>
+      <header class="container case-header">
+        <a class="case-header__back" href="/work/">&larr; All work</a>
+        <h1>AI Vibe Coding</h1>
+        <dl class="case-meta">
+            <div>
+              <dt>Tools</dt>
+              <dd>Claude, Figma</dd>
+            </div>
+            <div>
+              <dt>Category</dt>
+              <dd>AI</dd>
+            </div>
+            <div>
+              <dt>Client</dt>
+              <dd>me</dd>
+            </div>
+            <div>
+              <dt>Project Role</dt>
+              <dd>Graphic Designer</dd>
+            </div>
+            <div>
+              <dt>Location Type</dt>
+              <dd>Remote</dd>
+            </div>
+        </dl>
+      </header>
+
+      <div class="container">
+        <figure class="case-cover">
+          <img src="/images/ai-vibe-coding/00-cover.jpg" alt="Rebuilt Gridly homepage shown in a browser frame on a soft gradient" width="2400" height="1737">
+        </figure>
+      </div>
+
+      <div class="container case-body">
+        <section class="case-section reveal">
+          <h2>Overview</h2>
+          <h3><strong>Can a designer redesign, build and animate a real homepage without writing code?</strong></h3>
+          <p>I started this project for two reasons: to experiment with vibe coding and to see how I&#x27;d improve the website I&#x27;ve once designed. This project also involves motion graphic.</p>
+          <p>What does AI do well? It builds fast, matches my design closely and can quickly implement several versions to compare. Where does it still need a designer? Design guideline, brand judgment, consistency and noticing when something feels off.</p>
+          <ul>
+            <li><strong>Duration:</strong> Roughly 3 days (we only rebuilt the existing page).</li>
+            <li><strong>Tools:</strong> Figma for the source design, Claude to write the code from my prompts and feedback.</li>
+            <li><strong>Output:</strong> A working, scrollable homepage prototype with live motion.</li>
+          </ul>
+          <figure class="media media--video">
+            <video src="/images/ai-vibe-coding/01-overview-hero.mp4" poster="/images/ai-vibe-coding/01-overview-hero-poster.jpg" width="1920" height="822" muted loop playsinline preload="metadata" data-autoplay aria-label="Rebuilt Gridly homepage hero with an animated product grid"></video>
+          </figure>
+        </section>
+
+        <section class="case-section reveal">
+          <h2>The goal</h2>
+          <p>Gridly is a localization platform for game and app teams. Its homepage has good parts: a friendly mascot, clear product screenshots and strong customer logos. But it reads as a stack of separate blocks. Every section has its own style, and the product images just sit there.</p>
+          <p>What I wanted to achieve:</p>
+          <ol>
+            <li><strong>Cohesion.</strong> A more unified color style and gradient, and images that look consistent.</li>
+            <li><strong>Motion that explains.</strong> Let each image show what the product actually does.</li>
+            <li><strong>Section overhaul.</strong> Find the weak spots in each layout and build a new version.</li>
+          </ol>
+        </section>
+
+        <section class="case-section reveal">
+          <h2>How it started</h2>
+          <h3>The reimagine I threw away</h3>
+          <p>My first try had no rules. I asked for a full reimagining of gridly.com, keeping only the images. It didn&#x27;t work. It looked like a concept, not like Gridly. I learned that I need to be very specific about what I want, and that Claude didn&#x27;t know Gridly&#x27;s design system yet.</p>
+          <h3>Try again</h3>
+          <p>So I went back to the start: I exported the homepage from Figma as an SVG and had it rebuilt in code. Every illustration and icon came straight from my design file.</p>
+          <p>With a faithful rebuild in place, it became easy to see what could be improved and tested.</p>
+        </section>
+
+        <section class="case-section reveal">
+          <h2>Bring the product to life</h2>
+          <h3>Transitions</h3>
+          <p>Transitions are how the page moves as you scroll, hover and click.</p>
+          <ul>
+            <li><strong>Scroll reveal.</strong> Before: &quot;everything is already there when users not even scroll down yet.&quot; I asked for &quot;a little transition move up or fade up.&quot; Sections now fade up in a short stagger as you reach them.</li>
+            <li><strong>Play, pause, loop.</strong> Each animation starts when it scrolls into view, pauses when it leaves, and rests 1s after its last action before looping.</li>
+            <li><strong>Stacking banners.</strong> The CMS, TMS and CAT banners stick as you scroll while the next one slides over. I tuned it to equal heights, full overlap, no shrinking, with the covered banner fading out.</li>
+            <li><strong>Feature tabs.</strong> The platform section opens one feature at a time. A progress bar moves to the next one every 7 seconds, and hovering pauses it..</li>
+          </ul>
+          <figure class="media media--video">
+            <video src="/images/ai-vibe-coding/02-transitions-scroll.mp4" poster="/images/ai-vibe-coding/02-transitions-scroll-poster.jpg" width="1920" height="824" muted loop playsinline preload="metadata" data-autoplay aria-label="Scrolling through the rebuilt page, with sections fading up and banners stacking"></video>
+          </figure>
+          <h3>Animated graphics</h3>
+          <p><strong>The mascot.</strong> I started small: &quot;maybe mascot pushing the cart (though he&#x27;s only moving in one spot), some lines running to indicate motion, and files in the cart moving a bit side to side.&quot; Then I refined the details: the legs swing and the head tilts a little.</p>
+          <p>The result still has a bit of graphic tearing but it was exciting to see the mascot in motion!</p>
+          <figure class="media media--video">
+            <video src="/images/ai-vibe-coding/03-mascot-walk-loop.mp4" poster="/images/ai-vibe-coding/03-mascot-walk-loop-poster.jpg" width="1920" height="950" muted loop playsinline preload="metadata" data-autoplay aria-label="Gridly mascot pushing a cart of files in a walking loop"></video>
+          </figure>
+          <p><strong>CMS, TMS and CAT:</strong> My first version was a mess, the actions were all over the place and made no sense. So I gave Claude some real product videos, and now every step matches the app better (not perfect!).</p>
+          <ul>
+            <li><strong>CMS:</strong> edit an English cell, French and German refill, media files appear, a &quot;Japanese (jaJP)&quot; column is added.</li>
+            <li><strong>TMS:</strong> language bars fill, the Pre-translation wizard runs, a job is delivered, and jobs turn from In progress to Done one by one.</li>
+            <li><strong>CAT:</strong> Translation Memory fills the empty German segments from a 90% match, a translator ticks the row, and QA passes.</li>
+            <li><strong>Stacked Banner on Scroll:</strong> They are three modules on one platform, so this makes them feel unified and invites visitors to scroll through.</li>
+          </ul>
+        </section>
+
+        <section class="case-section reveal">
+          <h2>Rework each section for impact</h2>
+          <p>With the motion in place, I reviewed the page section by section. For each one, I asked what it should make the visitor feel or understand. The graphics changed, but I stayed true to the copy and Gridly&#x27;s design system.</p>
+          <h3>Hero</h3>
+          <p>The mascot truly made an impression! But I wanted to test a completely different layout, one that many SaaS products use today: showing the product UI, and not as a static image.</p>
+          <ul>
+            <li><strong>Change:</strong> I built Version B, which swaps the mascot for a large Gridly grid that fades off the right edge and plays on a short loop. I also added an eyebrow pill reading &quot;Now with Localization Agent&quot; with a running gradient border.</li>
+            <li><strong>Reason:</strong> Real product UI tells visitors what Gridly is in the first second: game strings being translated in a grid, not an illustration they have to decode. Its subtle movement makes visitors stop and scan the section. The &quot;Now with Localization Agent&quot; eyebrow sits right above the headline, so the newest feature is the first thing people read, and its running gradient border pulls the eye there without shouting.</li>
+          </ul>
+          <figure class="media">
+            <img src="/images/ai-vibe-coding/04-rework-hero.jpg" alt="New hero with the headline on the left and a live Gridly translation grid on the right" width="2400" height="1032" loading="lazy" decoding="async">
+          </figure>
+          <h3>Testimonials</h3>
+          <ul>
+            <li><strong>Change:</strong> Two large cards, &quot;Loved by localization teams&quot;, each led by a pull quote taken word for word, plus a running line of 8 more customer quotes from gridly.com.</li>
+            <li><strong>Reason:</strong> Make the testimonials bolder and more interesting to read. Each card now features a case study, and a running carousel below shows more quotes.</li>
+          </ul>
+          <figure class="media">
+            <img src="/images/ai-vibe-coding/05-rework-testimonials.jpg" alt="Two large testimonial cards above a row of smaller customer quotes" width="2236" height="1518" loading="lazy" decoding="async">
+          </figure>
+          <h3>Showing how Gridly works as a whole system, not just modules</h3>
+          <ul>
+            <li><strong>Change:</strong> I brought in a platform sketch (drawn by Gridly&#x27;s Head of Marketing at the time). Content comes in on the left and goes out through Deliver on the right, in a constant flow. The Localization Agent sits above CMS, TMS and CAT on one platform, with Workflows, Collaboration, and Security &amp; governance as layers underneath. A dashed loop runs from Deliver back to Content.</li>
+            <li><strong>Reason:</strong> Before, this section repeated the three modules above, so I thought: why not show the whole picture instead? Gridly is more than just three modules.</li>
+          </ul>
+          <figure class="media media--video">
+            <video src="/images/ai-vibe-coding/06-whole-system.mp4" poster="/images/ai-vibe-coding/06-whole-system-poster.jpg" width="1920" height="762" muted loop playsinline preload="metadata" data-autoplay aria-label="Animated diagram of content flowing through the Gridly platform to delivery"></video>
+          </figure>
+          <h3>One platform, endless potential</h3>
+          <ul>
+            <li><strong>Problem:</strong> Plain tabs that felt boring to click through.</li>
+            <li><strong>Change:</strong> Added simple animation and laid the tabs out in a new way.</li>
+          </ul>
+          <figure class="media media--video">
+            <video src="/images/ai-vibe-coding/07-one-platform.mp4" poster="/images/ai-vibe-coding/07-one-platform-poster.jpg" width="1920" height="824" muted loop playsinline preload="metadata" data-autoplay aria-label="Animated feature tabs with a progress bar"></video>
+          </figure>
+          <h3>Closing CTA</h3>
+          <ul>
+            <li><strong>Change:</strong> It&#x27;s now a full-width band on the brand gradient, with centered text and a horizontal sync graphic.</li>
+            <li><strong>Reason:</strong> End on the same idea as the hero, everything in sync.</li>
+          </ul>
+          <figure class="media media--video">
+            <video src="/images/ai-vibe-coding/08-closing-cta.mp4" poster="/images/ai-vibe-coding/08-closing-cta-poster.jpg" width="1920" height="762" muted loop playsinline preload="metadata" data-autoplay aria-label="Closing call-to-action band with an animated sync graphic"></video>
+          </figure>
+        </section>
+
+        <section class="case-section reveal">
+          <h2>How I directed the work</h2>
+          <p>Vibe coding moved my job from executing to directing. It feels like working with a co-worker but you need to supervise them. A change usually came back in minutes, so I could judge it on the real page and decide the next step.</p>
+          <h4>1. Critique first, then making decision</h4>
+          <blockquote><p>&quot;Does the layout makes impact or does it need improvement?&quot;</p></blockquote>
+          <h4>2. Testing.</h4>
+          <p>I rarely judged a version on its own. For the hero, I had two versions built: A with the mascot and B with product UI. A switch on the live page flipped between them, so I could compare them in place before choosing B.</p>
+          <h4>3. Guard the brand.</h4>
+          <blockquote><p>AI does make mistakes, <em>like, a lot</em></p></blockquote>
+        </section>
+
+        <section class="case-section reveal">
+          <h2>What I learned</h2>
+          <ul>
+            <li><strong>Vibe coding is direction, not magic.</strong> The AI built fast, but it guessed when my notes were vague. The good versions came from clear, specific feedback and from me choosing what directions work best for the brand.</li>
+            <li><strong>Compare on the real page.</strong> Because a version took minutes, I could test A against B in place, and that settled questions a mockup couldn&#x27;t.</li>
+            <li><strong>Our experience and knowledge matter.</strong> AI makes plenty of mistakes, like off-brand colors, tearing shapes in an animation, or a flow drawn as the wrong process. Without human eyes to catch them and say what&#x27;s wrong, the result turns out really messy.</li>
+          </ul>
+          <p>Feel free to see the full website in this artifact: <a href="https://claude.ai/artifact/WeDxv1PqsnyibkNGX7xebJ">https://claude.ai/artifact/WeDxv1PqsnyibkNGX7xebJ</a></p>
+        </section>
+      </div>
+
+      <div class="container">
+        <a class="case-next" href="/work/gridly-website/">
+          <span>
+            <span class="eyebrow">Next project</span>
+            <span class="case-next__title">Gridly Website</span>
+          </span>
+          <span class="link-arrow">View</span>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy">&copy; 2026 Andy Nguyen</p>
+      <a class="site-footer__email" href="mailto:thanhnha.nguyen04@gmail.com">thanhnha.nguyen04@gmail.com</a>
+      <ul class="social-links" role="list">
+        <li>
+          <a href="https://www.behance.net/andyinspace" target="_blank" rel="noopener" aria-label="Behance">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm-.176-7.218c.465.006.92-.13 1.32-.38a1.322 1.322 0 0 0 .5-1.207 1.501 1.501 0 0 0-.154-.75 1.209 1.209 0 0 0-.415-.452 1.718 1.718 0 0 0-.598-.218 3.694 3.694 0 0 0-.712-.067H3.038v3.074h3.498Zm12.39-.153a2.169 2.169 0 0 0-1.637-.596 2.69 2.69 0 0 0-1.169.226 2.393 2.393 0 0 0-.746.565c-.18.198-.315.433-.395.69a3.006 3.006 0 0 0-.13.6h4.765a3.23 3.23 0 0 0-.688-1.485ZM15.231 5.045h5.97v1.441h-5.97V5.045Z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/andy-nguyen-640746223/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
