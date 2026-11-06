@@ -1,0 +1,20 @@
+# Netlify settings. No build step: Netlify serves the files as they are.
+[build]
+  publish = "."
+
+# Keep the old Framer /projects/... links working
+[[redirects]]
+  from = "/projects/*"
+  to = "/work/:splat"
+  status = 301
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
