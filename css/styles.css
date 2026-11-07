@@ -1619,7 +1619,7 @@ ul[role="list"] {
 .band.about-intro p { max-width: 60ch; font-size: var(--text-lg); line-height: 1.55; }
 .band.about-intro + .about-grid { margin-top: var(--space-6); }
 
-/* Moving background in the black band (see js/band-bg.js) */
+/* Moving "endless" background in the black band (see js/band-bg.js) */
 .band[data-band-bg] {
   position: relative;
   overflow: hidden;
@@ -1628,8 +1628,7 @@ ul[role="list"] {
 
 .band[data-band-bg] > .container { position: relative; }
 
-.band-bg,
-.band-grid {
+.band-bg {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -1645,37 +1644,4 @@ ul[role="list"] {
 
 .band[data-band-bg] .touchpoints__tile:hover {
   background: color-mix(in srgb, var(--color-band-text) 13%, transparent);
-}
-
-/* Option 2, grid: a floor of dots scrolling toward the horizon. CSS only. */
-.band-grid {
-  perspective: 900px;
-  perspective-origin: 50% 0%;
-  -webkit-mask: linear-gradient(to bottom, transparent 34%, #000 85%);
-          mask: linear-gradient(to bottom, transparent 34%, #000 85%);
-}
-
-.band-grid::before {
-  content: "";
-  position: absolute;
-  left: -50%;
-  right: -50%;
-  top: 30%;
-  height: 200%;
-  background-image: radial-gradient(circle, color-mix(in srgb, var(--color-band-text) 50%, transparent) 1.5px, transparent 2px);
-  background-size: 32px 32px;
-  transform: rotateX(62deg);
-  transform-origin: 50% 0%;
-  animation: band-grid-move 2.4s linear infinite;
-  will-change: transform;
-}
-
-/* Moves exactly one dot row toward the horizon, then loops seamlessly */
-@keyframes band-grid-move {
-  from { transform: rotateX(62deg) translateY(0); }
-  to   { transform: rotateX(62deg) translateY(-32px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .band-grid::before { animation: none; }
 }

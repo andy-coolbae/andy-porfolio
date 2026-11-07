@@ -1,8 +1,13 @@
 /* ==========================================================================
-   Moving background for the black touchpoints band (lab: 3 options).
-   Add data-band-bg="horizon" or "drift" to a .band. "grid" is CSS only.
-   Lightweight on purpose:
-   - one small <canvas>, capped at 2x pixel density
+   Moving background for the black touchpoints band ("endless" horizon).
+   Turn it on with data-band-bg on a .band.
+
+   Dots enter from the edges, out of focus, and flow into one focal point
+   in the center. On the way they shrink, get sharper, and fade out.
+
+   Kept light on purpose:
+   - one <canvas>, capped at 2x pixel density
+   - soft dots are pre-drawn once (no live blur filters)
    - runs only while the band is on screen and the tab is visible
    - visitors who prefer reduced motion get one still frame
    ========================================================================== */
@@ -11,74 +16,82 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function setup(band) {
-    var mode = band.getAttribute("data-band-bg");
-    if (mode !== "horizon" && mode !== "drift") return;
+  /* Dot sprites, from sharp (0) to very soft (4), drawn once */
+  var SPRITE = 64, LEVELS = 5, sprites = [];
+  for (var l = 0; l < LEVELS; l++) {
+    var c = document.createElement("canvas");
+    c.width = c.height = SPRITE;
+    var g = c.getContext("2d");
+    var core = 0.75 - l * 0.17;            /* solid part shrinks as blur grows */
+    var grad = g.createRadialGradient(SPRITE / 2, SPRITE / 2, 0, SPRITE / 2, SPRITE / 2, SPRITE / 2);
+    grad.addColorStop(0, "rgba(255,255,255,1)");
+    grad.addColorStop(Math.max(0.01, core), "rgba(255,255,255," + (1 - l * 0.15) + ")");
+    grad.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, SPRITE, SPRITE);
+    sprites.push(c);
+  }
 
+  var Z_START = 0.2, Z_END = 2.4;
+
+  function setup(band) {
     var canvas = document.createElement("canvas");
     canvas.className = "band-bg";
     canvas.setAttribute("aria-hidden", "true");
     band.prepend(canvas);
     var ctx = canvas.getContext("2d");
 
-    var w = 0, h = 0, dpr = 1, dots = [], running = false, raf = 0, last = 0;
+    var w = 0, h = 0, dots = [], running = false, raf = 0, last = 0;
 
-    function rand(a, b) { return a + Math.random() * (b - a); }
-
-    /* Option 1, horizon: dots fly away from you toward a vanishing point
-       on the right, shrinking and fading as they go. */
-    function newHorizonDot(spread) {
-      return { x: rand(-1, 1), y: rand(-1, 1), z: spread ? rand(0.15, 1) : rand(0.15, 0.3) };
-    }
-
-    /* Option 3, drift: three depth layers drift slowly to the right.
-       Far dots are smaller, dimmer and slower (parallax). */
-    function newDriftDot(spread) {
-      var depth = Math.random();
-      return { x: spread ? rand(0, w) : -4, y: rand(0, h), d: depth };
+    /* A new dot starts near you (small z), somewhere around the edges */
+    function newDot(anyDepth) {
+      var a = Math.random() * Math.PI * 2;
+      var r = 0.7 + Math.random() * 0.6;
+      return {
+        x: Math.cos(a) * r,
+        y: Math.sin(a) * r,
+        z: anyDepth ? Z_START * Math.pow(Z_END / Z_START, Math.random()) : Z_START * (1 + Math.random() * 0.3)
+      };
     }
 
     function resize() {
-      var r = band.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = r.width; h = r.height;
+      var rect = band.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = rect.width; h = rect.height;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.round(Math.min(130, (w * h) / 9000));
+      var count = Math.round(Math.min(140, (w * h) / 7000));
       dots = [];
-      for (var i = 0; i < count; i++) dots.push(mode === "horizon" ? newHorizonDot(true) : newDriftDot(true));
+      for (var i = 0; i < count; i++) dots.push(newDot(true));
     }
 
     function draw(dt) {
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "#fff";
-      var i, p;
-      if (mode === "horizon") {
-        var vx = w * 0.8, vy = h * 0.2, spread = Math.max(w, h) * 0.12;
-        for (i = 0; i < dots.length; i++) {
-          p = dots[i];
-          p.z += dt * 0.00009;                 /* speed of moving away */
-          if (p.z > 1.6) { dots[i] = p = newHorizonDot(false); }
-          var sx = vx + (p.x * spread) / p.z;
-          var sy = vy + (p.y * spread) / p.z;
-          var size = 1.6 / p.z;
-          var alpha = Math.min(1, (1.6 - p.z) * 0.9) * Math.min(1, p.z * 3) * 0.45;
-          ctx.globalAlpha = alpha;
-          ctx.beginPath();
-          ctx.arc(sx, sy, Math.max(0.4, size), 0, 6.283);
-          ctx.fill();
-        }
-      } else {
-        for (i = 0; i < dots.length; i++) {
-          p = dots[i];
-          p.x += dt * (0.004 + p.d * 0.018);
-          if (p.x > w + 4) { dots[i] = p = newDriftDot(false); }
-          ctx.globalAlpha = 0.12 + p.d * 0.45;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 0.6 + p.d * 1.4, 0, 6.283);
-          ctx.fill();
-        }
+      var cx = w / 2, cy = h / 2;
+      var sx = w * 0.1, sy = h * 0.1;          /* how far out the edges start */
+      var grow = 1 + dt * 0.00032;             /* speed toward the center */
+
+      for (var i = 0; i < dots.length; i++) {
+        var p = dots[i];
+        p.z *= grow;
+        if (p.z > Z_END) { dots[i] = p = newDot(false); }
+
+        var px = cx + (p.x * sx) / p.z;
+        var py = cy + (p.y * sy) / p.z;
+
+        /* 0 at the edges (near you), 1 at the focal point */
+        var t = Math.log(p.z / Z_START) / Math.log(Z_END / Z_START);
+
+        var blur = Math.round((1 - Math.min(1, t * 1.8)) * (LEVELS - 1));
+        var size = 2.2 / p.z + 1;                    /* radius in px */
+        size *= 1 + blur * 0.35;                     /* soft dots spread wider */
+
+        var fadeIn = Math.min(1, t * 8);
+        var fadeOut = Math.min(1, (1 - t) * 2.5);
+        ctx.globalAlpha = fadeIn * fadeOut * (0.25 + 0.45 * Math.min(1, t * 1.5));
+
+        ctx.drawImage(sprites[blur], px - size, py - size, size * 2, size * 2);
       }
       ctx.globalAlpha = 1;
     }
@@ -116,8 +129,10 @@
       if (document.hidden) stop(); else if (onScreen) start();
     });
 
-    var resizeTimer;
+    var resizeTimer, lastWidth = window.innerWidth;
     window.addEventListener("resize", function () {
+      if (window.innerWidth === lastWidth) return;   /* ignore phone toolbar show/hide */
+      lastWidth = window.innerWidth;
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(function () { resize(); draw(16); }, 150);
     });
