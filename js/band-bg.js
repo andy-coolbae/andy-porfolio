@@ -43,9 +43,14 @@
     var ctx = canvas.getContext("2d");
 
     var w = 0, h = 0, dots = [], running = false, raf = 0, last = 0;
+    var text = { l: 0, t: 0, r: 0, b: 0 };   /* the text and tiles area */
 
-    /* A new dot appears far away (large z), just off the center */
-    function newDot(anyDepth) {
+    /* Where a dot sits on screen, relative to the center */
+    function offset(p) {
+      return [(p.x * w * 0.1) / p.z, (p.y * h * 0.1) / p.z];
+    }
+
+    function randomDot(anyDepth) {
       var a = Math.random() * Math.PI * 2;
       var r = 0.9 + Math.random() * 0.5;
       return {
@@ -55,6 +60,25 @@
       };
     }
 
+    /* A new dot appears far away (large z), just off the center.
+       Keeps dots apart: try a few spots and take the one furthest from
+       every other dot ("best candidate" sampling). */
+    function newDot(anyDepth) {
+      var best = null, bestGap = -1;
+      for (var c = 0; c < 16; c++) {
+        var cand = randomDot(anyDepth);
+        var o = offset(cand), gap = Infinity;
+        for (var i = 0; i < dots.length; i++) {
+          var q = offset(dots[i]);
+          var dx = o[0] - q[0], dy = o[1] - q[1];
+          var d = dx * dx + dy * dy;
+          if (d < gap) gap = d;
+        }
+        if (gap > bestGap) { bestGap = gap; best = cand; }
+      }
+      return best;
+    }
+
     function resize() {
       var rect = band.getBoundingClientRect();
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -62,7 +86,12 @@
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.round(Math.min(55, (w * h) / 16000));
+      var content = band.querySelector(".container > *");
+      if (content) {
+        var c = content.getBoundingClientRect();
+        text = { l: c.left - rect.left, t: c.top - rect.top, r: c.right - rect.left, b: c.bottom - rect.top };
+      }
+      var count = Math.round(Math.min(90, (w * h) / 10000));
       dots = [];
       for (var i = 0; i < count; i++) dots.push(newDot(true));
     }
@@ -70,7 +99,6 @@
     function draw(dt) {
       ctx.clearRect(0, 0, w, h);
       var cx = w / 2, cy = h / 2;
-      var sx = w * 0.1, sy = h * 0.1;          /* how far out the edges start */
       var grow = 1 + dt * 0.0001;              /* speed outward */
 
       for (var i = 0; i < dots.length; i++) {
@@ -78,8 +106,8 @@
         p.z /= grow;
         if (p.z < Z_NEAR) { dots[i] = p = newDot(false); }
 
-        var px = cx + (p.x * sx) / p.z;
-        var py = cy + (p.y * sy) / p.z;
+        var o = offset(p);
+        var px = cx + o[0], py = cy + o[1];
 
         /* 0 at the edges (near you), 1 where the dot appears */
         var t = Math.log(p.z / Z_NEAR) / Math.log(Z_FAR / Z_NEAR);
@@ -90,7 +118,12 @@
 
         var fadeIn = Math.min(1, (1 - t) * 3);   /* appears gently */
         var fadeOut = Math.min(1, t * 6);        /* leaves at the edges */
-        ctx.globalAlpha = fadeIn * fadeOut * (0.25 + 0.45 * Math.min(1, t * 1.5));
+        /* Over the text and tiles the dots almost disappear, so reading
+           stays easy; they show fully in the empty space around it */
+        var out = Math.max(text.l - px, px - text.r, text.t - py, py - text.b);
+        var clear = 0.1 + 0.9 * Math.max(0, Math.min(1, (out + 16) / 64));
+
+        ctx.globalAlpha = clear * fadeIn * fadeOut * (0.4 + 0.35 * Math.min(1, t * 1.5));
 
         ctx.drawImage(sprites[blur], px - size, py - size, size * 2, size * 2);
       }

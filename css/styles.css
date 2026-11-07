@@ -1618,6 +1618,7 @@ ul[role="list"] {
 .band.about-intro .container { display: grid; gap: var(--space-3); }
 .band.about-intro p { max-width: 60ch; font-size: var(--text-lg); line-height: 1.55; }
 .band.about-intro + .about-grid { margin-top: var(--space-6); }
+.about-grid + .section { margin-top: var(--space-4); }
 
 /* Moving "endless" background in the black band (see js/band-bg.js) */
 .band[data-band-bg] {
@@ -1644,4 +1645,10 @@ ul[role="list"] {
 
 .band[data-band-bg] .touchpoints__tile:hover {
   background: color-mix(in srgb, var(--color-band-text) 13%, transparent);
+}
+
+/* About hero: tools carousel inside the black band */
+.band.about-intro .marquee { max-width: 720px; padding-top: var(--space-4); }
+.band.about-intro .icon-row li {
+  background: color-mix(in srgb, var(--color-band-text) 10%, transparent);
 }
