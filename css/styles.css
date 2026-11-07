@@ -109,6 +109,15 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Pointing hand on everything clickable */
+a[href],
+button:not(:disabled),
+summary,
+label[for],
+[role="button"] {
+  cursor: pointer;
+}
+
 /* In-page links (like "View my work") stop below the sticky header */
 [id] {
   scroll-margin-top: 88px;
@@ -1508,13 +1517,13 @@ ul[role="list"] {
 }
 
 
-/* 10. Version B (testing on Home first)
-   A very light grey page so white cards pop, plus a full-width black band.
-   To roll it out to another page, add class="page-home" (or rename it) to
-   that page's <body>.
+/* 10. Version B, site-wide
+   A very light grey page so white cards pop, plus full-width black bands.
+   Every page's <body> has class="theme-b". Remove it to go back to the
+   plain white style on that page.
    ========================================================================== */
 
-.page-home {
+.theme-b {
   --color-bg: #f5f5f5;
   --color-card: #ffffff;
   --color-band: #141414;
@@ -1522,7 +1531,7 @@ ul[role="list"] {
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .page-home {
+  :root:not([data-theme="light"]) .theme-b {
     --color-bg: #141414;
     --color-card: #1e1e1e;
     --color-band: #0a0a0a;
@@ -1530,7 +1539,7 @@ ul[role="list"] {
   }
 }
 
-:root[data-theme="dark"] .page-home {
+:root[data-theme="dark"] .theme-b {
   --color-bg: #141414;
   --color-card: #1e1e1e;
   --color-band: #0a0a0a;
@@ -1538,15 +1547,45 @@ ul[role="list"] {
 }
 
 /* White cards with no outline: they sit on the grey instead */
-.page-home .stats__item,
-.page-home .testimonial,
-.page-home .testimonials li:first-child .testimonial {
+.theme-b .stats__item,
+.theme-b .testimonial,
+.theme-b .testimonials li:first-child .testimonial,
+.theme-b .panel:not(.panel--ink),
+.theme-b .case-section blockquote,
+.theme-b .case-nav__link {
   border-color: transparent;
   background: var(--color-card);
 }
 
-.page-home .hero__slot {
+.theme-b .hero__slot {
   background-color: var(--color-card);
+}
+
+/* Work list, experience and courses: each row becomes a white card */
+.theme-b .work-list,
+.theme-b .experience,
+.theme-b .course-list {
+  display: grid;
+  gap: var(--space-1);
+  border-top: 0;
+}
+
+.theme-b .work-row,
+.theme-b .job,
+.theme-b .course {
+  padding: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+}
+
+.theme-b .work-row { transition: box-shadow 0.2s; }
+.theme-b .work-row:hover { box-shadow: 0 0 0 1px var(--color-line); }
+
+.theme-b .case-nav__link { transition: box-shadow 0.2s; }
+.theme-b .case-nav__link:hover {
+  background: var(--color-card);
+  box-shadow: 0 0 0 1px var(--color-line);
 }
 
 /* Full-width band */
@@ -1557,6 +1596,9 @@ ul[role="list"] {
 .band--ink {
   --color-feature-bg: var(--color-band);
   --color-feature-text: var(--color-band-text);
+  --color-ink: var(--color-band-text);
+  --color-body: color-mix(in srgb, var(--color-band-text) 82%, transparent);
+  --color-muted: color-mix(in srgb, var(--color-band-text) 60%, transparent);
   background: var(--color-band);
   color: var(--color-band-text);
 }
@@ -1569,4 +1611,71 @@ ul[role="list"] {
   padding: 0;
   border-radius: 0;
   background: transparent;
+}
+
+/* About intro as a black band right under the header */
+.band.about-intro { padding-block: clamp(var(--space-8), 10vw, var(--space-12)); }
+.band.about-intro .container { display: grid; gap: var(--space-3); }
+.band.about-intro p { max-width: 60ch; font-size: var(--text-lg); line-height: 1.55; }
+.band.about-intro + .about-grid { margin-top: var(--space-6); }
+
+/* Moving background in the black band (see js/band-bg.js) */
+.band[data-band-bg] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.band[data-band-bg] > .container { position: relative; }
+
+.band-bg,
+.band-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Tiles go see-through so the motion shows behind them */
+.band[data-band-bg] .touchpoints__tile {
+  background: color-mix(in srgb, var(--color-band-text) 7%, transparent);
+}
+
+.band[data-band-bg] .touchpoints__tile:hover {
+  background: color-mix(in srgb, var(--color-band-text) 13%, transparent);
+}
+
+/* Option 2, grid: a floor of dots scrolling toward the horizon. CSS only. */
+.band-grid {
+  perspective: 900px;
+  perspective-origin: 50% 0%;
+  -webkit-mask: linear-gradient(to bottom, transparent 34%, #000 85%);
+          mask: linear-gradient(to bottom, transparent 34%, #000 85%);
+}
+
+.band-grid::before {
+  content: "";
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  top: 30%;
+  height: 200%;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--color-band-text) 50%, transparent) 1.5px, transparent 2px);
+  background-size: 32px 32px;
+  transform: rotateX(62deg);
+  transform-origin: 50% 0%;
+  animation: band-grid-move 2.4s linear infinite;
+  will-change: transform;
+}
+
+/* Moves exactly one dot row toward the horizon, then loops seamlessly */
+@keyframes band-grid-move {
+  from { transform: rotateX(62deg) translateY(0); }
+  to   { transform: rotateX(62deg) translateY(-32px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band-grid::before { animation: none; }
 }
