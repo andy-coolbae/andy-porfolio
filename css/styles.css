@@ -265,6 +265,19 @@ ul[role="list"] {
   text-decoration: underline;
 }
 
+/* External links: diagonal arrow (drawn with a mask so it takes the text colour) */
+.link-arrow--out::after {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.35em;
+  vertical-align: -0.05em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 
 /* 4. Components
    ========================================================================== */
@@ -1487,4 +1500,68 @@ ul[role="list"] {
   .work-row__media img {
     transition: none;
   }
+}
+
+
+/* 10. Version B (testing on Home first)
+   A very light grey page so white cards pop, plus a full-width black band.
+   To roll it out to another page, add class="page-home" (or rename it) to
+   that page's <body>.
+   ========================================================================== */
+
+.page-home {
+  --color-bg: #f5f5f5;
+  --color-card: #ffffff;
+  --color-band: #141414;
+  --color-band-text: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .page-home {
+    --color-bg: #141414;
+    --color-card: #1e1e1e;
+    --color-band: #0a0a0a;
+    --color-band-text: #f2f2f2;
+  }
+}
+
+:root[data-theme="dark"] .page-home {
+  --color-bg: #141414;
+  --color-card: #1e1e1e;
+  --color-band: #0a0a0a;
+  --color-band-text: #f2f2f2;
+}
+
+/* White cards with no outline: they sit on the grey instead */
+.page-home .stats__item,
+.page-home .testimonial,
+.page-home .testimonials li:first-child .testimonial {
+  border-color: transparent;
+  background: var(--color-card);
+}
+
+.page-home .hero__slot {
+  background-color: var(--color-card);
+}
+
+/* Full-width band */
+.band {
+  padding-block: clamp(var(--space-8), 8vw, var(--space-12));
+}
+
+.band--ink {
+  --color-feature-bg: var(--color-band);
+  --color-feature-text: var(--color-band-text);
+  background: var(--color-band);
+  color: var(--color-band-text);
+}
+
+.band + .section,
+.section + .band { margin-top: var(--space-4); }
+
+/* Touchpoints inside the band: the band is the black box now */
+.touchpoints--band {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
 }

@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/main.js" defer></script>
 </head>
-<body>
+<body class="page-home">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===== Header ===== -->
@@ -141,8 +141,10 @@
     </section>
 
     <!-- ===== Skills: two groups, design vs marketing ===== -->
-    <section class="container reveal" aria-labelledby="skills-title">
-      <div class="touchpoints">
+    <!-- Full-width black band. Version B test (Home only for now). -->
+    <section class="band band--ink reveal" aria-labelledby="skills-title">
+      <div class="container">
+      <div class="touchpoints touchpoints--band">
         <div class="touchpoints__intro">
           <h2 id="skills-title">One brand, all touchpoints</h2>
           <a class="touchpoints__link" href="/about/">More details about me &rarr;</a>
@@ -192,6 +194,7 @@
           </div>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- ===== Testimonials ===== -->
@@ -240,7 +243,7 @@
           </li>
       </ul>
       <p class="testimonials-more">
-        <a class="link-arrow" href="https://www.linkedin.com/in/andy-nguyen-640746223/" target="_blank" rel="noopener">View it on my profile</a>
+        <a class="link-arrow link-arrow--out" href="https://www.linkedin.com/in/andy-nguyen-640746223/" target="_blank" rel="noopener">View it on my LinkedIn</a>
       </p>
     </section>
   </main>
