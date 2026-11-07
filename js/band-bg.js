@@ -2,8 +2,9 @@
    Moving background for the black touchpoints band ("endless" horizon).
    Turn it on with data-band-bg on a .band.
 
-   Dots enter from the edges, out of focus, and flow into one focal point
-   in the center. On the way they shrink, get sharper, and fade out.
+   Dots appear softly around the middle and drift outward toward you:
+   small and sharp at first, growing and going out of focus as they reach
+   the edges, where they fade away. The very center stays clear.
 
    Kept light on purpose:
    - one <canvas>, capped at 2x pixel density
@@ -32,7 +33,7 @@
     sprites.push(c);
   }
 
-  var Z_START = 0.2, Z_END = 2.4;
+  var Z_NEAR = 0.2, Z_FAR = 1.3;   /* depth at the edges / where dots appear */
 
   function setup(band) {
     var canvas = document.createElement("canvas");
@@ -43,14 +44,14 @@
 
     var w = 0, h = 0, dots = [], running = false, raf = 0, last = 0;
 
-    /* A new dot starts near you (small z), somewhere around the edges */
+    /* A new dot appears far away (large z), just off the center */
     function newDot(anyDepth) {
       var a = Math.random() * Math.PI * 2;
-      var r = 0.7 + Math.random() * 0.6;
+      var r = 0.9 + Math.random() * 0.5;
       return {
         x: Math.cos(a) * r,
         y: Math.sin(a) * r,
-        z: anyDepth ? Z_START * Math.pow(Z_END / Z_START, Math.random()) : Z_START * (1 + Math.random() * 0.3)
+        z: anyDepth ? Z_NEAR * Math.pow(Z_FAR / Z_NEAR, Math.random()) : Z_FAR * (1 - Math.random() * 0.1)
       };
     }
 
@@ -70,25 +71,25 @@
       ctx.clearRect(0, 0, w, h);
       var cx = w / 2, cy = h / 2;
       var sx = w * 0.1, sy = h * 0.1;          /* how far out the edges start */
-      var grow = 1 + dt * 0.0001;              /* speed toward the center */
+      var grow = 1 + dt * 0.0001;              /* speed outward */
 
       for (var i = 0; i < dots.length; i++) {
         var p = dots[i];
-        p.z *= grow;
-        if (p.z > Z_END) { dots[i] = p = newDot(false); }
+        p.z /= grow;
+        if (p.z < Z_NEAR) { dots[i] = p = newDot(false); }
 
         var px = cx + (p.x * sx) / p.z;
         var py = cy + (p.y * sy) / p.z;
 
-        /* 0 at the edges (near you), 1 at the focal point */
-        var t = Math.log(p.z / Z_START) / Math.log(Z_END / Z_START);
+        /* 0 at the edges (near you), 1 where the dot appears */
+        var t = Math.log(p.z / Z_NEAR) / Math.log(Z_FAR / Z_NEAR);
 
         var blur = Math.round((1 - Math.min(1, t * 1.8)) * (LEVELS - 1));
         var size = 1.1 / p.z + 0.5;                   /* radius in px */
         size *= 1 + blur * 0.3;                      /* soft dots spread wider */
 
-        var fadeIn = Math.min(1, t * 8);
-        var fadeOut = Math.min(1, (1 - t) * 2.5);
+        var fadeIn = Math.min(1, (1 - t) * 3);   /* appears gently */
+        var fadeOut = Math.min(1, t * 6);        /* leaves at the edges */
         ctx.globalAlpha = fadeIn * fadeOut * (0.25 + 0.45 * Math.min(1, t * 1.5));
 
         ctx.drawImage(sprites[blur], px - size, py - size, size * 2, size * 2);
