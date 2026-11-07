@@ -61,7 +61,7 @@
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.round(Math.min(140, (w * h) / 7000));
+      var count = Math.round(Math.min(55, (w * h) / 16000));
       dots = [];
       for (var i = 0; i < count; i++) dots.push(newDot(true));
     }
@@ -70,7 +70,7 @@
       ctx.clearRect(0, 0, w, h);
       var cx = w / 2, cy = h / 2;
       var sx = w * 0.1, sy = h * 0.1;          /* how far out the edges start */
-      var grow = 1 + dt * 0.00032;             /* speed toward the center */
+      var grow = 1 + dt * 0.0001;              /* speed toward the center */
 
       for (var i = 0; i < dots.length; i++) {
         var p = dots[i];
@@ -84,8 +84,8 @@
         var t = Math.log(p.z / Z_START) / Math.log(Z_END / Z_START);
 
         var blur = Math.round((1 - Math.min(1, t * 1.8)) * (LEVELS - 1));
-        var size = 2.2 / p.z + 1;                    /* radius in px */
-        size *= 1 + blur * 0.35;                     /* soft dots spread wider */
+        var size = 1.1 / p.z + 0.5;                   /* radius in px */
+        size *= 1 + blur * 0.3;                      /* soft dots spread wider */
 
         var fadeIn = Math.min(1, t * 8);
         var fadeOut = Math.min(1, (1 - t) * 2.5);
