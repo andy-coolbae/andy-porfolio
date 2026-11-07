@@ -91,7 +91,7 @@
         var c = content.getBoundingClientRect();
         text = { l: c.left - rect.left, t: c.top - rect.top, r: c.right - rect.left, b: c.bottom - rect.top };
       }
-      var count = Math.round(Math.min(90, (w * h) / 10000));
+      var count = Math.round(Math.min(130, (w * h) / 7000));
       dots = [];
       for (var i = 0; i < count; i++) dots.push(newDot(true));
     }
