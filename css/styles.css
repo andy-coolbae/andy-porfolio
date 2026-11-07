@@ -447,7 +447,7 @@ ul[role="list"] {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2) var(--space-4);
-  padding-block: var(--space-4);
+  padding-block: var(--space-4) var(--space-12); /* extra room below so floating bars never cover the icons */
   font-size: var(--text-sm);
 }
 
@@ -1638,9 +1638,11 @@ ul[role="list"] {
   pointer-events: none;
 }
 
-/* Tiles go see-through so the motion shows behind them */
+/* Tiles are frosted glass: dots passing behind them get blurred */
 .band[data-band-bg] .touchpoints__tile {
   background: color-mix(in srgb, var(--color-band-text) 7%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+          backdrop-filter: blur(6px);
 }
 
 .band[data-band-bg] .touchpoints__tile:hover {
