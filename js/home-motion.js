@@ -24,11 +24,12 @@
   if (!scenes.length) return;
 
   var state = scenes.map(function (el) {
-    return { el: el, p: 0, enter: 0, tp: 0, te: 0, tx: 0, exit: 0 };
+    return { el: el, p: 0, enter: 0, tp: 0, te: 0 };
   });
 
-  /* The black band's scene turns the whole page dark while it plays, so
-     the page never splits into a light and a dark block */
+  /* The black band's scene turns the whole page dark, and it stays dark
+     through the quotes and footer, so the page never splits into a light
+     and a dark block */
   var tintScene = null;
   state.forEach(function (s) { if (s.el.classList.contains("scene--touch")) tintScene = s; });
   var dark = false;
@@ -46,7 +47,6 @@
       s.te = clamp(1 - r.top / vh);
       var travel = r.height - vh;
       s.tp = travel > 0 ? clamp(-r.top / travel) : 0;
-      s.tx = clamp(1 - r.bottom / vh);       /* 0 -> 1 while it scrolls away */
     });
   }
 
@@ -59,16 +59,12 @@
       s.enter += de * 0.14;
       if (Math.abs(dp) < 0.0005) s.p = s.tp; else moving = true;
       if (Math.abs(de) < 0.0005) s.enter = s.te; else moving = true;
-      var dx = s.tx - s.exit;
-      s.exit += dx * 0.14;
-      if (Math.abs(dx) < 0.0005) s.exit = s.tx; else moving = true;
       s.el.style.setProperty("--p", s.p.toFixed(4));
       s.el.style.setProperty("--enter", s.enter.toFixed(4));
     });
     if (tintScene) {
-      var a = clamp((tintScene.enter - 0.15) / 0.5);
-      var b = clamp((tintScene.exit - 0.35) / 0.4);
-      var tint = a * (1 - b);
+      /* dark from here to the end of the page (quotes and footer too) */
+      var tint = clamp((tintScene.enter - 0.15) / 0.5);
       root.style.setProperty("--tint", tint.toFixed(3));
       var isDark = tint > 0.5;
       if (isDark !== dark) { dark = isDark; root.classList.toggle("is-dark-zone", dark); }
@@ -91,6 +87,17 @@
     var t = title.getBoundingClientRect();
     var shift = (stage.top + stage.height / 2) - (t.top + t.height / 2);
     title.style.setProperty("--shift", Math.round(shift) + "px");
+
+    /* Same for the touchpoints heading */
+    var th = document.querySelector(".scene--touch .touchpoints__intro");
+    if (th) {
+      th.style.transform = "none";
+      var ts = th.closest(".scene__stage").getBoundingClientRect();
+      var tr = th.getBoundingClientRect();
+      th.style.transform = "";
+      var tshift = (ts.top + ts.height / 2) - (tr.top + tr.height / 2);
+      th.style.setProperty("--tshift", Math.round(tshift) + "px");
+    }
   }
 
   function enable() {

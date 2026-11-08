@@ -158,6 +158,54 @@
 }
 
 
+/* --- Quotes stay on black, then the footer joins them --- */
+.section--quotes {
+  --color-on-ink: var(--color-band);
+  --color-line: color-mix(in srgb, var(--color-band-text) 12%, transparent);
+}
+
+.section--quotes .section__header {
+  justify-content: center;
+  text-align: center;
+}
+
+.section--quotes .testimonial,
+.section--quotes .testimonials li:first-child .testimonial {
+  border: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-band-text) 5%, transparent);
+}
+
+.testimonials-more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+
+.section--quotes .testimonials-more .link-arrow {
+  padding: 12px 22px;
+  border: 1px solid color-mix(in srgb, var(--color-band-text) 30%, transparent);
+  border-radius: var(--radius-pill);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.section--quotes .testimonials-more .link-arrow:hover {
+  border-color: var(--color-band-text);
+  background: var(--color-band-text);
+  color: var(--color-band);
+  text-decoration: none;
+}
+
+.page-home .site-footer {
+  --color-ink: var(--color-band-text);
+  --color-muted: color-mix(in srgb, var(--color-band-text) 55%, transparent);
+  --color-on-ink: var(--color-band);
+  margin-top: 0;
+  border-top-color: color-mix(in srgb, var(--color-band-text) 12%, transparent);
+  background: var(--color-band);
+  color: var(--color-band-text);
+}
+
+
 /* 2. Hover states
    ========================================================================== */
 
@@ -180,6 +228,7 @@
 }
 
 .float-card__media {
+  position: relative;
   display: block;
   overflow: hidden;
   border-radius: calc(var(--radius-lg) - 8px);
@@ -213,18 +262,22 @@
   color: var(--color-muted);
 }
 
+/* "View this project" pill, centred on the picture */
 .float-card__go {
   position: absolute;
-  top: 22px;
-  right: 22px;
-  padding: 6px 14px;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  padding: 10px 18px;
+  white-space: nowrap;
   border-radius: var(--radius-pill);
   background: var(--color-ink);
   color: var(--color-on-ink);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 600;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
   opacity: 0;
-  transform: translateY(-6px) scale(0.9);
+  transform: translate(-50%, calc(-50% + 10px)) scale(0.9);
   transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 
@@ -239,7 +292,7 @@
 .float-card__link:focus-visible .float-card__media img { transform: scale(1.08); }
 
 .float-card__link:hover .float-card__go,
-.float-card__link:focus-visible .float-card__go { opacity: 1; transform: none; }
+.float-card__link:focus-visible .float-card__go { opacity: 1; transform: translate(-50%, -50%); }
 
 .float-cards:has(.float-card__link:hover) .float-card__link:not(:hover) {
   opacity: 0.45;
@@ -262,13 +315,14 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-ink) 7%, transparent), transparent 70%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-ink) 9%, transparent), transparent 70%);
   opacity: 0;
   transition: opacity 0.4s ease;
 }
 
 .testimonial[data-spotlight]:hover {
-  box-shadow: 0 30px 60px -30px rgba(20, 20, 20, 0.3);
+  border-color: color-mix(in srgb, var(--color-ink) 28%, transparent);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
 }
 
 .testimonial[data-spotlight]:hover::before { opacity: 1; }
@@ -441,10 +495,12 @@
   color: var(--color-body);
 }
 
-/* --- Scene 3: One brand, all touchpoints. The page is dark by now; the
-   heading rises in, then the two groups play in turn. --- */
+/* --- Scene 3: One brand, all touchpoints. The page is dark by now.
+   The heading rises in at the centre of the screen (like "Selected work"),
+   moves up, then the first box appears in the middle, slides left, and the
+   second box comes in from the right. --- */
 .scenes .scene--touch {
-  height: 340vh;
+  height: 380vh;
   overflow: visible;           /* the sticky stage needs this */
   background: transparent;
 }
@@ -461,39 +517,45 @@
   width: min(100% - 2 * var(--gutter), var(--container));
   margin-inline: auto;
   padding: 0;
+  gap: var(--space-6);
 }
 
+/* --tshift (set by the script) is how far down the heading must go to sit
+   in the middle of the screen */
 .scenes .scene--touch .touchpoints__intro {
-  --h: clamp(0, (var(--enter) - 0.55) / 0.4, 1);
+  --h: clamp(0, (var(--enter) - 0.5) / 0.4, 1);
+  --k: clamp(0, (var(--p) - 0.03) / 0.16, 1);
   opacity: var(--h);
-  transform: translateY(calc((1 - var(--h)) * 60px));
+  transform: translateY(calc(var(--tshift, 0px) * (1 - var(--k)) + (1 - var(--h)) * 40px));
 }
 
-/* First group starts centred, then moves left to make room */
+/* First box: rises in at the centre, then moves left to make room */
 .scenes .scene--touch .touchpoints__group:first-child {
-  --s: clamp(0, (var(--p) - 0.42) / 0.3, 1);
-  transform: translateX(calc((1 - var(--s)) * (50% + var(--space-4) / 2)));
-}
-
-.scenes .scene--touch .touchpoints__group:first-child .touchpoints__label,
-.scenes .scene--touch .touchpoints__group:first-child .touchpoints__tile {
-  --g: clamp(0, (var(--p) - 0.06 - var(--i, 0) * 0.05) / 0.16, 1);
+  --g: clamp(0, (var(--p) - 0.13) / 0.16, 1);
+  --s: clamp(0, (var(--p) - 0.44) / 0.28, 1);
   opacity: var(--g);
-  transform: translateY(calc((1 - var(--g)) * 40px));
+  transform: translate(calc((1 - var(--s)) * (50% + var(--space-4) / 2)), calc((1 - var(--g)) * 60px));
 }
 
-/* Second group slides in from the right */
+.scenes .scene--touch .touchpoints__group:first-child .touchpoints__item {
+  --gi: clamp(0, (var(--p) - 0.18 - var(--i, 0) * 0.04) / 0.14, 1);
+  opacity: var(--gi);
+  transform: translateY(calc((1 - var(--gi)) * 24px));
+}
+
+/* Second box slides in from the right */
 .scenes .scene--touch .touchpoints__group:last-child {
-  --s2: clamp(0, (var(--p) - 0.46) / 0.3, 1);
+  --s2: clamp(0, (var(--p) - 0.48) / 0.28, 1);
   opacity: var(--s2);
   transform: translateX(calc((1 - var(--s2)) * 45vw));
 }
 
-.scenes .scene--touch .touchpoints__group:last-child .touchpoints__tile {
-  --g2: clamp(0, (var(--p) - 0.52 - var(--i, 0) * 0.05) / 0.2, 1);
-  opacity: var(--g2);
-  transform: translateY(calc((1 - var(--g2)) * 30px));
+.scenes .scene--touch .touchpoints__group:last-child .touchpoints__item {
+  --gi: clamp(0, (var(--p) - 0.58 - var(--i, 0) * 0.04) / 0.14, 1);
+  opacity: var(--gi);
+  transform: translateY(calc((1 - var(--gi)) * 24px));
 }
 
-/* Quotes come right after the band */
-.scenes .section--quotes { margin-top: var(--space-8); }
+/* Quotes follow on the same black: no edge between the two */
+.scenes .section--quotes { background: transparent; }
+.scenes .page-home .site-footer { background: transparent; }
