@@ -71,7 +71,7 @@
             </div>
             <div>
               <dt>Client</dt>
-              <dd>me</dd>
+              <dd>Personal project</dd>
             </div>
             <div>
               <dt>Project Role</dt>
@@ -94,7 +94,7 @@
         <section class="case-section reveal">
           <h2>Overview</h2>
           <p>I started this project for two reasons: to experiment with motion graphics using Claude, and to see how I&#x27;d improve a website I once designed.</p>
-          <p>What does AI do well? It builds fast, matches my design closely and can quickly implement several versions to compare. Where does it still need a designer? Design guidelines, consistency, and noticing when the motion feels off.</p>
+          <p>What does AI do well? It builds fast, matches my design closely, and can quickly build several versions to compare. Where does it still need a designer? Design guidelines, consistency, and noticing when the motion feels off.</p>
           <ul>
             <li><strong>Duration:</strong> Roughly 3 days (we only rebuilt the existing page).</li>
             <li><strong>Tools:</strong> Figma for the source design, Claude to write the code from my prompts and feedback.</li>
@@ -119,8 +119,8 @@
         <section class="case-section reveal">
           <h2>How it started</h2>
           <h3>The reimagining I threw away</h3>
-          <p>My first try had no rules. I asked for a full reimagining of gridly.com, keeping the content and images. It didn&#x27;t work. It looked like a concept, not like Gridly. I learned that I need to be very specific about what I want, and that Claude didn&#x27;t know Gridly&#x27;s design system yet.</p>
-          <h3>Try again</h3>
+          <p>My first try had no rules. I asked for a full reimagining of gridly.com, keeping the content and images. It didn&#x27;t work. It looked like a concept, not like Gridly. I learned that I needed to be very specific about what I wanted, and that Claude didn&#x27;t know Gridly&#x27;s design system yet.</p>
+          <h3>Trying again</h3>
           <p>So I went back to the start: I exported the homepage from Figma as an SVG and had it rebuilt in code. Every illustration and icon came straight from my design file.</p>
           <p>With a faithful rebuild in place, it became easy to see what could be improved and tested.</p>
         </section>
@@ -129,26 +129,26 @@
           <h2>Bring the product to life</h2>
           <h3>Transitions</h3>
           <ul>
-            <li><strong>Scroll reveal.</strong> Before: &quot;everything is already there when users not even scroll down yet.&quot; I asked for &quot;a little transition move up or fade up.&quot; Sections now fade up in a short stagger as you reach them.</li>
+            <li><strong>Scroll reveal.</strong> Before, everything was already on screen before visitors even scrolled. I asked for &quot;a little transition, move up or fade up.&quot; Sections now fade up in a short stagger as you reach them.</li>
             <li><strong>Play, pause, loop.</strong> Each animation starts when it scrolls into view, pauses when it leaves, and rests 1s after its last action before looping.</li>
             <li><strong>Stacking banners.</strong> The CMS, TMS and CAT banners stick as you scroll while the next one slides over. I tuned it to equal heights, full overlap, no shrinking, with the covered banner fading out.</li>
-            <li><strong>Feature tabs.</strong> The platform section opens one feature at a time. A progress bar moves to the next one every 7 seconds, and hovering pauses it..</li>
+            <li><strong>Feature tabs.</strong> The platform section opens one feature at a time. A progress bar moves to the next one every 7 seconds, and hovering pauses it.</li>
           </ul>
           <figure class="media media--video">
             <video src="/images/ai-vibe-coding/02-transitions-scroll.mp4" poster="/images/ai-vibe-coding/02-transitions-scroll-poster.jpg" width="1920" height="824" muted loop playsinline preload="metadata" data-autoplay aria-label="Scrolling through the rebuilt page, with sections fading up and banners stacking"></video>
           </figure>
           <h3>Animated graphics</h3>
           <p><strong>The mascot.</strong> I started small: &quot;maybe mascot pushing the cart (though he&#x27;s only moving in one spot), some lines running to indicate motion, and files in the cart moving a bit side to side.&quot; Then I refined the details: the legs swing and the head tilts a little.</p>
-          <p>The result still has a bit of graphic tearing but it was exciting to see the mascot in motion!</p>
+          <p>The result still has a bit of graphic tearing, but it was exciting to see the mascot in motion!</p>
           <figure class="media media--video">
             <video src="/images/ai-vibe-coding/03-mascot-walk-loop.mp4" poster="/images/ai-vibe-coding/03-mascot-walk-loop-poster.jpg" width="1920" height="950" muted loop playsinline preload="metadata" data-autoplay aria-label="Gridly mascot pushing a cart of files in a walking loop"></video>
           </figure>
-          <p><strong>CMS, TMS and CAT:</strong> My first version was a mess, the actions were all over the place and made no sense. So I gave Claude some real product videos, and now every step matches the app better (not perfect!).</p>
+          <p><strong>CMS, TMS and CAT:</strong> My first version was a mess: the actions were all over the place and made no sense. So I gave Claude some real product videos, and now every step matches the app better (not perfect!).</p>
           <ul>
-            <li><strong>CMS:</strong> edit an English cell, French and German refill, media files appear, a &quot;Japanese (jaJP)&quot; column is added.</li>
+            <li><strong>CMS:</strong> an English cell is edited, French and German refill, media files appear, and a &quot;Japanese (jaJP)&quot; column is added.</li>
             <li><strong>TMS:</strong> language bars fill, the Pre-translation wizard runs, a job is delivered, and jobs turn from In progress to Done one by one.</li>
             <li><strong>CAT:</strong> Translation Memory fills the empty German segments from a 90% match, a translator ticks the row, and QA passes.</li>
-            <li><strong>Stacked Banner on Scroll:</strong> They are three modules on one platform, so this makes them feel unified and invites visitors to scroll through.</li>
+            <li><strong>Stacked banners on scroll:</strong> They&#x27;re three modules on one platform, so stacking them makes them feel unified and invites visitors to keep scrolling.</li>
           </ul>
         </section>
 
@@ -156,7 +156,7 @@
           <h2>Rework each section for impact</h2>
           <p>With the motion in place, I reviewed the page section by section. For each one, I asked what it should make the visitor feel or understand. The graphics changed, but I stayed true to the copy and Gridly&#x27;s design system.</p>
           <h3>Hero</h3>
-          <p>The mascot truly made an impression! But I wanted to test a completely different layout, one that many SaaS products use today: showing the product UI, and not as a static image.</p>
+          <p>The mascot truly made an impression! But I wanted to test a completely different layout, one that many SaaS products use today: showing the live product UI instead of a static image.</p>
           <ul>
             <li><strong>Change:</strong> I built Version B, which swaps the mascot for a large Gridly grid that fades off the right edge and plays on a short loop. I also added an eyebrow pill reading &quot;Now with Localization Agent&quot; with a running gradient border.</li>
             <li><strong>Reason:</strong> Real product UI tells visitors what Gridly is in the first second: game strings being translated in a grid, not an illustration they have to decode. Its subtle movement makes visitors stop and scan the section. The &quot;Now with Localization Agent&quot; eyebrow sits right above the headline, so the newest feature is the first thing people read, and its running gradient border pulls the eye there without shouting.</li>
@@ -191,7 +191,7 @@
           <h3>Closing CTA</h3>
           <ul>
             <li><strong>Change:</strong> It&#x27;s now a full-width band on the brand gradient, with centered text and a horizontal sync graphic.</li>
-            <li><strong>Reason:</strong> End on the same idea as the hero, everything in sync.</li>
+            <li><strong>Reason:</strong> End on the same idea as the hero: everything in sync.</li>
           </ul>
           <figure class="media media--video">
             <video src="/images/ai-vibe-coding/08-closing-cta.mp4" poster="/images/ai-vibe-coding/08-closing-cta-poster.jpg" width="1920" height="762" muted loop playsinline preload="metadata" data-autoplay aria-label="Closing call-to-action band with an animated sync graphic"></video>
@@ -200,23 +200,23 @@
 
         <section class="case-section reveal">
           <h2>How I directed the work</h2>
-          <p>Vibe coding moved my job from executing to directing. It feels like working with a co-worker but you need to supervise them. A change usually came back in minutes, so I could judge it on the real page and decide the next step.</p>
-          <h4>1. Critique first, then making decision</h4>
-          <blockquote><p>&quot;Does the layout makes impact or does it need improvement?&quot;</p></blockquote>
-          <h4>2. Testing.</h4>
+          <p>Vibe coding moved my job from executing to directing. It felt like working with a coworker you need to supervise. A change usually came back in minutes, so I could judge it on the real page and decide the next step.</p>
+          <h4>1. Critique first, then decide</h4>
+          <blockquote><p>&quot;Does the layout make an impact, or does it need improvement?&quot;</p></blockquote>
+          <h4>2. Test versions side by side</h4>
           <p>I rarely judged a version on its own. For the hero, I had two versions built: A with the mascot and B with product UI. A switch on the live page flipped between them, so I could compare them in place before choosing B.</p>
-          <h4>3. Guard the brand.</h4>
-          <blockquote><p>AI does make mistakes, <em>like, a lot</em></p></blockquote>
+          <h4>3. Guard the brand</h4>
+          <blockquote><p>AI does make mistakes, <em>like, a lot</em>.</p></blockquote>
         </section>
 
         <section class="case-section reveal">
           <h2>What I learned</h2>
           <ul>
-            <li><strong>Vibe coding is direction, not magic.</strong> The AI built fast, but it guessed when my notes were vague. The good versions came from clear, specific feedback and from me choosing what directions work best for the brand.</li>
+            <li><strong>Vibe coding is direction, not magic.</strong> The AI built fast, but it guessed when my notes were vague. The good versions came from clear, specific feedback and from me choosing which directions worked best for the brand.</li>
             <li><strong>Compare on the real page.</strong> Because a version took minutes, I could test A against B in place, and that settled questions a mockup couldn&#x27;t.</li>
             <li><strong>Our experience and knowledge matter.</strong> AI makes plenty of mistakes, like off-brand colors, tearing shapes in an animation, or a flow drawn as the wrong process. Without human eyes to catch them and say what&#x27;s wrong, the result turns out really messy.</li>
           </ul>
-          <p>Feel free to see the full website in this artifact: <a href="https://claude.ai/artifact/WeDxv1PqsnyibkNGX7xebJ">https://claude.ai/artifact/WeDxv1PqsnyibkNGX7xebJ</a></p>
+          <p>See the full rebuilt homepage here: <a href="https://claude.ai/artifact/WeDxv1PqsnyibkNGX7xebJ">https://claude.ai/artifact/WeDxv1PqsnyibkNGX7xebJ</a></p>
         </section>
       </div>
 
