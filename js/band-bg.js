@@ -46,6 +46,14 @@
 
     var w = 0, h = 0, dots = [], running = false, raf = 0, last = 0;
 
+    /* The dots lean a little toward the cursor. Near dots move more than
+       far ones, which gives a sense of depth. mx/my glide toward tx/ty. */
+    var mx = 0, my = 0, tx = 0, ty = 0;
+    window.addEventListener("pointermove", function (e) {
+      tx = e.clientX / window.innerWidth - 0.5;
+      ty = e.clientY / window.innerHeight - 0.5;
+    }, { passive: true });
+
     /* A new dot appears far away (large z), just off the center */
     function newDot(anyDepth) {
       var a = Math.random() * Math.PI * 2;
@@ -74,14 +82,16 @@
       var cx = w / 2, cy = h / 2;
       var sx = w * 0.1, sy = h * 0.1;          /* how far out the edges start */
       var grow = 1 + dt * 0.0001;              /* speed outward */
+      mx += (tx - mx) * 0.04;
+      my += (ty - my) * 0.04;
 
       for (var i = 0; i < dots.length; i++) {
         var p = dots[i];
         p.z /= grow;
         if (p.z < Z_NEAR) { dots[i] = p = newDot(false); }
 
-        var px = cx + (p.x * sx) / p.z;
-        var py = cy + (p.y * sy) / p.z;
+        var px = cx + (p.x * sx - mx * 14) / p.z;
+        var py = cy + (p.y * sy - my * 14) / p.z;
 
         /* 0 at the edges (near you), 1 where the dot appears */
         var t = Math.log(p.z / Z_NEAR) / Math.log(Z_FAR / Z_NEAR);

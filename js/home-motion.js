@@ -27,11 +27,11 @@
     return { el: el, p: 0, enter: 0, tp: 0, te: 0 };
   });
 
-  /* The black band's scene turns the whole page dark, and it stays dark
-     through the quotes and footer, so the page never splits into a light
-     and a dark block */
-  var tintScene = null;
-  state.forEach(function (s) { if (s.el.classList.contains("scene--touch")) tintScene = s; });
+  /* Once the black section reaches the header, the header turns dark too.
+     The page stays black from there to the footer. */
+  var darkScene = null;
+  state.forEach(function (s) { if (s.el.classList.contains("scene--touch")) darkScene = s; });
+  var header = document.querySelector(".site-header");
   var dark = false;
 
   var raf = 0;
@@ -62,41 +62,49 @@
       s.el.style.setProperty("--p", s.p.toFixed(4));
       s.el.style.setProperty("--enter", s.enter.toFixed(4));
     });
-    if (tintScene) {
-      /* dark from here to the end of the page (quotes and footer too) */
-      var tint = clamp((tintScene.enter - 0.15) / 0.5);
-      root.style.setProperty("--tint", tint.toFixed(3));
-      var isDark = tint > 0.5;
-      if (isDark !== dark) { dark = isDark; root.classList.toggle("is-dark-zone", dark); }
-    }
     raf = moving ? requestAnimationFrame(tick) : 0;
+  }
+
+  function updateHeader() {
+    if (!darkScene || !header) return;
+    var isDark = darkScene.el.getBoundingClientRect().top <= header.offsetHeight;
+    if (isDark !== dark) { dark = isDark; root.classList.toggle("is-dark-zone", dark); }
   }
 
   function onScroll() {
     measure();
+    updateHeader();
     if (!raf) raf = requestAnimationFrame(tick);
   }
 
-  /* The hello line starts centred in the screen: how far down to push it */
+  /* Big headings start in the middle of the screen: how far to move each
+     one. "Middle" means the area under the header, lifted 3% because the
+     true centre looks low to the eye. */
   function layout() {
-    var title = document.querySelector(".intro__title");
-    var intro = document.querySelector(".intro");
-    if (!title || !intro) return;
-    title.style.setProperty("--shift", "0px");
-    var stage = intro.closest(".scene__stage").getBoundingClientRect();
-    var t = title.getBoundingClientRect();
-    var shift = (stage.top + stage.height / 2) - (t.top + t.height / 2);
-    title.style.setProperty("--shift", Math.round(shift) + "px");
+    var vh = window.innerHeight;
+    var hh = header ? header.offsetHeight : 0;
+    var lift = vh * 0.03;
+    root.style.setProperty("--header-h", hh + "px");
 
-    /* Same for the touchpoints heading */
+    /* Hello: at the top of the page its stage starts under the header */
+    var title = document.querySelector(".intro__title");
+    if (title) {
+      title.style.setProperty("--shift", "0px");
+      var stage = title.closest(".scene__stage").getBoundingClientRect();
+      var t = title.getBoundingClientRect();
+      var inStage = t.top + t.height / 2 - stage.top;
+      title.style.setProperty("--shift", Math.round((vh - hh) / 2 - lift - inStage) + "px");
+    }
+
+    /* Touchpoints heading: its stage is pinned at the top, behind the header */
     var th = document.querySelector(".scene--touch .touchpoints__intro");
     if (th) {
       th.style.transform = "none";
       var ts = th.closest(".scene__stage").getBoundingClientRect();
       var tr = th.getBoundingClientRect();
       th.style.transform = "";
-      var tshift = (ts.top + ts.height / 2) - (tr.top + tr.height / 2);
-      th.style.setProperty("--tshift", Math.round(tshift) + "px");
+      var inTouch = tr.top + tr.height / 2 - ts.top;
+      th.style.setProperty("--tshift", Math.round(hh + (vh - hh) / 2 - lift - inTouch) + "px");
     }
   }
 
@@ -108,6 +116,7 @@
     measure();
     state.forEach(function (s) { s.p = s.tp; s.enter = s.te; });
     tick();
+    updateHeader();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
   }
@@ -116,7 +125,6 @@
     if (!on) return;
     on = false;
     root.classList.remove("scenes", "is-dark-zone");
-    root.style.removeProperty("--tint");
     dark = false;
     window.removeEventListener("scroll", onScroll);
     window.removeEventListener("resize", onResize);
@@ -155,7 +163,7 @@
     });
   });
 
-  /* --- Quotes and project cards: soft light that follows the cursor --- */
+  /* --- Quotes and skill boxes: soft light that follows the cursor --- */
   document.querySelectorAll("[data-spotlight]").forEach(function (card) {
     card.addEventListener("pointermove", function (e) {
       var r = card.getBoundingClientRect();
