@@ -60,6 +60,9 @@
       if (Math.abs(dp) < 0.0005) s.p = s.tp; else moving = true;
       if (Math.abs(de) < 0.0005) s.enter = s.te; else moving = true;
       s.el.style.setProperty("--p", s.p.toFixed(4));
+      /* Scenes with two layers in one spot (About): only the layer on show
+         takes the mouse, so the hidden one can't block its hover */
+      if (s.el.hasAttribute("data-swap")) s.el.classList.toggle("is-swapped", s.p >= parseFloat(s.el.getAttribute("data-swap")));
       s.el.style.setProperty("--enter", s.enter.toFixed(4));
     });
     raf = moving ? requestAnimationFrame(tick) : 0;
@@ -67,7 +70,9 @@
 
   function updateHeader() {
     if (!header) return;
-    var line = header.offsetHeight / 2;
+    /* Check what sits just under the header, so it turns dark as soon as
+       black meets it (also at the very top of About) */
+    var line = header.offsetHeight + 1;
     function under(z) {
       var r = z.getBoundingClientRect();
       return r.top <= line && r.bottom > line;
@@ -129,8 +134,7 @@
   function disable() {
     if (!on) return;
     on = false;
-    root.classList.remove("scenes", "is-dark-zone");
-    dark = false;
+    root.classList.remove("scenes");
     window.removeEventListener("scroll", onScroll);
     window.removeEventListener("resize", onResize);
     state.forEach(function (s) {
@@ -150,6 +154,9 @@
   }
 
   update();
+  /* The header colour follows the page on every screen size */
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
   (wide.addEventListener ? wide.addEventListener("change", update) : wide.addListener(update));
   (reduce.addEventListener ? reduce.addEventListener("change", update) : reduce.addListener(update));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (on) layout(); });

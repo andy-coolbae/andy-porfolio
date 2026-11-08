@@ -1228,29 +1228,65 @@ ul[role="list"] {
   border: 1px solid var(--color-line);
 }
 
+/* Two lines:  Company · Industry ........ Dates
+                Role ...................... Location type */
 .job__head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-2);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 4px var(--space-2);
 }
 
-.job__company { font-size: var(--text-lg); }
-
-/* Company name with its industry as a tag beside it; the role goes below */
-.job__head > div {
+.job__name {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
+  align-items: baseline;
+  gap: 2px 10px;
+  font-weight: inherit;
 }
 
-.job__head .job__role { flex-basis: 100%; }
+.job__company {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.job__industry {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.job__industry::before {
+  content: "·";
+  margin-right: 10px;
+}
 
 .job__role,
-.job__dates {
+.job__dates,
+.job__location {
   font-size: var(--text-sm);
   color: var(--color-muted);
+}
+
+.job__role { color: var(--color-body); }
+
+.job__dates,
+.job__location { text-align: right; }
+
+/* Phones: one column. Company, industry, role, then dates · location */
+@media (max-width: 600px) {
+  .job__head {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "name name" "role role" "dates loc";
+    gap: 2px 0;
+  }
+  .job__name { grid-area: name; flex-direction: column; gap: 0; }
+  .job__industry::before { content: none; }
+  .job__role { grid-area: role; }
+  .job__dates { grid-area: dates; text-align: left; }
+  .job__location { grid-area: loc; text-align: left; }
+  .job__location::before { content: "·"; margin: 0 8px; }
 }
 
 .job p {

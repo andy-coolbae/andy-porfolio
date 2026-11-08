@@ -352,6 +352,22 @@
 .panel[data-spotlight]:hover::before,
 .tool-tile[data-spotlight]:hover::before { opacity: 1; }
 
+/* Tool boxes are small, so they also lift, the light is tighter and the
+   icon grows a little */
+.tool-tile[data-spotlight] {
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1), translate 0.4s cubic-bezier(0.2, 0.7, 0.1, 1), box-shadow 0.4s ease, border-color 0.4s ease, background-color 0.4s ease;
+}
+.tool-tile[data-spotlight]::before {
+  background: radial-gradient(90px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-ink) 22%, transparent), transparent 75%);
+}
+.tool-tile img { transition: scale 0.4s cubic-bezier(0.2, 0.7, 0.1, 1); }
+.tool-tile[data-spotlight]:hover { translate: 0 -6px; }
+.tool-tile[data-spotlight]:hover img { scale: 1.12; }
+.band--ink .tool-tile[data-spotlight]:hover {
+  border-color: color-mix(in srgb, var(--color-band-text) 40%, transparent);
+  background-color: color-mix(in srgb, var(--color-band-text) 10%, transparent);
+}
+
 .testimonial__mark { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.1, 1); transform-origin: left bottom; }
 .testimonial[data-spotlight]:hover .testimonial__mark { transform: scale(1.15) rotate(-6deg); }
 
@@ -363,6 +379,8 @@
   .touchpoints__group[data-spotlight],
   .panel[data-spotlight],
   .tool-tile[data-spotlight] { transition: none; transform: none; }
+  .tool-tile[data-spotlight]:hover,
+  .tool-tile[data-spotlight]:hover img { translate: none; scale: none; }
   .float-card__link:hover { transform: none; }
 }
 
@@ -532,6 +550,8 @@
   --color-on-ink: #141414;
   --color-bg: #141414;
   color: var(--color-body);
+  background: var(--color-band, #141414);   /* solid, so it is one surface */
+  border-bottom-color: transparent;          /* with the black below */
 }
 
 /* --- Scene 3: One brand, all touchpoints. The page is dark by now.
@@ -606,7 +626,9 @@
    ========================================================================== */
 
 /* The tools come in one after another when the page opens */
-.about-hero > * { animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+/* "backwards", not "both": a finished animation that still holds opacity
+   stops the frosted tool boxes from blurring the dots behind them */
+.about-hero > * { animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) backwards; }
 .about-hero > :nth-child(2) { animation-delay: 0.08s; }
 .about-hero > :nth-child(3) { animation-delay: 0.16s; }
 .about-hero > :nth-child(4) { animation-delay: 0.24s; }
@@ -646,25 +668,31 @@
   margin: 0;
 }
 
+/* The fade is put on each child, not on the hero itself: opacity on a parent
+   stops the frosted boxes inside it from blurring the dots */
 .scenes .scene--about .about-hero {
   --t: clamp(0, (var(--p) - 0.18) / 0.22, 1);
-  opacity: calc(1 - var(--t));
   transform: translateY(calc(var(--t) * -30vh));
 }
+
+.scenes .scene--about .about-hero > :not(.tool-row),
+.scenes .scene--about .tool-tile { opacity: calc(1 - var(--t)); }
 
 .scenes .scene--about .about-grid {
   position: relative;
   top: var(--header-h, 0px);
   --out: clamp(0, (var(--p) - 0.78) / 0.22, 1);
-  opacity: calc(1 - var(--out) * 0.5);
   transform: translateY(calc(var(--out) * -40vh));
 }
 
 .scenes .scene--about .panel {
   --b: clamp(0, (var(--p) - 0.26 - var(--i, 0) * 0.07) / 0.2, 1);
-  opacity: var(--b);
+  opacity: calc(var(--b) * (1 - var(--out) * 0.5));
   translate: 0 calc((1 - var(--b)) * 25vh);
 }
+
+.scenes .scene--about:not(.is-swapped) .about-grid,
+.scenes .scene--about.is-swapped .about-hero { pointer-events: none; }
 
 /* The light part slides up over the black with a straight edge, while the
    boxes move up out of its way */
