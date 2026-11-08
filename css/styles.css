@@ -1608,7 +1608,8 @@ ul[role="list"] {
 
 .theme-b .job:hover,
 .theme-b .course:hover,
-.theme-b .work-row:hover {
+.theme-b .work-row:hover,
+.theme-b .case-nav__link:hover {
   box-shadow: 0 0 0 1px var(--color-line), 0 18px 40px -24px rgba(20, 20, 20, 0.25);
   transform: translateY(-2px);
 }
@@ -1627,11 +1628,8 @@ ul[role="list"] {
 /* Work rows lift with a border, like the job and course cards on About */
 .theme-b .work-row { transition: box-shadow 0.3s ease, transform 0.3s ease; }
 
-.theme-b .case-nav__link { transition: box-shadow 0.2s; }
-.theme-b .case-nav__link:hover {
-  background: var(--color-card);
-  box-shadow: 0 0 0 1px var(--color-line);
-}
+/* Next / previous project cards: same hover as every other card */
+.theme-b .case-nav__link { transition: box-shadow 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1); }
 
 /* Full-width band */
 .band {
