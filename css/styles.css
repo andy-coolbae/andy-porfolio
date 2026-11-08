@@ -1747,7 +1747,12 @@ ul[role="list"] {
   gap: var(--space-3);
   text-align: center;
 }
-.about-hero__text { max-width: 60ch; font-size: var(--text-lg); line-height: 1.55; }
+/* Small note under the tools row */
+.about-hero__note {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
 .about-intro .about-grid { margin-top: var(--space-8); }
 
 /* Boxes on black: frosted glass, like the skill boxes on Home */
