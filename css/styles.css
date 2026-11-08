@@ -1393,6 +1393,8 @@ ul[role="list"] {
 }
 
 .case-section a { overflow-wrap: anywhere; }
+.case-section .case-cta { margin-top: var(--space-4); }
+.case-section .case-cta .btn { overflow-wrap: normal; text-decoration: none; }
 
 .case-section ul,
 .case-section ol {
