@@ -6,21 +6,25 @@ My graphic design portfolio. It's plain HTML, CSS and a little JavaScript, with 
 
 ```
 /
-├── index.html                  Home
+├── index.html                  Home (scroll scenes)
 ├── work/
-│   ├── index.html              All projects
+│   ├── index.html              All work: project cards, then Side projects
 │   ├── gridly-website/         Case study pages, one folder each
 │   ├── digital-identity/
 │   ├── events/                 Brand Merch & Event
 │   ├── n9-product-launch/
 │   ├── freelance-landing/
-│   └── vibe-coding-gridly/     AI Vibe Coding
-├── about/index.html            About, certificates & courses, experience
+│   └── vibe-coding-gridly/     Motion with Claude
+├── about/index.html            About: tools, how I work, background, experience, courses
 ├── 404.html
-├── css/styles.css              All styles. Colors and fonts are at the top.
-├── js/main.js                  Dark mode, fade-ups, video play/pause, certificate pop-up
+├── css/styles.css              All styles. Colors, fonts and shared tokens are at the top.
+├── css/motion.css              Scroll scenes, card tilt and header colour (Home and About)
+├── js/main.js                  Dark mode, fade-ups, sorting, video play/pause, certificate pop-up
+├── js/motion.js                Scroll scenes, dark header over black areas, card tilt
+├── js/band-bg.js               Moving dots behind the black sections
 ├── images/
-│   ├── <project>/              One folder per project. 00-cover.jpg is the card image.
+│   ├── <project>/              One folder per project. 00-cover-480/1200.webp are the card images.
+│   ├── side-projects/          Covers for the Side projects cards (800px WebP)
 │   ├── about/certificates/
 │   └── shared/                 Icons, logos, testimonial photos, favicon
 └── netlify.toml                Netlify settings
@@ -43,8 +47,12 @@ Each page is one `index.html` file. Find the sentence and edit it. The header an
 
 ## About page icons
 
-- Tool logos live in `images/shared/icons/` as 160×160 squares, so they all show at the same size. The tools row is a running carousel with two copies of the list in `about/index.html`. Add a new tool to both.
+- Tool logos live in `images/shared/icons/` as 160×160 WebP squares, so they all show at the same size. The tools row is one still row in `about/index.html`: copy an `<li class="tool-tile">` to add a tool.
 - Hobby icons are simple outline SVGs written into `about/index.html`. They follow light and dark mode on their own.
+
+## Add a side project
+
+In `work/index.html`, copy one `<li>` in the Side projects list. Put an 800px-wide WebP cover in `images/side-projects/` and set the link to the Behance page.
 
 ## Add a certificate or course
 
@@ -62,8 +70,13 @@ At the top of `css/styles.css`:
 | `--color-border` | #BDBDBD | Strong borders |
 | `--color-line` | #DCDCDC | Dividers, card borders |
 | `--color-surface` | #F2F2F2 | Cards and soft sections |
-| `--color-bg` | #FFFFFF | Page background |
-| `--color-feature-bg` | #141414 | Bold blocks (touchpoints, How I work). Stays dark in dark mode. |
+| `--color-bg` | #F5F5F5 | Page background (light grey, so white cards stand out) |
+| `--color-card` | #FFFFFF | Cards |
+| `--color-band` | #141414 | Black sections (Home "What I design", quotes, About top). Stays dark in dark mode. |
+
+Every page uses the light-grey version (`class="theme-b"` on `<body>`, section 10 of styles.css), which sets the page, card and band colours above.
+
+Shared tokens: `--shadow-hover` is the card hover shadow and `--ease-out` the easing curve for every movement, so all cards and transitions feel the same.
 
 Headings use Poppins (`--font-heading`) and body text uses Inter (`--font-sans`), both loaded from Google Fonts. Bold text uses weight 600, the heaviest weight loaded, so add a weight to the Google Fonts link before using a new one. Dark mode values sit right below the light ones.
 

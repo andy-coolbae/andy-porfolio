@@ -56,6 +56,10 @@
   --radius-pill: 999px;
   --container: 1200px;
   --gutter: clamp(16px, 4vw, 40px);
+
+  /* Motion and hover: shared by every card */
+  --ease-out: var(--ease-out);
+  --shadow-hover: 0 0 0 1px var(--color-line), 0 18px 40px -24px rgba(20, 20, 20, 0.25);
 }
 
 /* Dark theme: follows the system unless the visitor picks Light */
@@ -139,7 +143,6 @@ h2,
 h3,
 h4,
 .site-header__name,
-.stats__value,
 .course__name,
 .case-nav__title {
   font-family: var(--font-heading);
@@ -197,14 +200,6 @@ ul[role="list"] {
   border-radius: 4px;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
 
 .skip-link {
   position: absolute;
@@ -363,9 +358,9 @@ ul[role="list"] {
   background: transparent;
   color: var(--color-ink);
   cursor: pointer;
+  transition: border-color 0.2s;
 }
 
-.theme-toggle { transition: border-color 0.2s; }
 .theme-toggle:hover { border-color: var(--color-ink); }
 
 .theme-toggle svg { width: 18px; height: 18px; }
@@ -524,148 +519,9 @@ ul[role="list"] {
 /* 5. Home page
    ========================================================================== */
 
-/* --- Hero: text on the left, reserved slot on the right --- */
-
-.hero {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-6);
-  align-items: center;
-  padding-block: var(--space-8) var(--space-6);
-}
-
-.hero__title {
-  font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
-  text-wrap: wrap;
-}
-
-.hero__text {
-  margin-top: 1.25rem;
-  max-width: 46ch;
-  font-size: var(--text-lg);
-  line-height: 1.55;
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-4);
-}
-
-/* Reserved for a future interactive element. Replace the empty div in index.html.
-   Hidden on phones and tablets until it has content. */
-.hero__slot {
-  display: none;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
-  background-image:
-    linear-gradient(var(--color-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: -1px -1px;
-}
-
-@media (min-width: 960px) {
-  .hero__slot { display: block; }
-
-  .hero {
-    grid-template-columns: 7fr 5fr;
-    gap: var(--space-8);
-    min-height: min(640px, 78vh);
-  }
-}
-
-/* --- Stats row --- */
-
-.stats {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-2);
-  list-style: none;
-  padding: 0;
-}
-
-.stats__item {
-  padding: var(--space-3);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
-}
-
-.stats__value {
-  display: block;
-  font-size: var(--text-xl);
-  font-weight: 600;
-  color: var(--color-ink);
-  letter-spacing: -0.02em;
-}
-
-.stats__label {
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-@media (min-width: 640px) {
-  .stats { grid-template-columns: repeat(3, 1fr); }
-}
-
-/* --- Project cards (home) --- */
-
-.card-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-4) var(--space-3);
-  list-style: none;
-  padding: 0;
-}
-
-@media (min-width: 720px) {
-  .card-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-.project-card {
-  display: block;
-  text-decoration: none;
-}
-
-.project-card__media {
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  aspect-ratio: 4 / 3;
-}
-
-.project-card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.project-card:hover .project-card__media img {
-  transform: scale(1.03);
-}
-
-.project-card__body {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2);
-  margin-top: var(--space-2);
-}
-
-.project-card__title {
-  font-size: var(--text-lg);
-}
-
-.project-card__tag {
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
 
 /* --- One brand, all touchpoints ---
-   An inverted (ink) block. Skills are split into two groups of numbered tiles:
+   An inverted (ink) block. Skills are split into two groups:
    UI & graphic, and marketing & web. */
 
 .touchpoints {
@@ -702,7 +558,7 @@ ul[role="list"] {
   .touchpoints__groups { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* Each group is one box: a title, then a short numbered list */
+/* Each group is one box: a title, then a short list */
 .touchpoints__group {
   display: grid;
   align-content: start;
@@ -743,7 +599,7 @@ ul[role="list"] {
   line-height: 1.3;
   letter-spacing: -0.01em;
   color: var(--color-feature-text);
-  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1), color 0.3s ease;
+  transition: transform 0.4s var(--ease-out), color 0.3s ease;
 }
 
 .touchpoints__item:hover .touchpoints__name { transform: translateX(6px); }
@@ -1000,12 +856,6 @@ ul[role="list"] {
   border-radius: var(--radius-lg);
   background: var(--color-card);
   text-decoration: none;
-  transition: box-shadow 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
-}
-
-.side-card:hover {
-  box-shadow: 0 0 0 1px var(--color-line), 0 18px 40px -24px rgba(20, 20, 20, 0.25);
-  transform: translateY(-2px);
 }
 
 .side-card__media {
@@ -1079,7 +929,7 @@ ul[role="list"] {
 .panel {
   display: flex;
   flex-direction: column;
-  min-width: 0; /* lets the tools carousel scroll inside the box */
+  min-width: 0;
   padding: clamp(var(--space-3), 4vw, var(--space-4));
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
@@ -1183,36 +1033,6 @@ ul[role="list"] {
   white-space: nowrap;
 }
 
-/* Facts read like the stats row on Home: big value, small label */
-.fact-list {
-  display: grid;
-  margin-top: auto;
-}
-
-.fact-list div {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 4px;
-  padding-block: var(--space-2);
-  border-top: 1px solid var(--color-line);
-}
-
-.fact-list div:first-child { border-top: 0; padding-top: 0; }
-.fact-list div:last-child { padding-bottom: 0; }
-
-.fact-list dt {
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-.fact-list dd {
-  font-family: var(--font-heading);
-  font-size: var(--text-xl);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--color-ink);
-}
 
 /* --- Certificates & courses --- */
 
@@ -1536,17 +1356,6 @@ ul[role="list"] {
   color: var(--color-muted);
 }
 
-.media-grid {
-  display: grid;
-  gap: var(--space-2);
-  margin-block: var(--space-3);
-}
-
-.media-grid .media { margin: 0; }
-
-@media (min-width: 720px) {
-  .media-grid--2 { grid-template-columns: repeat(2, 1fr); }
-}
 
 /* Previous / next project at the end of a case study */
 .case-nav {
@@ -1613,7 +1422,6 @@ ul[role="list"] {
     transition: none;
   }
 
-  .project-card__media img,
   .work-row__media img,
   .side-card__media img {
     transition: none;
@@ -1651,7 +1459,6 @@ ul[role="list"] {
 }
 
 /* White cards with no outline: they sit on the grey instead */
-.theme-b .stats__item,
 .theme-b .testimonial,
 .theme-b .testimonials li:first-child .testimonial,
 .theme-b .panel,
@@ -1661,9 +1468,6 @@ ul[role="list"] {
   background: var(--color-card);
 }
 
-.theme-b .hero__slot {
-  background-color: var(--color-card);
-}
 
 /* Work list, experience and courses: each row becomes a white card */
 .theme-b .experience,
@@ -1682,23 +1486,28 @@ ul[role="list"] {
   background: var(--color-card);
 }
 
-/* About tiles (background, experience, courses): a border and a small lift on hover */
+/* Card hover, the same everywhere on light pages: a thin border, a soft
+   shadow and a small lift. About tiles, Work cards, side projects, and the
+   next/previous project cards all use it. */
 .theme-b .job,
-.theme-b .course {
-  transition: box-shadow 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+.theme-b .course,
+.theme-b .work-row,
+.theme-b .case-nav__link,
+.side-card {
+  transition: box-shadow 0.25s ease, transform 0.35s var(--ease-out);
 }
 
 .theme-b .job:hover,
 .theme-b .course:hover,
 .theme-b .work-row:hover,
-.theme-b .case-nav__link:hover {
-  box-shadow: 0 0 0 1px var(--color-line), 0 18px 40px -24px rgba(20, 20, 20, 0.25);
+.theme-b .case-nav__link:hover,
+.side-card:hover {
+  box-shadow: var(--shadow-hover);
   transform: translateY(-2px);
 }
 
 /* The whole row is one link: hovering anywhere on it also fills the View
    button, so it reads as one clickable tile */
-.work-row { cursor: pointer; }
 .work-row .btn { transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
 .work-row:hover .btn--secondary,
 .work-row:focus-visible .btn--secondary {
@@ -1706,12 +1515,6 @@ ul[role="list"] {
   border-color: var(--color-ink);
   color: var(--color-on-ink);
 }
-
-/* Work rows lift with a border, like the job and course cards on About */
-.theme-b .work-row { transition: box-shadow 0.3s ease, transform 0.3s ease; }
-
-/* Next / previous project cards: same hover as every other card */
-.theme-b .case-nav__link { transition: box-shadow 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1); }
 
 /* Full-width band */
 .band {
@@ -1747,9 +1550,9 @@ ul[role="list"] {
   gap: var(--space-3);
   text-align: center;
 }
-/* Small note under the tools row */
+
+/* Small note under the tools row (the grid gap above is enough space) */
 .about-hero__note {
-  margin-top: var(--space-3);
   font-size: var(--text-sm);
   color: var(--color-muted);
 }
@@ -1796,7 +1599,6 @@ ul[role="list"] {
   background: color-mix(in srgb, var(--color-band-text) 9%, transparent);
 }
 
-/* About hero: tools carousel inside the black band */
 /* Tool boxes on black: frosted like the quote boxes, so the dots behind
    them blur instead of showing through */
 .band--ink .tool-tile {
