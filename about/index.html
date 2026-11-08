@@ -25,6 +25,9 @@
 
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/main.js" defer></script>
+  <script src="/js/band-bg.js" defer></script>
+  <link rel="stylesheet" href="/css/motion.css">
+  <script src="/js/motion.js" defer></script>
 </head>
 <body class="theme-b">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -54,67 +57,73 @@
 
   <!-- ===== Page content ===== -->
   <main id="main">
-    <!-- ===== Hero: tools, as a full-width black band ===== -->
-    <section class="band band--ink about-intro" aria-labelledby="about-title">
-      <div class="container reveal">
-        <p class="eyebrow">Tools I use every day</p>
-        <h1 id="about-title">Figma, Adobe, Canva, and more.</h1>
-        <p>Currently expanding to Framer.</p>
-        <!-- Running carousel. To add a tool, add it to BOTH lists (the second
-             copy makes the loop seamless and is hidden from screen readers). -->
-        <div class="marquee">
-          <ul class="icon-row marquee__track" role="list">
-            <li><img src="/images/shared/icons/tool-figma.webp" alt="Figma" width="160" height="160" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-claude.webp" alt="Claude" width="160" height="160" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-chatgpt.webp" alt="ChatGPT" width="160" height="160" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-notion-white.webp" alt="Notion" width="160" height="160" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-photoshop.webp" alt="Photoshop" width="160" height="160" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-illustrator.webp" alt="Illustrator" width="160" height="160" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-canva.webp" alt="Canva" width="160" height="160" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-slack.webp" alt="Slack" width="160" height="160" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-google-meet.webp" alt="Google Meet" width="160" height="160" decoding="async"></li>
-          </ul>
-          <ul class="icon-row marquee__track" role="list" aria-hidden="true">
-            <li><img src="/images/shared/icons/tool-figma.webp" alt="" width="160" height="160" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-claude.webp" alt="" width="160" height="160" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-chatgpt.webp" alt="" width="160" height="160" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-notion-white.webp" alt="" width="160" height="160" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-photoshop.webp" alt="" width="160" height="160" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-illustrator.webp" alt="" width="160" height="160" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-canva.webp" alt="" width="160" height="160" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-slack.webp" alt="" width="160" height="160" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-google-meet.webp" alt="" width="160" height="160" decoding="async"></li>
-          </ul>
+    <!-- =====================================================================
+         The page opens on black, told as one scroll scene (js/motion.js,
+         css/motion.css): the tools first, then they move up as the two boxes
+         rise in. On phones, with reduced motion or without JavaScript it is
+         a normal page.
+         ===================================================================== -->
+    <section class="scene scene--about band band--ink about-intro" data-scene data-band-bg data-dark aria-labelledby="about-title">
+      <div class="scene__stage">
+        <div class="container about-hero">
+          <p class="eyebrow">Tools I use every day</p>
+          <h1 id="about-title">Figma, Adobe, Canva, and more.</h1>
+          <p class="about-hero__text">Currently expanding to Framer.</p>
+          <!-- Running carousel. To add a tool, add it to BOTH lists (the second
+               copy makes the loop seamless and is hidden from screen readers). -->
+          <div class="marquee">
+            <ul class="icon-row marquee__track" role="list">
+              <li><img src="/images/shared/icons/tool-figma.webp" alt="Figma" width="160" height="160" decoding="async"></li>
+              <li><img src="/images/shared/icons/tool-claude.webp" alt="Claude" width="160" height="160" decoding="async"></li>
+              <li><img src="/images/shared/icons/tool-chatgpt.webp" alt="ChatGPT" width="160" height="160" decoding="async"></li>
+              <li><img src="/images/shared/icons/tool-notion-white.webp" alt="Notion" width="160" height="160" decoding="async"></li>
+              <li><img src="/images/shared/icons/tool-photoshop.webp" alt="Photoshop" width="160" height="160" decoding="async"></li>
+              <li><img src="/images/shared/icons/tool-illustrator.webp" alt="Illustrator" width="160" height="160" decoding="async"></li>
+              <li><img src="/images/shared/icons/tool-canva.webp" alt="Canva" width="160" height="160" decoding="async"></li>
+              <li><img src="/images/shared/icons/tool-slack.webp" alt="Slack" width="160" height="160" decoding="async"></li>
+              <li><img src="/images/shared/icons/tool-google-meet.webp" alt="Google Meet" width="160" height="160" decoding="async"></li>
+            </ul>
+            <ul class="icon-row marquee__track" role="list" aria-hidden="true">
+              <li><img src="/images/shared/icons/tool-figma.webp" alt="" width="160" height="160" decoding="async"></li>
+              <li><img src="/images/shared/icons/tool-claude.webp" alt="" width="160" height="160" decoding="async"></li>
+              <li><img src="/images/shared/icons/tool-chatgpt.webp" alt="" width="160" height="160" decoding="async"></li>
+              <li><img src="/images/shared/icons/tool-notion-white.webp" alt="" width="160" height="160" decoding="async"></li>
+              <li><img src="/images/shared/icons/tool-photoshop.webp" alt="" width="160" height="160" decoding="async"></li>
+              <li><img src="/images/shared/icons/tool-illustrator.webp" alt="" width="160" height="160" decoding="async"></li>
+              <li><img src="/images/shared/icons/tool-canva.webp" alt="" width="160" height="160" decoding="async"></li>
+              <li><img src="/images/shared/icons/tool-slack.webp" alt="" width="160" height="160" decoding="async"></li>
+              <li><img src="/images/shared/icons/tool-google-meet.webp" alt="" width="160" height="160" decoding="async"></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Then: how I work, outside the screen -->
+        <div class="container about-grid" aria-label="How I work and outside the screen">
+          <div class="panel panel--how" data-spotlight style="--i: 0">
+            <p class="panel__label">How I work</p>
+            <h2 class="panel__title panel__title--big">Design with purpose</h2>
+            <p>Great design is more than looking good. It should solve real problems.</p>
+          </div>
+
+          <div class="panel" data-spotlight style="--i: 1">
+            <p class="panel__label">Outside the screen</p>
+            <h2 class="panel__title">Playing games and making aquariums.</h2>
+            <p>That&rsquo;s where you&rsquo;ll find me when I&rsquo;m not designing.</p>
+            <!-- Simple outline icons, drawn in code so they follow light and dark mode -->
+            <ul class="icon-row icon-row--line" role="list">
+              <li title="Gaming"><span class="sr-only">Gaming</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.2" r=".6" fill="currentColor"/><circle cx="17.8" cy="13.6" r=".6" fill="currentColor"/></svg></li>
+              <li title="Music"><span class="sr-only">Music</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></svg></li>
+              <li title="Aquariums"><span class="sr-only">Aquariums</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12c-2-3.5-5-5.5-8.5-5.5S7 9 6 12c1 3 3 5.5 6.5 5.5S19 15.5 21 12z"/><path d="M6 12 2.5 8.5v7z"/><circle cx="16.5" cy="11" r=".6" fill="currentColor"/></svg></li>
+              <li title="Aquascaping"><span class="sr-only">Aquascaping</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4 2.5-7 7-7 0 4.5-3 7-7 7z"/><path d="M12 15.5c0-3-2-5.5-6-5.5 0 3.5 2.5 5.5 6 5.5z"/></svg></li>
+              <li title="Painting"><span class="sr-only">Painting</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-1.8.4-6.6 4.8-9 7.6l1.4 1.4C15.2 10.6 19.6 5.8 20 4z"/><path d="M10.6 12.2c-2 0-3.4 1.4-3.4 3.3 0 1.4-.9 2.4-2.4 2.9 3.5 1.6 7.9.3 7.2-4.8z"/></svg></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== How I work, outside the screen ===== -->
-    <section class="container about-grid reveal" aria-label="How I work and outside the screen">
-      <div class="panel panel--ink">
-        <p class="panel__label">How I work</p>
-        <h2 class="panel__title panel__title--big">Design with purpose</h2>
-        <p>Great design is more than looking good. It should solve real problems.</p>
-      </div>
-
-      <div class="panel">
-        <p class="panel__label">Outside the screen</p>
-        <h2 class="panel__title">Playing games and making aquariums.</h2>
-        <p>That&rsquo;s where you&rsquo;ll find me when I&rsquo;m not designing.</p>
-        <!-- Simple outline icons, drawn in code so they follow light and dark mode -->
-        <ul class="icon-row icon-row--line" role="list">
-          <li title="Gaming"><span class="sr-only">Gaming</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.2" r=".6" fill="currentColor"/><circle cx="17.8" cy="13.6" r=".6" fill="currentColor"/></svg></li>
-          <li title="Music"><span class="sr-only">Music</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></svg></li>
-          <li title="Aquariums"><span class="sr-only">Aquariums</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12c-2-3.5-5-5.5-8.5-5.5S7 9 6 12c1 3 3 5.5 6.5 5.5S19 15.5 21 12z"/><path d="M6 12 2.5 8.5v7z"/><circle cx="16.5" cy="11" r=".6" fill="currentColor"/></svg></li>
-          <li title="Aquascaping"><span class="sr-only">Aquascaping</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4 2.5-7 7-7 0 4.5-3 7-7 7z"/><path d="M12 15.5c0-3-2-5.5-6-5.5 0 3.5 2.5 5.5 6 5.5z"/></svg></li>
-          <li title="Painting"><span class="sr-only">Painting</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-1.8.4-6.6 4.8-9 7.6l1.4 1.4C15.2 10.6 19.6 5.8 20 4z"/><path d="M10.6 12.2c-2 0-3.4 1.4-3.4 3.3 0 1.4-.9 2.4-2.4 2.9 3.5 1.6 7.9.3 7.2-4.8z"/></svg></li>
-        </ul>
-      </div>
-
-    </section>
-
-    <!-- ===== Background ===== -->
-    <section class="container section reveal" aria-labelledby="background-title">
+    <!-- ===== Background (the light part of the page starts here) ===== -->
+    <section class="container section section--after-black reveal" data-light aria-labelledby="background-title">
       <div class="section__header">
         <h2 id="background-title">Background</h2>
       </div>

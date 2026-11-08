@@ -142,13 +142,19 @@
       if (document.hidden) stop(); else if (onScreen) start();
     });
 
-    var resizeTimer, lastWidth = window.innerWidth;
-    window.addEventListener("resize", function () {
-      if (window.innerWidth === lastWidth) return;   /* ignore phone toolbar show/hide */
-      lastWidth = window.innerWidth;
+    /* Redraw at the right size whenever the area changes size (window
+       resize, or a scroll scene turning on and making it full screen).
+       Small height changes from a phone toolbar showing/hiding are ignored. */
+    var resizeTimer, lastW = w, lastH = h;
+    function onResize() {
+      var r = host.getBoundingClientRect();
+      if (Math.abs(r.width - lastW) < 1 && Math.abs(r.height - lastH) < 80) return;
+      lastW = r.width; lastH = r.height;
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () { resize(); draw(16); }, 150);
-    });
+      resizeTimer = setTimeout(function () { resize(); draw(16); }, 100);
+    }
+    if ("ResizeObserver" in window) new ResizeObserver(onResize).observe(host);
+    else window.addEventListener("resize", onResize);
   }
 
   document.querySelectorAll("[data-band-bg]").forEach(setup);

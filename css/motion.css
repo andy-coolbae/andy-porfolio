@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Home page: scenes and motion
+   Scroll scenes and motion (Home and About)
    --------------------------------------------------------------------------
    1. Static layout (phones, reduced motion, no JavaScript)
    2. Hover states (everywhere)
    3. Scroll scenes (html.scenes: wide screens, motion allowed)
 
-   How the scroll motion works: js/home-motion.js writes --p (0 to 1 while
+   How the scroll motion works: js/motion.js writes --p (0 to 1 while
    a scene is pinned) and --enter (0 to 1 while it slides in) on each
    [data-scene]. Each element below picks its own window of that range with
    clamp(), for example "fade in between 25% and 50% of the scene".
@@ -164,9 +164,21 @@
   --color-line: color-mix(in srgb, var(--color-band-text) 12%, transparent);
 }
 
+/* Same heading style as "Selected work" and "One brand, all touchpoints" */
 .section--quotes .section__header {
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
   text-align: center;
+}
+
+.section--quotes .section__header h2 {
+  max-width: 16ch;
+  font-size: var(--text-2xl);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .section--quotes .testimonial,
@@ -304,7 +316,8 @@
 /* Quotes and skill boxes: tilt a little toward the cursor, with a soft
    light under it */
 .testimonial[data-spotlight],
-.touchpoints__group[data-spotlight] {
+.touchpoints__group[data-spotlight],
+.panel[data-spotlight] {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -313,7 +326,8 @@
 }
 
 .testimonial[data-spotlight]::before,
-.touchpoints__group[data-spotlight]::before {
+.touchpoints__group[data-spotlight]::before,
+.panel[data-spotlight]::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -324,13 +338,15 @@
 }
 
 .testimonial[data-spotlight]:hover,
-.touchpoints__group[data-spotlight]:hover {
+.touchpoints__group[data-spotlight]:hover,
+.panel[data-spotlight]:hover {
   border-color: color-mix(in srgb, var(--color-ink) 28%, transparent);
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
 }
 
 .testimonial[data-spotlight]:hover::before,
-.touchpoints__group[data-spotlight]:hover::before { opacity: 1; }
+.touchpoints__group[data-spotlight]:hover::before,
+.panel[data-spotlight]:hover::before { opacity: 1; }
 
 .testimonial__mark { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.1, 1); transform-origin: left bottom; }
 .testimonial[data-spotlight]:hover .testimonial__mark { transform: scale(1.15) rotate(-6deg); }
@@ -340,7 +356,8 @@
   .float-card__link,
   .float-card__media img,
   .testimonial[data-spotlight],
-  .touchpoints__group[data-spotlight] { transition: none; transform: none; }
+  .touchpoints__group[data-spotlight],
+.panel[data-spotlight] { transition: none; transform: none; }
   .float-card__link:hover { transform: none; }
 }
 
@@ -439,9 +456,9 @@
 }
 
 /* --- Scene 2: Selected work. Cards fly in from the corners as the scene
-   arrives, settle around the heading, drift at different speeds, then fade
-   up and away before the black section comes in. --- */
-.scenes .scene--work { height: 330vh; }
+   arrives, settle around the heading, drift at different speeds, then move
+   up as the black section comes in. --- */
+.scenes .scene--work { height: 290vh; }
 
 .scenes .work-stage {
   /* one number for "how far into this scene", arriving + pinned */
@@ -449,11 +466,11 @@
   position: relative;
   height: 100%;
   padding: 0;
-  /* At the end of the scene everything fades up and away (--out), so the
-     black section arrives on a clear page */
-  --out: clamp(0, (var(--p) - 0.7) / 0.22, 1);
-  opacity: calc(1 - var(--out));
-  transform: translateY(calc(var(--out) * -80px));
+  /* At the end of the scene everything moves up (--out) as the black
+     section rises from the bottom, so the black pushes it out of the way */
+  --out: clamp(0, (var(--p) - 0.68) / 0.32, 1);
+  opacity: calc(1 - var(--out) * 0.5);
+  transform: translateY(calc(var(--out) * -45vh));
 }
 
 .scenes .work-stage__center {
@@ -496,8 +513,8 @@
 .scenes .float-card--bl { --rot: 4deg;  --fx: -30vw; --fy: 40vh;  --drift: 20px;  bottom: 2vh;  left: calc(50% - var(--off) - var(--w) / 2 + 2vw); }
 .scenes .float-card--br { --rot: -4deg; --fx: 30vw;  --fy: 40vh;  --drift: -25px; bottom: 4vh;  right: calc(50% - var(--off) - var(--w) / 2 + 2vw); }
 
-/* --- The black section pushes "Selected work" up (straight edge), and the
-   page stays black from there to the footer. --- */
+/* --- The black section rises (straight edge) as "Selected work" moves up,
+   and the page stays black from there to the footer. --- */
 
 /* The header turns dark too while the page is dark */
 .site-header { transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease; }
@@ -517,7 +534,10 @@
    moves up, then the first box appears in the middle, slides left, and the
    second box comes in from the right. --- */
 .scenes .scene--touch {
+  position: relative;
+  z-index: 2;
   height: 380vh;
+  margin-top: -45vh;           /* rises while "Selected work" moves up */
   overflow: visible;           /* the sticky stage needs this */
   background: var(--color-band);
 }
@@ -569,8 +589,88 @@
 }
 
 .scenes .scene--touch .touchpoints__group:last-child .touchpoints__item {
-  --gi: clamp(0, (var(--p) - 0.54 - var(--i, 0) * 0.03) / 0.1, 1);
+  --gi: clamp(0, (var(--p) - 0.7 - var(--i, 0) * 0.03) / 0.1, 1);   /* after the box is in place */
   opacity: var(--gi);
   transform: translateY(calc((1 - var(--gi)) * 24px));
 }
 
+
+
+/* ==========================================================================
+   About: the black opening
+   ========================================================================== */
+
+/* The tools come in one after another when the page opens */
+.about-hero > * { animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+.about-hero > :nth-child(2) { animation-delay: 0.08s; }
+.about-hero > :nth-child(3) { animation-delay: 0.16s; }
+.about-hero > :nth-child(4) { animation-delay: 0.24s; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero > * { animation: none; }
+}
+
+/* One scene: the tools sit in the middle of the screen, then move up and
+   fade as the two boxes rise into the same spot, one after the other.
+   At the end the light part of the page pushes everything up. */
+.scenes .scene--about {
+  height: 320vh;
+  padding-block: 0;
+  overflow: visible;           /* the sticky stage needs this */
+}
+
+.scenes .scene--about .scene__stage {
+  display: grid;
+  place-items: center;
+  /* The tools are seen at the top of the page, when this stage still starts
+     under the header; the boxes are seen later, when it is pinned behind
+     the header. Both are centred in the visible area. */
+  padding-bottom: var(--header-h, 0px);
+}
+
+/* Both layers share the same spot in the middle */
+.scenes .scene--about .about-hero,
+.scenes .scene--about .about-grid {
+  grid-area: 1 / 1;
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin: 0;
+}
+
+.scenes .scene--about .about-hero {
+  --t: clamp(0, (var(--p) - 0.18) / 0.22, 1);
+  opacity: calc(1 - var(--t));
+  transform: translateY(calc(var(--t) * -30vh));
+}
+
+.scenes .scene--about .about-grid {
+  position: relative;
+  top: var(--header-h, 0px);
+  --out: clamp(0, (var(--p) - 0.78) / 0.22, 1);
+  opacity: calc(1 - var(--out) * 0.5);
+  transform: translateY(calc(var(--out) * -40vh));
+}
+
+.scenes .scene--about .panel {
+  --b: clamp(0, (var(--p) - 0.26 - var(--i, 0) * 0.07) / 0.2, 1);
+  opacity: var(--b);
+  translate: 0 calc((1 - var(--b)) * 25vh);
+}
+
+/* The light part slides up over the black with a straight edge, while the
+   boxes move up out of its way */
+.scenes .section--after-black {
+  position: relative;
+  z-index: 2;
+  margin-top: -40vh;
+  padding-top: var(--space-8);
+  background: var(--color-bg);
+  box-shadow: 0 0 0 100vmax var(--color-bg);   /* full width behind the container */
+  clip-path: inset(0 -100vmax);
+}
+
+.scenes .section--after-black.reveal { opacity: 1; transform: none; }

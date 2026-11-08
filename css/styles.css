@@ -365,6 +365,9 @@ ul[role="list"] {
   cursor: pointer;
 }
 
+.theme-toggle { transition: border-color 0.2s; }
+.theme-toggle:hover { border-color: var(--color-ink); }
+
 .theme-toggle svg { width: 18px; height: 18px; }
 .theme-toggle .icon-sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
@@ -974,15 +977,7 @@ ul[role="list"] {
    ========================================================================== */
 
 .about-intro {
-  display: grid;
-  gap: var(--space-3);
   padding-block: var(--space-8) var(--space-6);
-}
-
-.about-intro p {
-  max-width: 60ch;
-  font-size: var(--text-lg);
-  line-height: 1.55;
 }
 
 .about-grid {
@@ -1009,12 +1004,8 @@ ul[role="list"] {
   background: var(--color-bg);
 }
 
-.panel--ink {
-  justify-content: space-between;
-  border-color: transparent;
-  background: var(--color-feature-bg);
-  color: var(--color-feature-text);
-}
+/* "How I work": the big line sits at the bottom of the box */
+.panel--how { justify-content: space-between; }
 
 .panel__label {
   margin-bottom: var(--space-2);
@@ -1023,11 +1014,6 @@ ul[role="list"] {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-muted);
-}
-
-.panel--ink .panel__label {
-  color: inherit;
-  opacity: 0.6;
 }
 
 .panel__title {
@@ -1043,8 +1029,7 @@ ul[role="list"] {
   letter-spacing: -0.02em;
 }
 
-.panel--ink .panel__title { color: var(--color-feature-text); }
-.panel--ink p:last-child { max-width: 36ch; opacity: 0.8; }
+.panel--how p:last-child { max-width: 36ch; }
 
 /* Icons sit in equal tiles, each drawn at the same size */
 .icon-row {
@@ -1542,7 +1527,7 @@ ul[role="list"] {
 .theme-b .stats__item,
 .theme-b .testimonial,
 .theme-b .testimonials li:first-child .testimonial,
-.theme-b .panel:not(.panel--ink),
+.theme-b .panel,
 .theme-b .case-section blockquote,
 .theme-b .case-nav__link {
   border-color: transparent;
@@ -1606,10 +1591,27 @@ ul[role="list"] {
 }
 
 /* About intro as a black band right under the header */
-.band.about-intro { padding-block: clamp(var(--space-8), 10vw, var(--space-12)); }
-.band.about-intro .container { display: grid; gap: var(--space-3); }
-.band.about-intro p { max-width: 60ch; font-size: var(--text-lg); line-height: 1.55; }
-.band.about-intro + .about-grid { margin-top: var(--space-6); }
+/* About opens on black: the tools, centred, then the two boxes */
+.band.about-intro { padding-block: clamp(var(--space-8), 10vw, var(--space-12)) var(--space-6); }
+.about-hero {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+.about-hero__text { max-width: 60ch; font-size: var(--text-lg); line-height: 1.55; }
+.about-intro .about-grid { margin-top: var(--space-8); }
+
+/* Boxes on black: frosted glass, like the skill boxes on Home */
+.band--ink .panel {
+  border-color: color-mix(in srgb, var(--color-band-text) 12%, transparent);
+  background: color-mix(in srgb, var(--color-band-text) 6%, transparent);
+  color: var(--color-body);
+  -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+}
+.band--ink .panel__title { color: var(--color-band-text); }
+.band--ink .icon-row li { background: color-mix(in srgb, var(--color-band-text) 10%, transparent); }
 .about-grid + .section { margin-top: var(--space-4); }
 
 /* Moving "endless" background in the black band (see js/band-bg.js) */
@@ -1642,7 +1644,4 @@ ul[role="list"] {
 }
 
 /* About hero: tools carousel inside the black band */
-.band.about-intro .marquee { max-width: 720px; padding-top: var(--space-4); }
-.band.about-intro .icon-row li {
-  background: color-mix(in srgb, var(--color-band-text) 10%, transparent);
-}
+.band.about-intro .marquee { width: min(100%, 720px); padding-top: var(--space-4); }

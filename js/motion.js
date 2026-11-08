@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Home page scroll scenes
+   Scroll scenes (Home and About)
    --------------------------------------------------------------------------
    Each [data-scene] is a tall wrapper with a sticky stage inside. While you
    scroll through it, this script writes two numbers on the wrapper:
      --enter  0 -> 1 while the scene slides into view
      --p      0 -> 1 while the stage is pinned (the scene "plays")
-   css/home-motion.css turns those numbers into motion.
+   css/motion.css turns those numbers into motion.
 
    The numbers glide toward the scroll position instead of jumping, which
    gives the soft, eased feel. Only transform and opacity change, so the
@@ -27,10 +27,10 @@
     return { el: el, p: 0, enter: 0, tp: 0, te: 0 };
   });
 
-  /* Once the black section reaches the header, the header turns dark too.
-     The page stays black from there to the footer. */
-  var darkScene = null;
-  state.forEach(function (s) { if (s.el.classList.contains("scene--touch")) darkScene = s; });
+  /* The header turns dark while a black area ([data-dark]) is under it,
+     unless a light area ([data-light]) has slid over that black area */
+  var darkZones = [].slice.call(document.querySelectorAll("[data-dark]"));
+  var lightZones = [].slice.call(document.querySelectorAll("[data-light]"));
   var header = document.querySelector(".site-header");
   var dark = false;
 
@@ -66,8 +66,13 @@
   }
 
   function updateHeader() {
-    if (!darkScene || !header) return;
-    var isDark = darkScene.el.getBoundingClientRect().top <= header.offsetHeight;
+    if (!header) return;
+    var line = header.offsetHeight / 2;
+    function under(z) {
+      var r = z.getBoundingClientRect();
+      return r.top <= line && r.bottom > line;
+    }
+    var isDark = darkZones.some(under) && !lightZones.some(under);
     if (isDark !== dark) { dark = isDark; root.classList.toggle("is-dark-zone", dark); }
   }
 
@@ -98,7 +103,7 @@
 
     /* Touchpoints heading: its stage is pinned at the top, behind the header */
     var th = document.querySelector(".scene--touch .touchpoints__intro");
-    if (th) {
+    if (th && on) {
       th.style.transform = "none";
       var ts = th.closest(".scene__stage").getBoundingClientRect();
       var tr = th.getBoundingClientRect();
@@ -154,16 +159,17 @@
   var stageEl = document.querySelector(".work-stage");
   document.querySelectorAll(".float-card__link").forEach(function (link) {
     link.addEventListener("pointerenter", function () {
-      if (!hoverTitle) return;
+      if (!hoverTitle || !stageEl) return;
       hoverTitle.textContent = link.getAttribute("data-title");
       stageEl.classList.add("is-hovering");
     });
     link.addEventListener("pointerleave", function () {
-      stageEl.classList.remove("is-hovering");
+      if (stageEl) stageEl.classList.remove("is-hovering");
     });
   });
 
-  /* --- Quotes and skill boxes: soft light that follows the cursor --- */
+  /* --- Cards on black (quotes, skill boxes, About boxes): soft light that
+     follows the cursor, and a slight tilt toward it --- */
   document.querySelectorAll("[data-spotlight]").forEach(function (card) {
     card.addEventListener("pointermove", function (e) {
       var r = card.getBoundingClientRect();
