@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/main.js" defer></script>
   <script src="/js/band-bg.js" defer></script>
+  <link rel="stylesheet" href="/css/home-motion.css">
+  <script src="/js/home-motion.js" defer></script>
 </head>
 <body class="page-home theme-b">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -55,118 +57,132 @@
 
   <!-- ===== Page content ===== -->
   <main id="main">
-    <!-- ===== Hero: text on the left, reserved slot on the right ===== -->
-    <section class="container hero" aria-labelledby="hero-title">
-      <div class="hero__content reveal">
-        <h1 class="hero__title" id="hero-title">Hello, I'm Andy Nguyen,<br> a graphic designer.</h1>
-        <p class="hero__text">I enjoy turning ideas into practical work. For almost five years at Gridly, a Swedish localization platform, I designed everything from the website to campaigns, event booths and merch.</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#work">View my work</a>
+    <!-- =====================================================================
+         Home is told as scroll "scenes" (see js/home-motion.js and
+         css/home-motion.css). Each scene is a tall wrapper with a sticky
+         stage inside; scrolling plays the scene. On phones, with reduced
+         motion or without JavaScript, everything shows as a normal page.
+         ===================================================================== -->
+
+    <!-- ===== Scene 1: Hello -> paragraph -> highlights ===== -->
+    <section class="scene scene--hero" data-scene aria-labelledby="hero-title">
+      <div class="scene__stage">
+        <div class="container intro">
+          <h1 class="intro__title" id="hero-title">
+            <span class="line"><span>Hello, I'm Andy Nguyen,</span></span>
+            <span class="line line--muted"><span>a graphic designer.</span></span>
+          </h1>
+          <p class="intro__text">For almost five years at Gridly, a Swedish localization platform, I designed everything from the website to campaigns, event booths, and merch.</p>
+          <ul class="highlights" role="list" aria-label="At a glance">
+            <li class="highlights__item" style="--i: 0">
+              <span class="highlights__value">In-house</span>
+              <span class="highlights__label">Designing with business in mind</span>
+            </li>
+            <li class="highlights__item" style="--i: 1">
+              <span class="highlights__value">UI Focused</span>
+              <span class="highlights__label">Focused on digital experiences</span>
+            </li>
+            <li class="highlights__item" style="--i: 2">
+              <span class="highlights__value">8+</span>
+              <span class="highlights__label">Years of practice</span>
+            </li>
+          </ul>
+        </div>
+        <p class="scroll-cue" aria-hidden="true"><span>Scroll</span></p>
+      </div>
+    </section>
+
+    <!-- ===== Scene 2: Selected work, 4 projects around the heading ===== -->
+    <section class="scene scene--work" id="work" data-scene aria-labelledby="work-title">
+      <div class="scene__stage">
+        <div class="work-stage">
+          <div class="work-stage__center">
+            <p class="eyebrow">2018 &ndash; 2026</p>
+            <h2 class="work-stage__title" id="work-title">
+              <span class="work-stage__default">Selected<br>work</span>
+              <span class="work-stage__hover" aria-hidden="true"></span>
+            </h2>
+            <a class="link-arrow" href="/work/">See all projects</a>
+          </div>
+          <ul class="float-cards" role="list">
+          <li class="float-card float-card--tl" style="--i: 0">
+            <a class="float-card__link" href="/work/gridly-website/" data-title="Gridly Website">
+              <span class="float-card__media">
+                <img src="/images/gridly-website/00-cover-1200.webp" srcset="/images/gridly-website/00-cover-1200.webp 1200w, /images/gridly-website/00-cover.jpg 2400w" sizes="(min-width: 960px) 30vw, 100vw" alt="Gridly website hero on a laptop-style frame with the mascot and customer logos" width="2400" height="1737" loading="lazy" decoding="async">
+              </span>
+              <span class="float-card__info">
+                <span class="float-card__title">Gridly Website</span>
+                <span class="float-card__tag">Gridly &middot; Website / UI</span>
+              </span>
+              <span class="float-card__go" aria-hidden="true">View &#8599;</span>
+            </a>
+          </li>
+          <li class="float-card float-card--tr" style="--i: 1">
+            <a class="float-card__link" href="/work/digital-identity/" data-title="Digital Identity">
+              <span class="float-card__media">
+                <img src="/images/digital-identity/00-cover-1200.webp" srcset="/images/digital-identity/00-cover-1200.webp 1200w, /images/digital-identity/00-cover.jpg 2400w" sizes="(min-width: 960px) 30vw, 100vw" alt="Gridly campaign visuals featuring the mascot on three stacked cards" width="2400" height="1737" loading="lazy" decoding="async">
+              </span>
+              <span class="float-card__info">
+                <span class="float-card__title">Digital Identity</span>
+                <span class="float-card__tag">Gridly &middot; Visual Design</span>
+              </span>
+              <span class="float-card__go" aria-hidden="true">View &#8599;</span>
+            </a>
+          </li>
+          <li class="float-card float-card--bl" style="--i: 2">
+            <a class="float-card__link" href="/work/events/" data-title="Brand Merch &amp; Event">
+              <span class="float-card__media">
+                <img src="/images/brand-merch-event/00-cover-1200.webp" srcset="/images/brand-merch-event/00-cover-1200.webp 1200w, /images/brand-merch-event/00-cover.jpg 2400w" sizes="(min-width: 960px) 30vw, 100vw" alt="Gridly trade show booth with the mascot, customer logos and a branded counter" width="1762" height="1321" loading="lazy" decoding="async">
+              </span>
+              <span class="float-card__info">
+                <span class="float-card__title">Brand Merch &amp; Event</span>
+                <span class="float-card__tag">Gridly &middot; Event / POSM</span>
+              </span>
+              <span class="float-card__go" aria-hidden="true">View &#8599;</span>
+            </a>
+          </li>
+          <li class="float-card float-card--br" style="--i: 3">
+            <a class="float-card__link" href="/work/n9-product-launch/" data-title="N9 Product Visual">
+              <span class="float-card__media">
+                <img src="/images/n9-product-visual/00-cover-1200.webp" srcset="/images/n9-product-visual/00-cover-1200.webp 1200w, /images/n9-product-visual/00-cover.jpg 2400w" sizes="(min-width: 960px) 30vw, 100vw" alt="Nimbus9 phone case key visual on a dark background" width="2400" height="1737" loading="lazy" decoding="async">
+              </span>
+              <span class="float-card__info">
+                <span class="float-card__title">N9 Product Visual</span>
+                <span class="float-card__tag">Nimbus9 &middot; Product Campaign</span>
+              </span>
+              <span class="float-card__go" aria-hidden="true">View &#8599;</span>
+            </a>
+          </li>
+          </ul>
         </div>
       </div>
-
-      <!-- Reserved for a future interactive element. Put it inside this div. -->
-      <div class="hero__slot reveal" style="--reveal-delay: 150ms" aria-hidden="true"></div>
     </section>
 
-    <!-- ===== Stats ===== -->
-    <section class="container reveal" aria-label="At a glance">
-      <ul class="stats">
-        <li class="stats__item">
-          <span class="stats__value">In-house</span>
-          <span class="stats__label">Designing with business in mind</span>
-        </li>
-        <li class="stats__item">
-          <span class="stats__value">UI Focused</span>
-          <span class="stats__label">Focused on digital experiences</span>
-        </li>
-        <li class="stats__item">
-          <span class="stats__value">8+</span>
-          <span class="stats__label">Years of practice</span>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ===== Selected work ===== -->
-    <section class="container section" id="work" aria-labelledby="work-title">
-      <div class="section__header reveal">
-        <h2 id="work-title">Selected Work</h2>
-        <a class="link-arrow" href="/work/">See all</a>
-      </div>
-      <ul class="card-grid" role="list">
-          <li class="reveal" style="--reveal-delay: 0ms">
-            <a class="project-card" href="/work/gridly-website/">
-              <div class="project-card__media">
-                <img src="/images/gridly-website/00-cover-1200.webp" srcset="/images/gridly-website/00-cover-1200.webp 1200w, /images/gridly-website/00-cover.jpg 2400w" sizes="(min-width: 720px) 50vw, 100vw" alt="Gridly website hero on a laptop-style frame with the mascot and customer logos" width="2400" height="1737" loading="lazy" decoding="async">
-              </div>
-              <div class="project-card__body">
-                <h3 class="project-card__title">Gridly Website</h3>
-                <span class="project-card__tag">Gridly</span>
-              </div>
-            </a>
-          </li>
-          <li class="reveal" style="--reveal-delay: 100ms">
-            <a class="project-card" href="/work/digital-identity/">
-              <div class="project-card__media">
-                <img src="/images/digital-identity/00-cover-1200.webp" srcset="/images/digital-identity/00-cover-1200.webp 1200w, /images/digital-identity/00-cover.jpg 2400w" sizes="(min-width: 720px) 50vw, 100vw" alt="Gridly campaign visuals featuring the mascot on three stacked cards" width="2400" height="1737" loading="lazy" decoding="async">
-              </div>
-              <div class="project-card__body">
-                <h3 class="project-card__title">Digital Identity</h3>
-                <span class="project-card__tag">Gridly</span>
-              </div>
-            </a>
-          </li>
-          <li class="reveal" style="--reveal-delay: 0ms">
-            <a class="project-card" href="/work/events/">
-              <div class="project-card__media">
-                <img src="/images/brand-merch-event/00-cover-1200.webp" srcset="/images/brand-merch-event/00-cover-1200.webp 1200w, /images/brand-merch-event/00-cover.jpg 2400w" sizes="(min-width: 720px) 50vw, 100vw" alt="Gridly trade show booth with the mascot, customer logos and a branded counter" width="1762" height="1321" loading="lazy" decoding="async">
-              </div>
-              <div class="project-card__body">
-                <h3 class="project-card__title">Brand Merch &amp; Event</h3>
-                <span class="project-card__tag">Gridly</span>
-              </div>
-            </a>
-          </li>
-          <li class="reveal" style="--reveal-delay: 100ms">
-            <a class="project-card" href="/work/n9-product-launch/">
-              <div class="project-card__media">
-                <img src="/images/n9-product-visual/00-cover-1200.webp" srcset="/images/n9-product-visual/00-cover-1200.webp 1200w, /images/n9-product-visual/00-cover.jpg 2400w" sizes="(min-width: 720px) 50vw, 100vw" alt="Nimbus9 phone case key visual on a dark background" width="2400" height="1737" loading="lazy" decoding="async">
-              </div>
-              <div class="project-card__body">
-                <h3 class="project-card__title">N9 Product Visual</h3>
-                <span class="project-card__tag">Nimbus9</span>
-              </div>
-            </a>
-          </li>
-      </ul>
-    </section>
-
-    <!-- ===== Skills: two groups, design vs marketing ===== -->
-    <!-- Full-width black band -->
-    <section class="band band--ink reveal" data-band-bg aria-labelledby="skills-title">
-      <div class="container">
-      <div class="touchpoints touchpoints--band">
-        <div class="touchpoints__intro">
-          <h2 id="skills-title">One brand, all touchpoints</h2>
-          <a class="touchpoints__link" href="/about/">More details about me &rarr;</a>
-        </div>
-        <div class="touchpoints__groups">
+    <!-- ===== Scene 3: One brand, all touchpoints (black band) ===== -->
+    <section class="scene scene--touch band band--ink" data-scene data-band-bg aria-labelledby="skills-title">
+      <div class="scene__stage">
+        <div class="container touchpoints touchpoints--band">
+          <div class="touchpoints__intro">
+            <h2 id="skills-title">One brand, all touchpoints</h2>
+            <a class="touchpoints__link" href="/about/">More details about me &rarr;</a>
+          </div>
+          <div class="touchpoints__groups">
           <div class="touchpoints__group">
             <p class="touchpoints__label">UI &amp; graphic</p>
             <ul class="touchpoints__tiles" role="list">
-              <li class="touchpoints__tile">
+              <li class="touchpoints__tile" style="--i: 0">
                 <span class="touchpoints__num">01</span>
                 <span class="touchpoints__name">Brand design systems</span>
               </li>
-              <li class="touchpoints__tile">
+              <li class="touchpoints__tile" style="--i: 1">
                 <span class="touchpoints__num">02</span>
                 <span class="touchpoints__name">Product visuals and mockups</span>
               </li>
-              <li class="touchpoints__tile">
+              <li class="touchpoints__tile" style="--i: 2">
                 <span class="touchpoints__num">03</span>
                 <span class="touchpoints__name">Event and merch design</span>
               </li>
-              <li class="touchpoints__tile">
+              <li class="touchpoints__tile" style="--i: 3">
                 <span class="touchpoints__num">04</span>
                 <span class="touchpoints__name">Presentation and pitch decks</span>
               </li>
@@ -175,37 +191,37 @@
           <div class="touchpoints__group">
             <p class="touchpoints__label">Marketing &amp; web</p>
             <ul class="touchpoints__tiles" role="list">
-              <li class="touchpoints__tile">
+              <li class="touchpoints__tile" style="--i: 0">
                 <span class="touchpoints__num">05</span>
                 <span class="touchpoints__name">Landing pages and web design</span>
               </li>
-              <li class="touchpoints__tile">
+              <li class="touchpoints__tile" style="--i: 1">
                 <span class="touchpoints__num">06</span>
                 <span class="touchpoints__name">Campaign and social visuals</span>
               </li>
-              <li class="touchpoints__tile">
+              <li class="touchpoints__tile" style="--i: 2">
                 <span class="touchpoints__num">07</span>
                 <span class="touchpoints__name">HTML/CSS Basics</span>
               </li>
-              <li class="touchpoints__tile">
+              <li class="touchpoints__tile" style="--i: 3">
                 <span class="touchpoints__num">08</span>
                 <span class="touchpoints__name">AI-assisted design workflows</span>
               </li>
             </ul>
           </div>
+          </div>
         </div>
-      </div>
       </div>
     </section>
 
     <!-- ===== Testimonials ===== -->
-    <section class="container section" aria-labelledby="testimonials-title">
+    <section class="container section section--quotes" aria-labelledby="testimonials-title">
       <div class="section__header reveal">
         <h2 id="testimonials-title">Words from people I've worked with</h2>
       </div>
       <ul class="testimonials" role="list">
           <li class="reveal" style="--reveal-delay: 0ms">
-            <figure class="testimonial">
+            <figure class="testimonial" data-spotlight>
               <svg class="testimonial__mark" viewBox="0 0 40 32" fill="currentColor" aria-hidden="true"><path d="M0 32V19.2C0 8.6 5.4 2.2 16.2 0l1.6 4.6C12 6.4 9 9.8 8.6 14.8H16V32H0zm22 0V19.2C22 8.6 27.4 2.2 38.2 0l1.6 4.6C34 6.4 31 9.8 30.6 14.8H38V32H22z"/></svg>
               <h3 class="testimonial__pull">…a fantastic communicator and team player.</h3>
               <blockquote>
@@ -224,7 +240,7 @@
             </figure>
           </li>
           <li class="reveal" style="--reveal-delay: 100ms">
-            <figure class="testimonial">
+            <figure class="testimonial" data-spotlight>
               <svg class="testimonial__mark" viewBox="0 0 40 32" fill="currentColor" aria-hidden="true"><path d="M0 32V19.2C0 8.6 5.4 2.2 16.2 0l1.6 4.6C12 6.4 9 9.8 8.6 14.8H16V32H0zm22 0V19.2C22 8.6 27.4 2.2 38.2 0l1.6 4.6C34 6.4 31 9.8 30.6 14.8H38V32H22z"/></svg>
               <h3 class="testimonial__pull">…a real professional eye for design.</h3>
               <blockquote>

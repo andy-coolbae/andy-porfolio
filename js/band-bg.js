@@ -39,7 +39,9 @@
     var canvas = document.createElement("canvas");
     canvas.className = "band-bg";
     canvas.setAttribute("aria-hidden", "true");
-    band.prepend(canvas);
+    /* Inside a scroll scene the dots live on the sticky stage */
+    var host = band.querySelector(".scene__stage") || band;
+    host.prepend(canvas);
     var ctx = canvas.getContext("2d");
 
     var w = 0, h = 0, dots = [], running = false, raf = 0, last = 0;
@@ -56,7 +58,7 @@
     }
 
     function resize() {
-      var rect = band.getBoundingClientRect();
+      var rect = host.getBoundingClientRect();
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = rect.width; h = rect.height;
       canvas.width = Math.round(w * dpr);
@@ -123,7 +125,7 @@
       new IntersectionObserver(function (entries) {
         onScreen = entries[0].isIntersecting;
         if (onScreen && !document.hidden) start(); else stop();
-      }).observe(band);
+      }).observe(host);
     } else { onScreen = true; start(); }
 
     document.addEventListener("visibilitychange", function () {
