@@ -712,10 +712,12 @@ ul[role="list"] {
   border-color: color-mix(in srgb, var(--color-feature-text) 24%, transparent);
 }
 
+/* Group title: a small label, so the list below leads */
 .touchpoints__label {
-  font-size: var(--text-xl);
-  letter-spacing: -0.02em;
-  color: var(--color-feature-text);
+  font-size: var(--text-md);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: color-mix(in srgb, var(--color-feature-text) 60%, transparent);
 }
 
 .touchpoints__list {
@@ -730,17 +732,15 @@ ul[role="list"] {
 
 .touchpoints__name {
   display: inline-block;
-  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem);
-  font-weight: 400;
+  font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.5rem);
+  font-weight: 500;
   line-height: 1.3;
-  color: color-mix(in srgb, var(--color-feature-text) 85%, transparent);
+  letter-spacing: -0.01em;
+  color: var(--color-feature-text);
   transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1), color 0.3s ease;
 }
 
-.touchpoints__item:hover .touchpoints__name {
-  color: var(--color-feature-text);
-  transform: translateX(6px);
-}
+.touchpoints__item:hover .touchpoints__name { transform: translateX(6px); }
 
 /* --- Testimonials ---
    Card layout: quote mark, a short pull line in bold, the full quote,
