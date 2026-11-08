@@ -1611,6 +1611,17 @@ ul[role="list"] {
   transform: translateY(-2px);
 }
 
+/* The whole row is one link: hovering anywhere on it also fills the View
+   button, so it reads as one clickable tile */
+.work-row { cursor: pointer; }
+.work-row .btn { transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+.work-row:hover .btn--secondary,
+.work-row:focus-visible .btn--secondary {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
 /* Work rows lift with a border, like the job and course cards on About */
 .theme-b .work-row { transition: box-shadow 0.3s ease, transform 0.3s ease; }
 
