@@ -69,32 +69,18 @@
           <p class="eyebrow">Tools I use every day</p>
           <h1 id="about-title">Figma, Adobe, Canva, and more.</h1>
           <p class="about-hero__text">Currently expanding to Framer.</p>
-          <!-- Running carousel. To add a tool, add it to BOTH lists (the second
-               copy makes the loop seamless and is hidden from screen readers). -->
-          <div class="marquee">
-            <ul class="icon-row marquee__track" role="list">
-              <li><img src="/images/shared/icons/tool-figma.webp" alt="Figma" width="160" height="160" decoding="async"></li>
-              <li><img src="/images/shared/icons/tool-claude.webp" alt="Claude" width="160" height="160" decoding="async"></li>
-              <li><img src="/images/shared/icons/tool-chatgpt.webp" alt="ChatGPT" width="160" height="160" decoding="async"></li>
-              <li><img src="/images/shared/icons/tool-notion-white.webp" alt="Notion" width="160" height="160" decoding="async"></li>
-              <li><img src="/images/shared/icons/tool-photoshop.webp" alt="Photoshop" width="160" height="160" decoding="async"></li>
-              <li><img src="/images/shared/icons/tool-illustrator.webp" alt="Illustrator" width="160" height="160" decoding="async"></li>
-              <li><img src="/images/shared/icons/tool-canva.webp" alt="Canva" width="160" height="160" decoding="async"></li>
-              <li><img src="/images/shared/icons/tool-slack.webp" alt="Slack" width="160" height="160" decoding="async"></li>
-              <li><img src="/images/shared/icons/tool-google-meet.webp" alt="Google Meet" width="160" height="160" decoding="async"></li>
-            </ul>
-            <ul class="icon-row marquee__track" role="list" aria-hidden="true">
-              <li><img src="/images/shared/icons/tool-figma.webp" alt="" width="160" height="160" decoding="async"></li>
-              <li><img src="/images/shared/icons/tool-claude.webp" alt="" width="160" height="160" decoding="async"></li>
-              <li><img src="/images/shared/icons/tool-chatgpt.webp" alt="" width="160" height="160" decoding="async"></li>
-              <li><img src="/images/shared/icons/tool-notion-white.webp" alt="" width="160" height="160" decoding="async"></li>
-              <li><img src="/images/shared/icons/tool-photoshop.webp" alt="" width="160" height="160" decoding="async"></li>
-              <li><img src="/images/shared/icons/tool-illustrator.webp" alt="" width="160" height="160" decoding="async"></li>
-              <li><img src="/images/shared/icons/tool-canva.webp" alt="" width="160" height="160" decoding="async"></li>
-              <li><img src="/images/shared/icons/tool-slack.webp" alt="" width="160" height="160" decoding="async"></li>
-              <li><img src="/images/shared/icons/tool-google-meet.webp" alt="" width="160" height="160" decoding="async"></li>
-            </ul>
-          </div>
+          <!-- Tools: one still row. To add a tool, copy an <li>. -->
+          <ul class="tool-row" role="list">
+            <li class="tool-tile" data-spotlight title="Figma"><img src="/images/shared/icons/tool-figma.webp" alt="Figma" width="160" height="160" decoding="async"></li>
+            <li class="tool-tile" data-spotlight title="Claude"><img src="/images/shared/icons/tool-claude.webp" alt="Claude" width="160" height="160" decoding="async"></li>
+            <li class="tool-tile" data-spotlight title="ChatGPT"><img src="/images/shared/icons/tool-chatgpt.webp" alt="ChatGPT" width="160" height="160" decoding="async"></li>
+            <li class="tool-tile" data-spotlight title="Notion"><img src="/images/shared/icons/tool-notion-white.webp" alt="Notion" width="160" height="160" decoding="async"></li>
+            <li class="tool-tile" data-spotlight title="Photoshop"><img src="/images/shared/icons/tool-photoshop.webp" alt="Photoshop" width="160" height="160" decoding="async"></li>
+            <li class="tool-tile" data-spotlight title="Illustrator"><img src="/images/shared/icons/tool-illustrator.webp" alt="Illustrator" width="160" height="160" decoding="async"></li>
+            <li class="tool-tile" data-spotlight title="Canva"><img src="/images/shared/icons/tool-canva.webp" alt="Canva" width="160" height="160" decoding="async"></li>
+            <li class="tool-tile" data-spotlight title="Slack"><img src="/images/shared/icons/tool-slack.webp" alt="Slack" width="160" height="160" decoding="async"></li>
+            <li class="tool-tile" data-spotlight title="Google Meet"><img src="/images/shared/icons/tool-google-meet.webp" alt="Google Meet" width="160" height="160" decoding="async"></li>
+          </ul>
         </div>
 
         <!-- Then: how I work, outside the screen -->
@@ -155,6 +141,7 @@
             <div class="job__head">
               <div>
                 <h3 class="job__company">Gridly</h3>
+                <span class="tag job__industry">SaaS Localization Platform</span>
                 <span class="job__role">Graphic Designer - Full Time</span>
               </div>
               <span class="job__dates">Jan 2022 - Oct 2026</span>
@@ -168,6 +155,7 @@
             <div class="job__head">
               <div>
                 <h3 class="job__company">SIBAI</h3>
+                <span class="tag job__industry">AI Data-labeling Platform</span>
                 <span class="job__role">Graphic Designer - Freelance</span>
               </div>
               <span class="job__dates">Jun 2021 - Sep 2021</span>
@@ -181,6 +169,7 @@
             <div class="job__head">
               <div>
                 <h3 class="job__company">Nimbus9</h3>
+                <span class="tag job__industry">B2B Phone Case Brand</span>
                 <span class="job__role">Graphic Designer - Full Time</span>
               </div>
               <span class="job__dates">Feb 2018 - Apr 2021</span>

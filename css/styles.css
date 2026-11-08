@@ -1065,35 +1065,30 @@ ul[role="list"] {
   height: 28px;
 }
 
-/* Tools: a running carousel. Two copies of the list slide left forever;
-   it pauses on hover and stays still for visitors who prefer less motion. */
-.marquee {
+/* Tools: one still row of icons, centred */
+.tool-row {
   display: flex;
-  gap: var(--space-1);
-  margin-top: auto;
-  padding-top: var(--space-3);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4) 0 0;
+  list-style: none;
 }
 
-.marquee__track {
-  flex-wrap: nowrap;
-  margin-top: 0;
-  padding-top: 0;
-  animation: marquee 22s linear infinite;
+.tool-tile {
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 6.5vw, 96px);
+  aspect-ratio: 1;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
 }
 
-.marquee:hover .marquee__track { animation-play-state: paused; }
-
-@keyframes marquee {
-  to { transform: translateX(calc(-100% - var(--space-1))); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee { -webkit-mask-image: none; mask-image: none; }
-  .marquee__track { flex-wrap: wrap; animation: none; }
-  .marquee__track[aria-hidden="true"] { display: none; }
+.tool-tile img {
+  width: 46%;
+  height: 46%;
+  object-fit: contain;
 }
 
 /* Visually hidden text that screen readers still read */
@@ -1241,6 +1236,16 @@ ul[role="list"] {
 }
 
 .job__company { font-size: var(--text-lg); }
+
+/* Company name with its industry as a tag beside it; the role goes below */
+.job__head > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.job__head .job__role { flex-basis: 100%; }
 
 .job__role,
 .job__dates {
@@ -1556,6 +1561,18 @@ ul[role="list"] {
   background: var(--color-card);
 }
 
+/* About tiles (background, experience, courses): a border and a small lift on hover */
+.theme-b .job,
+.theme-b .course {
+  transition: box-shadow 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.theme-b .job:hover,
+.theme-b .course:hover {
+  box-shadow: 0 0 0 1px var(--color-line), 0 18px 40px -24px rgba(20, 20, 20, 0.25);
+  transform: translateY(-2px);
+}
+
 .theme-b .work-row { transition: box-shadow 0.2s; }
 .theme-b .work-row:hover { box-shadow: 0 0 0 1px var(--color-line); }
 
@@ -1644,4 +1661,11 @@ ul[role="list"] {
 }
 
 /* About hero: tools carousel inside the black band */
-.band.about-intro .marquee { width: min(100%, 720px); padding-top: var(--space-4); }
+/* Tool boxes on black: frosted like the quote boxes, so the dots behind
+   them blur instead of showing through */
+.band--ink .tool-tile {
+  border-color: color-mix(in srgb, var(--color-band-text) 12%, transparent);
+  background: color-mix(in srgb, var(--color-band-text) 5%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+}
