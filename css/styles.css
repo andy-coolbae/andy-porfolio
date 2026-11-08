@@ -487,11 +487,14 @@ ul[role="list"] {
   fill: currentColor;
 }
 
-/* The Behance mark is wide: draw it a little smaller so it sits centred and
-   looks the same size as the LinkedIn "in" next to it */
-.social-links a[aria-label="Behance"] svg {
-  width: 16px;
-  height: 16px;
+/* Behance: the official "Bē" mark, used as a mask so it takes the text
+   colour like the SVG icons (images/shared/icons/behance-mark.png, 3.7 KB) */
+.icon-behance {
+  width: 19px;
+  height: 12px;
+  background: currentColor;
+  -webkit-mask: url("/images/shared/icons/behance-mark.png") center / contain no-repeat;
+          mask: url("/images/shared/icons/behance-mark.png") center / contain no-repeat;
 }
 
 /* --- Mobile header: links move under the name --- */

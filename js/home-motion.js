@@ -24,7 +24,7 @@
   if (!scenes.length) return;
 
   var state = scenes.map(function (el) {
-    return { el: el, p: 0, enter: 0, tp: 0, te: 0, tl: 0 };
+    return { el: el, p: 0, enter: 0, tp: 0, te: 0 };
   });
 
   /* Once the black section reaches the header, the header turns dark too.
@@ -47,7 +47,6 @@
       s.te = clamp(1 - r.top / vh);
       var travel = r.height - vh;
       s.tp = travel > 0 ? clamp(-r.top / travel) : 0;
-      s.tl = clamp(1 - r.bottom / vh);        /* 0 -> 1 while it is pushed off screen */
     });
   }
 
@@ -62,7 +61,6 @@
       if (Math.abs(de) < 0.0005) s.enter = s.te; else moving = true;
       s.el.style.setProperty("--p", s.p.toFixed(4));
       s.el.style.setProperty("--enter", s.enter.toFixed(4));
-      s.el.style.setProperty("--leave", s.tl.toFixed(4));
     });
     raf = moving ? requestAnimationFrame(tick) : 0;
   }
@@ -133,7 +131,6 @@
     state.forEach(function (s) {
       s.el.style.removeProperty("--p");
       s.el.style.removeProperty("--enter");
-      s.el.style.removeProperty("--leave");
     });
   }
 

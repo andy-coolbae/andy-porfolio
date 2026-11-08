@@ -439,8 +439,9 @@
 }
 
 /* --- Scene 2: Selected work. Cards fly in from the corners as the scene
-   arrives, settle around the heading, then drift at different speeds. --- */
-.scenes .scene--work { height: 250vh; }
+   arrives, settle around the heading, drift at different speeds, then fade
+   up and away before the black section comes in. --- */
+.scenes .scene--work { height: 330vh; }
 
 .scenes .work-stage {
   /* one number for "how far into this scene", arriving + pinned */
@@ -448,9 +449,11 @@
   position: relative;
   height: 100%;
   padding: 0;
-  /* fades back as the black section pushes it up (--leave: 0 -> 1) */
-  opacity: calc(1 - var(--leave, 0) * 0.85);
-  transform: scale(calc(1 - var(--leave, 0) * 0.04));
+  /* At the end of the scene everything fades up and away (--out), so the
+     black section arrives on a clear page */
+  --out: clamp(0, (var(--p) - 0.7) / 0.22, 1);
+  opacity: calc(1 - var(--out));
+  transform: translateY(calc(var(--out) * -80px));
 }
 
 .scenes .work-stage__center {

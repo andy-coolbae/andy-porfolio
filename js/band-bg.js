@@ -72,7 +72,7 @@
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.round(Math.min(55, (w * h) / 16000));
+      var count = Math.round(Math.min(150, (w * h) / 8500));   /* about 150 on a laptop screen */
       dots = [];
       for (var i = 0; i < count; i++) dots.push(newDot(true));
     }
