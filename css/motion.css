@@ -33,7 +33,10 @@
 .intro__title .line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.08em;
+  /* Room for the g/p/y tails, which the mask would otherwise cut off;
+     the negative margin keeps the lines as close as before */
+  padding-bottom: 0.24em;
+  margin-bottom: -0.16em;
 }
 
 .intro__title .line > span {
