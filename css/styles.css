@@ -916,7 +916,7 @@ ul[role="list"] {
 }
 
 @media (min-width: 960px) {
-  .side-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .side-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 
