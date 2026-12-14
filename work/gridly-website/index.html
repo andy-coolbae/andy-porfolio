@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gridly Website | Andy Nguyen</title>
-  <meta name="description" content="Gridly Website: a Website / UI project by Andy Nguyen, graphic designer.">
-  <meta property="og:title" content="Gridly Website | Andy Nguyen">
-  <meta property="og:description" content="Gridly Website: a Website / UI project by Andy Nguyen, graphic designer.">
-  <meta property="og:type" content="website">
+  <title>Gridly Website Redesign and Design System | Andy Nguyen</title>
+  <meta name="description" content="How I redesigned the website of Gridly, a Swedish localization platform, and built a web design system that kept a growing SaaS product clear, consistent and on brand.">
+  <meta property="og:title" content="Gridly Website Redesign and Design System | Andy Nguyen">
+  <meta property="og:description" content="How I redesigned the website of Gridly, a Swedish localization platform, and built a web design system that kept a growing SaaS product clear, consistent and on brand.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://andyindesign.netlify.app/work/gridly-website/">
+  <meta property="og:site_name" content="Andy Nguyen, Graphic Designer">
   <meta property="og:image" content="https://andyindesign.netlify.app/images/shared/og-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Andy Nguyen, graphic designer with a UI background, next to a wall of project covers">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://andyindesign.netlify.app/work/gridly-website/">
   <link rel="icon" href="/images/shared/favicon.svg" type="image/svg+xml">
 
   <!-- Before the page paints: mark that scripts run (for fade-ups) and restore light/dark choice -->
@@ -25,8 +28,62 @@
 
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/main.js" defer></script>
+
+  <!-- Structured data for search engines (who Andy is, what this page is) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "name": "Gridly Website",
+        "headline": "Gridly Website Redesign and Design System",
+        "description": "How I redesigned the website of Gridly, a Swedish localization platform, and built a web design system that kept a growing SaaS product clear, consistent and on brand.",
+        "url": "https://andyindesign.netlify.app/work/gridly-website/",
+        "image": "https://andyindesign.netlify.app/images/gridly-website/00-cover.jpg",
+        "creator": {
+          "@type": "Person",
+          "@id": "https://andyindesign.netlify.app/#andy",
+          "name": "Andy Nguyen",
+          "url": "https://andyindesign.netlify.app/"
+        },
+        "about": "Website redesign and web design system",
+        "keywords": "web design, UI design, design system, visual identity, SaaS website, B2B marketing",
+        "sourceOrganization": {
+          "@type": "Organization",
+          "name": "Gridly"
+        },
+        "dateCreated": "2022",
+        "temporalCoverage": "2022/2026"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://andyindesign.netlify.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Work",
+            "item": "https://andyindesign.netlify.app/work/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Gridly Website",
+            "item": "https://andyindesign.netlify.app/work/gridly-website/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
-<body>
+<body class="theme-b">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===== Header ===== -->
@@ -43,7 +100,7 @@
             <li><a href="/work/" aria-current="page">Work</a></li>
             <li><a href="/about/">About</a></li>
         </ul>
-        <a class="btn btn--primary btn--small" href="mailto:thanhnha.nguyen04@gmail.com">Contact me</a>
+        <a class="btn btn--primary btn--small" href="https://www.linkedin.com/in/andy-nguyen-640746223/" target="_blank" rel="noopener">Let&#39;s connect</a>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -59,28 +116,31 @@
     <article>
       <header class="container case-header reveal">
         <a class="case-header__back" href="/work/">&larr; All work</a>
+        <p class="eyebrow case-header__eyebrow">Web design &middot; Design system</p>
         <h1>Gridly Website</h1>
+        <p class="case-header__lede">A new visual identity and web design system for Gridly, a Swedish localization platform, shaped over almost five years with marketing and development.</p>
+        <!-- Project facts. Keep the same five on every project page. -->
         <dl class="case-meta">
-            <div>
-              <dt>Tools</dt>
-              <dd>Figma, Adobe</dd>
-            </div>
-            <div>
-              <dt>Category</dt>
-              <dd>Website / UI</dd>
-            </div>
-            <div>
-              <dt>Client</dt>
-              <dd>Gridly</dd>
-            </div>
-            <div>
-              <dt>Project Role</dt>
-              <dd>Graphic Designer</dd>
-            </div>
-            <div>
-              <dt>Location Type</dt>
-              <dd>Hybrid</dd>
-            </div>
+          <div>
+            <dt>Client</dt>
+            <dd>Gridly</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd>Graphic Designer</dd>
+          </div>
+          <div>
+            <dt>Timeline</dt>
+            <dd>2022&ndash;2026</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>Figma, Adobe</dd>
+          </div>
+          <div class="case-meta__wide">
+            <dt>Collaboration</dt>
+            <dd>Head of Marketing, product marketing manager, web developer</dd>
+          </div>
         </dl>
       </header>
 
@@ -90,16 +150,39 @@
         </figure>
       </div>
 
+      <!-- Project brief: the business problem, the goal and what I delivered -->
+      <section class="container case-brief reveal" aria-label="Project brief">
+        <div class="case-brief__card">
+          <div class="case-brief__item">
+            <h2 class="case-brief__label">The challenge</h2>
+            <p>Gridly had grown from a CMS for game localization into a full platform for content, translation and automation. Its website still led with the old &ldquo;headless CMS&rdquo; message and looked dated, so it couldn&#x27;t explain the bigger product to new buyers.</p>
+          </div>
+          <div class="case-brief__item">
+            <h2 class="case-brief__label">The goal</h2>
+            <p>Give Gridly a modern, trustworthy web presence and one visual system that explains a complex product simply to game and software teams, and scales as new features launch.</p>
+          </div>
+          <div class="case-brief__item">
+            <h2 class="case-brief__label">What I delivered</h2>
+            <ul class="case-brief__list" role="list">
+              <li>New visual identity for the website</li>
+              <li>Web design system: colors, type, buttons and headers</li>
+              <li>Page and section designs, built with a developer</li>
+              <li>The new look adapted across digital assets</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <div class="container case-body">
         <section class="case-section reveal">
           <h2>A modern, cohesive web experience, evolved over the years.</h2>
-          <p>Gridly is a localization platform that replaces scattered files with a single source of truth for content and translations, used by game and software teams worldwide. I was brought in as a graphic designer in the marketing team with the first big mission: Revamp Gridly&#x27;s website with a new visual identity and adapt it across all digital assets.</p>
+          <p>Gridly is a localization platform that replaces scattered files with a single source of truth for content and translations, used by game and software teams worldwide. I was brought in as a graphic designer in the marketing team with a first big mission: revamp Gridly&#x27;s website with a new visual identity and adapt it across all digital assets.</p>
         </section>
 
         <section class="case-section reveal">
           <h2>Making a complex product feel simple</h2>
           <p>As Gridly&#x27;s product grew more complex over time, my role was to translate that direction into one cohesive system that could scale with the platform.</p>
-          <p>The challenge was doing that for a product with many capabilities, from content management, localization to automation, without losing clarity for visitors.</p>
+          <p>The hard part was doing that for a product with many capabilities, from content management and localization to automation, without losing clarity for visitors.</p>
           <figure class="media">
             <img src="/images/gridly-website/01-before-after.jpg" alt="Gridly homepage before 2021 next to the new interface" width="2268" height="957" loading="lazy" decoding="async">
           </figure>
@@ -107,14 +190,14 @@
 
         <section class="case-section reveal">
           <h2>One system behind every section</h2>
-          <p>The key was to study the styles and colors of leading websites to understand what made them feel so great and modern. From there, I tested and refined styles over the years until they became one consistent system.</p>
+          <p>I started by studying the styles and colors of leading SaaS websites to understand what made them feel modern and trustworthy. From there, I tested and refined styles over the years until they became one consistent system.</p>
           <figure class="media">
             <img src="/images/gridly-website/02-design-system-colors.jpg" alt="Design system sheet with the color palette, highlight colors and button styles" width="2268" height="753" loading="lazy" decoding="async">
           </figure>
           <figure class="media">
             <img src="/images/gridly-website/03-design-system-components.jpg" alt="Design system sheet with type styles, headers on light and dark backgrounds" width="2268" height="753" loading="lazy" decoding="async">
           </figure>
-          <p>Throughout, I worked closely with other marketing team members, whose feedback and guidance kept the system aligned with the brand&#x27;s goals &amp; messagings.</p>
+          <p>Throughout, I worked closely with the marketing team, whose feedback kept the system aligned with the brand&#x27;s goals and messaging.</p>
         </section>
 
         <section class="case-section reveal">
@@ -127,7 +210,7 @@
 
         <section class="case-section reveal">
           <h2>What was delivered and what I learned</h2>
-          <p>Gridly now has a modern, consistent web presence, plus a visual system built to grow with it. Five years working beside marketing and development taught me that good work matures through steady iteration, shaped by honest feedback.</p>
+          <p>Gridly now has a modern, consistent web presence, plus a visual system built to grow with it. Almost five years beside marketing and development taught me that good work matures through steady iteration, shaped by honest feedback.</p>
         </section>
       </div>
 
@@ -135,7 +218,7 @@
       <nav class="container case-nav" aria-label="More projects">
         <a class="case-nav__link" href="/work/vibe-coding-gridly/">
           <span class="eyebrow">&larr; Previous project</span>
-          <span class="case-nav__title">AI Vibe Coding</span>
+          <span class="case-nav__title">Motion with Claude</span>
         </a>
         <a class="case-nav__link case-nav__link--next" href="/work/digital-identity/">
           <span class="eyebrow">Next project &rarr;</span>
@@ -153,12 +236,12 @@
       <ul class="social-links" role="list">
         <li>
           <a href="https://www.behance.net/andyinspace" target="_blank" rel="noopener" aria-label="Behance">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm-.176-7.218c.465.006.92-.13 1.32-.38a1.322 1.322 0 0 0 .5-1.207 1.501 1.501 0 0 0-.154-.75 1.209 1.209 0 0 0-.415-.452 1.718 1.718 0 0 0-.598-.218 3.694 3.694 0 0 0-.712-.067H3.038v3.074h3.498Zm12.39-.153a2.169 2.169 0 0 0-1.637-.596 2.69 2.69 0 0 0-1.169.226 2.393 2.393 0 0 0-.746.565c-.18.198-.315.433-.395.69a3.006 3.006 0 0 0-.13.6h4.765a3.23 3.23 0 0 0-.688-1.485ZM15.231 5.045h5.97v1.441h-5.97V5.045Z"/></svg>
+            <span class="icon-behance" aria-hidden="true"></span>
           </a>
         </li>
         <li>
           <a href="https://www.linkedin.com/in/andy-nguyen-640746223/" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>
           </a>
         </li>
       </ul>

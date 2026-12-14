@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fast Food Delivery App: Figma UI and Prototype | Andy Nguyen</title>
+  <meta name="description" content="My Figma Basic course final project: a fast food delivery app with a user flow for ordering and checkout, a red and black style guide, full UI screens and a clickable prototype.">
+  <meta property="og:title" content="Fast Food Delivery App: Figma UI and Prototype | Andy Nguyen">
+  <meta property="og:description" content="My Figma Basic course final project: a fast food delivery app with a user flow for ordering and checkout, a red and black style guide, full UI screens and a clickable prototype.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://andyindesign.netlify.app/work/fast-food-app/">
+  <meta property="og:site_name" content="Andy Nguyen, Graphic Designer">
+  <meta property="og:image" content="https://andyindesign.netlify.app/images/shared/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Andy Nguyen, graphic designer with a UI background, next to a wall of project covers">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://andyindesign.netlify.app/work/fast-food-app/">
+  <link rel="icon" href="/images/shared/favicon.svg" type="image/svg+xml">
+
+  <!-- Before the page paints: mark that scripts run (for fade-ups) and restore light/dark choice -->
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+
+  <!-- Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@500;600&display=swap">
+
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/main.js" defer></script>
+
+  <!-- Structured data for search engines (who Andy is, what this page is) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "name": "Fast Food Delivery App",
+        "headline": "Fast Food Delivery App: Figma UI and Prototype",
+        "description": "My Figma Basic course final project: a fast food delivery app with a user flow for ordering and checkout, a red and black style guide, full UI screens and a clickable prototype.",
+        "url": "https://andyindesign.netlify.app/work/fast-food-app/",
+        "image": "https://andyindesign.netlify.app/images/fast-food-app/00-cover.jpg",
+        "creator": {
+          "@type": "Person",
+          "@id": "https://andyindesign.netlify.app/#andy",
+          "name": "Andy Nguyen",
+          "url": "https://andyindesign.netlify.app/"
+        },
+        "about": "Mobile app UI design",
+        "keywords": "mobile app UI, UI design, user flow, wireframes, style guide, prototype, food delivery app, Figma",
+        "dateCreated": "2021"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://andyindesign.netlify.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Work",
+            "item": "https://andyindesign.netlify.app/work/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Fast Food Delivery App",
+            "item": "https://andyindesign.netlify.app/work/fast-food-app/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="theme-b">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="/">
+        <span class="site-header__name">Andy Nguyen</span>
+        <span class="site-header__location">Ho Chi Minh City, Vietnam</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main">
+        <ul class="site-nav__links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/work/" aria-current="page">Work</a></li>
+            <li><a href="/about/">About</a></li>
+        </ul>
+        <a class="btn btn--primary btn--small" href="https://www.linkedin.com/in/andy-nguyen-640746223/" target="_blank" rel="noopener">Let&#39;s connect</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Page content ===== -->
+  <main id="main">
+    <!-- Project: Fast Food Delivery App (side project)
+         Images live in /images/fast-food-app/. To swap one, replace the file and keep its name. -->
+    <article>
+      <header class="container case-header reveal">
+        <a class="case-header__back" href="/work/">&larr; All work</a>
+        <p class="eyebrow case-header__eyebrow">Mobile app &middot; UI design &middot; Prototype</p>
+        <h1>Fast Food Delivery App</h1>
+        <p class="case-header__lede">My final project for the Figma Basic course: a complete interface and a clickable prototype for an imaginary food delivery app.</p>
+        <!-- Project facts. Keep the same five on every project page. -->
+        <dl class="case-meta">
+          <div>
+            <dt>Client</dt>
+            <dd>Personal project</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd>UI designer</dd>
+          </div>
+          <div>
+            <dt>Timeline</dt>
+            <dd>2021</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>Figma</dd>
+          </div>
+          <div class="case-meta__wide">
+            <dt>Collaboration</dt>
+            <dd>Solo</dd>
+          </div>
+        </dl>
+      </header>
+
+      <div class="container reveal">
+        <figure class="case-cover">
+          <img src="/images/fast-food-app/00-cover.jpg" alt="Fast Food Delivery Mobile App cover: the home screen on a phone, on yellow and red" width="1779" height="1800">
+        </figure>
+      </div>
+
+      <!-- Project brief: the problem, the goal and what I delivered -->
+      <section class="container case-brief reveal" aria-label="Project brief">
+        <div class="case-brief__card">
+          <div class="case-brief__item">
+            <h2 class="case-brief__label">The challenge</h2>
+            <p>The course asked for a complete app, not just a few nice screens: a real flow from first launch to a placed order, with a prototype people can click through.</p>
+          </div>
+          <div class="case-brief__item">
+            <h2 class="case-brief__label">The goal</h2>
+            <p>Design an interface that makes ordering fast and appetizing, and link it into a prototype that runs the whole order and checkout loop.</p>
+          </div>
+          <div class="case-brief__item">
+            <h2 class="case-brief__label">What I delivered</h2>
+            <ul class="case-brief__list" role="list">
+              <li>User flow and wireframes for ordering and checkout</li>
+              <li>Style guide: color and type</li>
+              <li>Sign-up, log-in, home, product and cart screens</li>
+              <li>Clickable Figma prototype</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="container case-body">
+        <section class="case-section reveal">
+          <h2>The user flow</h2>
+          <p>I chose one flow and designed it end to end: create an account or log in, browse the menu, open a product, add extras, and check out from the cart. Wireframes came first, so the structure was settled before any color.</p>
+          <figure class="media">
+            <img src="/images/fast-food-app/01-user-flow.jpg" alt="Wireframes linked into the sign-up, log-in, ordering and checkout flow" width="1779" height="1600" loading="lazy" decoding="async">
+          </figure>
+        </section>
+
+        <section class="case-section reveal">
+          <h2>Style guide</h2>
+          <p>Red is eye-catching and makes people hungry. Paired with pure black, it gives strong contrast. Lato keeps every title, price and label clear.</p>
+          <figure class="media">
+            <img src="/images/fast-food-app/02-style-guide.jpg" alt="Style guide: red and black colors next to a burger, and Lato type sizes" width="1779" height="1460" loading="lazy" decoding="async">
+          </figure>
+        </section>
+
+        <section class="case-section reveal">
+          <h2>The screens</h2>
+          <p>The final screens cover the whole loop: welcome, sign-up and log-in, a home feed with promos and categories, a product page with add-ons, and a cart that totals the order.</p>
+          <figure class="media">
+            <img src="/images/fast-food-app/03-screens.jpg" alt="Final app screens: sign-up, log-in, home, product with add-ons, cart and welcome" width="1779" height="2740" loading="lazy" decoding="async">
+          </figure>
+        </section>
+
+        <section class="case-section reveal">
+          <h2>Try the prototype</h2>
+          <p>Click through the order flow yourself, from the home screen to checkout.</p>
+
+          <figure class="media media--embed">
+            <iframe src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FoSct1c6fg4RraEO1iTA2WL%2FFigma-Basic%3Fpage-id%3D2%253A178%26node-id%3D12%253A17%26viewport%3D246%252C48%252C0.17%26scaling%3Dscale-down%26starting-point-node-id%3D12%253A17" title="Fast Food Delivery App prototype in Figma" loading="lazy" allowfullscreen sandbox="allow-same-origin allow-scripts allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+          </figure>
+          <p class="case-cta"><a class="btn btn--secondary" href="https://www.behance.net/gallery/129024897/Fast-Food-Delivery-Mobile-App-Final-Project" target="_blank" rel="noopener">See it on Behance <span aria-hidden="true">&#8599;</span></a></p>
+        </section>
+      </div>
+
+      <!-- Back to the work page, or on to the next side project -->
+      <nav class="container case-nav" aria-label="More projects">
+        <a class="case-nav__link" href="/work/">
+          <span class="eyebrow">&larr; Back to</span>
+          <span class="case-nav__title">All work</span>
+        </a>
+        <a class="case-nav__link case-nav__link--next" href="/work/pet-social-app/">
+          <span class="eyebrow">Next side project &rarr;</span>
+          <span class="case-nav__title">Social Pet App</span>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy">&copy; 2026 Andy Nguyen</p>
+      <a class="site-footer__email" href="mailto:thanhnha.nguyen04@gmail.com">thanhnha.nguyen04@gmail.com</a>
+      <ul class="social-links" role="list">
+        <li>
+          <a href="https://www.behance.net/andyinspace" target="_blank" rel="noopener" aria-label="Behance">
+            <span class="icon-behance" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/andy-nguyen-640746223/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

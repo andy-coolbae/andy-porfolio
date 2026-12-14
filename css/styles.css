@@ -56,6 +56,10 @@
   --radius-pill: 999px;
   --container: 1200px;
   --gutter: clamp(16px, 4vw, 40px);
+
+  /* Motion and hover: shared by every card */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);   /* every movement: quick start, soft landing */
+  --shadow-hover: 0 0 0 1px var(--color-line), 0 18px 40px -24px rgba(20, 20, 20, 0.25);
 }
 
 /* Dark theme: follows the system unless the visitor picks Light */
@@ -109,6 +113,15 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Pointing hand on everything clickable */
+a[href],
+button:not(:disabled),
+summary,
+label[for],
+[role="button"] {
+  cursor: pointer;
+}
+
 /* In-page links (like "View my work") stop below the sticky header */
 [id] {
   scroll-margin-top: 88px;
@@ -130,8 +143,6 @@ h2,
 h3,
 h4,
 .site-header__name,
-.stats__value,
-.touchpoints__name,
 .course__name,
 .case-nav__title {
   font-family: var(--font-heading);
@@ -189,14 +200,6 @@ ul[role="list"] {
   border-radius: 4px;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
 
 .skip-link {
   position: absolute;
@@ -263,6 +266,19 @@ ul[role="list"] {
 
 .link-arrow:hover {
   text-decoration: underline;
+}
+
+/* External links: diagonal arrow (drawn with a mask so it takes the text colour) */
+.link-arrow--out::after {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.35em;
+  vertical-align: -0.05em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 
@@ -342,7 +358,10 @@ ul[role="list"] {
   background: transparent;
   color: var(--color-ink);
   cursor: pointer;
+  transition: border-color 0.2s;
 }
+
+.theme-toggle:hover { border-color: var(--color-ink); }
 
 .theme-toggle svg { width: 18px; height: 18px; }
 .theme-toggle .icon-sun { display: none; }
@@ -425,7 +444,7 @@ ul[role="list"] {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2) var(--space-4);
-  padding-block: var(--space-4);
+  padding-block: var(--space-4) var(--space-12); /* extra room below so floating bars never cover the icons */
   font-size: var(--text-sm);
 }
 
@@ -450,20 +469,30 @@ ul[role="list"] {
   place-items: center;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-pill);
-  color: var(--color-ink);
-  transition: border-color 0.2s;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  transition: opacity 0.2s;
 }
 
 .social-links a:hover {
-  border-color: var(--color-ink);
+  opacity: 0.8;
 }
 
 .social-links svg {
   width: 18px;
   height: 18px;
   fill: currentColor;
+}
+
+/* Behance: the official "Bē" mark, used as a mask so it takes the text
+   colour like the SVG icons (images/shared/icons/behance-mark.png, 3.7 KB) */
+.icon-behance {
+  width: 19px;
+  height: 12px;
+  background: currentColor;
+  -webkit-mask: url("/images/shared/icons/behance-mark.png") center / contain no-repeat;
+          mask: url("/images/shared/icons/behance-mark.png") center / contain no-repeat;
 }
 
 /* --- Mobile header: links move under the name --- */
@@ -490,148 +519,9 @@ ul[role="list"] {
 /* 5. Home page
    ========================================================================== */
 
-/* --- Hero: text on the left, reserved slot on the right --- */
-
-.hero {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-6);
-  align-items: center;
-  padding-block: var(--space-8) var(--space-6);
-}
-
-.hero__title {
-  font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
-  text-wrap: wrap;
-}
-
-.hero__text {
-  margin-top: var(--space-3);
-  max-width: 46ch;
-  font-size: var(--text-lg);
-  line-height: 1.55;
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-4);
-}
-
-/* Reserved for a future interactive element. Replace the empty div in index.html.
-   Hidden on phones and tablets until it has content. */
-.hero__slot {
-  display: none;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
-  background-image:
-    linear-gradient(var(--color-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: -1px -1px;
-}
-
-@media (min-width: 960px) {
-  .hero__slot { display: block; }
-
-  .hero {
-    grid-template-columns: 7fr 5fr;
-    gap: var(--space-8);
-    min-height: min(640px, 78vh);
-  }
-}
-
-/* --- Stats row --- */
-
-.stats {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-2);
-  list-style: none;
-  padding: 0;
-}
-
-.stats__item {
-  padding: var(--space-3);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
-}
-
-.stats__value {
-  display: block;
-  font-size: var(--text-xl);
-  font-weight: 600;
-  color: var(--color-ink);
-  letter-spacing: -0.02em;
-}
-
-.stats__label {
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-@media (min-width: 640px) {
-  .stats { grid-template-columns: repeat(3, 1fr); }
-}
-
-/* --- Project cards (home) --- */
-
-.card-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-4) var(--space-3);
-  list-style: none;
-  padding: 0;
-}
-
-@media (min-width: 720px) {
-  .card-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-.project-card {
-  display: block;
-  text-decoration: none;
-}
-
-.project-card__media {
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  aspect-ratio: 4 / 3;
-}
-
-.project-card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.project-card:hover .project-card__media img {
-  transform: scale(1.03);
-}
-
-.project-card__body {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2);
-  margin-top: var(--space-2);
-}
-
-.project-card__title {
-  font-size: var(--text-lg);
-}
-
-.project-card__tag {
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
 
 /* --- One brand, all touchpoints ---
-   An inverted (ink) block. Skills are split into two groups of numbered tiles:
+   An inverted (ink) block. Skills are split into two groups:
    UI & graphic, and marketing & web. */
 
 .touchpoints {
@@ -643,32 +533,20 @@ ul[role="list"] {
   color: var(--color-feature-text);
 }
 
+/* Heading centred, the same size as "Selected work" */
 .touchpoints__intro {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
+  display: grid;
+  justify-items: center;
   gap: var(--space-2);
+  text-align: center;
 }
 
 .touchpoints h2 {
-  max-width: 12ch;
   color: var(--color-feature-text);
   font-size: var(--text-2xl);
-  letter-spacing: -0.02em;
-}
-
-.touchpoints__link {
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--color-feature-text);
-  text-decoration: none;
-  opacity: 0.8;
-}
-
-.touchpoints__link:hover {
-  opacity: 1;
-  text-decoration: underline;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .touchpoints__groups {
@@ -680,56 +558,51 @@ ul[role="list"] {
   .touchpoints__groups { grid-template-columns: repeat(2, 1fr); }
 }
 
-.touchpoints__label {
-  margin-bottom: var(--space-2);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.6;
+/* Each group is one box: a title, then a short list */
+.touchpoints__group {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: clamp(var(--space-3), 3vw, 2.75rem);
+  border: 1px solid color-mix(in srgb, var(--color-feature-text) 12%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-feature-text) 6%, var(--color-feature-bg));
+  transition: border-color 0.3s ease, background-color 0.3s ease;
 }
 
-.touchpoints__tiles {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-1);
+.touchpoints__group:hover {
+  border-color: color-mix(in srgb, var(--color-feature-text) 24%, transparent);
+}
+
+/* Group title: a small label, so the list below leads */
+.touchpoints__label {
+  font-size: var(--text-md);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: color-mix(in srgb, var(--color-feature-text) 60%, transparent);
+}
+
+.touchpoints__list {
   list-style: none;
   padding: 0;
 }
 
-.touchpoints__tile {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-3);
-  min-height: 132px;
-  padding: var(--space-2);
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--color-feature-text) 8%, var(--color-feature-bg));
-  transition: background-color 0.2s;
-}
-
-.touchpoints__tile:hover {
-  background: color-mix(in srgb, var(--color-feature-text) 14%, var(--color-feature-bg));
-}
-
-.touchpoints__num {
-  font-size: var(--text-xs);
-  font-weight: 500;
-  opacity: 0.5;
+.touchpoints__item {
+  padding-block: clamp(0.75rem, 1.2vw, 1.125rem);
+  border-top: 1px solid color-mix(in srgb, var(--color-feature-text) 12%, transparent);
 }
 
 .touchpoints__name {
-  font-size: var(--text-lg);
-  font-weight: 600;
-  line-height: 1.2;
+  display: inline-block;
+  font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.3;
   letter-spacing: -0.01em;
+  color: var(--color-feature-text);
+  transition: transform 0.4s var(--ease-out), color 0.3s ease;
 }
 
-@media (max-width: 420px) {
-  .touchpoints__tile { min-height: 112px; }
-  .touchpoints__name { font-size: var(--text-md); }
-}
+.touchpoints__item:hover .touchpoints__name { transform: translateX(6px); }
 
 /* --- Testimonials ---
    Card layout: quote mark, a short pull line in bold, the full quote,
@@ -767,7 +640,7 @@ ul[role="list"] {
 }
 
 .testimonial__pull {
-  margin-top: var(--space-3);
+  margin-top: 1.25rem;
   font-size: var(--text-xl);
   line-height: 1.2;
 }
@@ -814,16 +687,17 @@ ul[role="list"] {
   width: 36px;
   height: 36px;
   margin-left: auto;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-pill);
-  color: var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  transition: opacity 0.2s;
 }
 
-.testimonial__link:hover { border-color: var(--color-ink); }
+.testimonial__link:hover { opacity: 0.8; }
 .testimonial__link svg { width: 16px; height: 16px; fill: currentColor; }
 
 .testimonials-more {
-  margin-top: var(--space-3);
+  margin-top: 1.25rem;
 }
 
 
@@ -881,24 +755,31 @@ ul[role="list"] {
   color: var(--color-on-ink);
 }
 
-/* Project rows: image | tag, title, role | year + View */
+/* Project cards: cover on top, then tag + year, title, summary + View.
+   One column on phones, two from tablet up. */
 .work-list {
+  display: grid;
+  gap: var(--space-3);
   list-style: none;
   padding: 0;
-  border-top: 1px solid var(--color-line);
 }
+
+.work-list > li { display: flex; }   /* cards in a row share one height */
 
 .work-row {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-2) var(--space-4);
-  align-items: center;
-  padding-block: var(--space-3);
-  border-bottom: 1px solid var(--color-line);
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "media media"
+    "info  side";
+  align-items: end;
+  gap: var(--space-3) var(--space-2);
+  width: 100%;
   text-decoration: none;
 }
 
 .work-row__media {
+  grid-area: media;
   overflow: hidden;
   border-radius: var(--radius-md);
   aspect-ratio: 4 / 3;
@@ -914,25 +795,33 @@ ul[role="list"] {
 
 .work-row:hover .work-row__media img { transform: scale(1.03); }
 
+.work-row__info { grid-area: info; align-self: start; }
+
 .work-row__title {
   margin-top: var(--space-1);
   font-size: var(--text-xl);
 }
 
-.work-row__role {
+/* One line on what the project is, so the card says more than its title */
+.work-row__summary {
+  max-width: 44ch;
   margin-top: 0.25rem;
   font-size: var(--text-sm);
   color: var(--color-muted);
 }
 
 .work-row__side {
+  grid-area: side;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: end;
   justify-content: space-between;
+  align-self: stretch;
   gap: var(--space-2);
 }
 
 .work-row__year {
+  margin-top: 4px;
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-ink);
@@ -940,14 +829,94 @@ ul[role="list"] {
 }
 
 @media (min-width: 760px) {
-  .work-row { grid-template-columns: 280px 1fr auto; }
+  .work-list { grid-template-columns: repeat(2, 1fr); }
+}
 
-  .work-row__side {
-    flex-direction: column;
-    align-items: end;
-    justify-content: center;
-    gap: var(--space-2);
-  }
+/* Side projects: smaller cards, four across, with lighter type */
+.side-projects { padding-top: var(--space-8); }
+
+.side-projects__head p {
+  margin-top: var(--space-1);
+  max-width: 60ch;
+  color: var(--color-muted);
+}
+
+.side-list {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  list-style: none;
+  padding: 0;
+}
+
+.side-list > li { display: flex; }
+
+.side-card {
+  display: block;
+  width: 100%;
+  padding: var(--space-2);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+  text-decoration: none;
+}
+
+.side-card__media {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  aspect-ratio: 808 / 632;
+  background: var(--color-surface);
+}
+
+.side-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.side-card:hover .side-card__media img { transform: scale(1.03); }
+
+.side-card__title {
+  margin-top: var(--space-2);
+  font-size: var(--text-md);
+}
+
+/* External link: a small diagonal arrow after the title */
+.side-card__title::after {
+  content: " \2197";
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--color-muted);
+  transition: color 0.25s ease;
+}
+
+.side-card:hover .side-card__title::after { color: var(--color-ink); }
+
+/* A side project with its own page on this site: a plain arrow, not the
+   diagonal "opens elsewhere" one */
+.side-card--local .side-card__title::after { content: " \2192"; }
+
+/* One plain sentence on what the project is, so people and AI screeners
+   know it without opening Behance */
+.side-card__text {
+  margin-top: 0.25rem;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-body);
+}
+
+.side-card__meta {
+  margin-top: 2px;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+@media (min-width: 600px) {
+  .side-list { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 960px) {
+  .side-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 
@@ -955,15 +924,7 @@ ul[role="list"] {
    ========================================================================== */
 
 .about-intro {
-  display: grid;
-  gap: var(--space-3);
   padding-block: var(--space-8) var(--space-6);
-}
-
-.about-intro p {
-  max-width: 60ch;
-  font-size: var(--text-lg);
-  line-height: 1.55;
 }
 
 .about-grid {
@@ -983,19 +944,15 @@ ul[role="list"] {
 .panel {
   display: flex;
   flex-direction: column;
-  min-width: 0; /* lets the tools carousel scroll inside the box */
+  min-width: 0;
   padding: clamp(var(--space-3), 4vw, var(--space-4));
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
   background: var(--color-bg);
 }
 
-.panel--ink {
-  justify-content: space-between;
-  border-color: transparent;
-  background: var(--color-feature-bg);
-  color: var(--color-feature-text);
-}
+/* "How I work": the big line sits at the bottom of the box */
+.panel--how { justify-content: space-between; }
 
 .panel__label {
   margin-bottom: var(--space-2);
@@ -1004,11 +961,6 @@ ul[role="list"] {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-muted);
-}
-
-.panel--ink .panel__label {
-  color: inherit;
-  opacity: 0.6;
 }
 
 .panel__title {
@@ -1024,8 +976,7 @@ ul[role="list"] {
   letter-spacing: -0.02em;
 }
 
-.panel--ink .panel__title { color: var(--color-feature-text); }
-.panel--ink p:last-child { max-width: 36ch; opacity: 0.8; }
+.panel--how p:last-child { max-width: 36ch; }
 
 /* Icons sit in equal tiles, each drawn at the same size */
 .icon-row {
@@ -1061,35 +1012,35 @@ ul[role="list"] {
   height: 28px;
 }
 
-/* Tools: a running carousel. Two copies of the list slide left forever;
-   it pauses on hover and stays still for visitors who prefer less motion. */
-.marquee {
+/* Tools: one still row of icons, centred */
+.tool-row {
   display: flex;
-  gap: var(--space-1);
-  margin-top: auto;
-  padding-top: var(--space-3);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4) 0 0;
+  list-style: none;
 }
 
-.marquee__track {
-  flex-wrap: nowrap;
-  margin-top: 0;
-  padding-top: 0;
-  animation: marquee 22s linear infinite;
+.tool-tile {
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 5.6vw, 84px);   /* 11 tools fit one row on laptops */
+  aspect-ratio: 1;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
 }
 
-.marquee:hover .marquee__track { animation-play-state: paused; }
-
-@keyframes marquee {
-  to { transform: translateX(calc(-100% - var(--space-1))); }
+/* Phones: four a row (4, 4, 3) so no icon sits alone on the last line */
+@media (max-width: 600px) {
+  .tool-row { max-width: 20rem; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .marquee { -webkit-mask-image: none; mask-image: none; }
-  .marquee__track { flex-wrap: wrap; animation: none; }
-  .marquee__track[aria-hidden="true"] { display: none; }
+.tool-tile img {
+  width: 46%;
+  height: 46%;
+  object-fit: contain;
 }
 
 /* Visually hidden text that screen readers still read */
@@ -1102,34 +1053,30 @@ ul[role="list"] {
   white-space: nowrap;
 }
 
-/* Facts read like the stats row on Home: big value, small label */
-.fact-list {
-  display: grid;
-  margin-top: auto;
+
+/* --- Background summary and skills --- */
+
+.about-summary {
+  max-width: 62ch;
+  margin-bottom: var(--space-4);
+  font-size: clamp(var(--text-md), 0.95rem + 0.4vw, var(--text-lg));
+  line-height: 1.55;
+  color: var(--color-ink);
 }
 
-.fact-list div {
+/* Skills: plain pills, not links, so they have no hover */
+.skill-list {
   display: flex;
-  flex-direction: column-reverse;
-  gap: 4px;
-  padding-block: var(--space-2);
-  border-top: 1px solid var(--color-line);
+  flex-wrap: wrap;
+  gap: var(--space-1);
 }
 
-.fact-list div:first-child { border-top: 0; padding-top: 0; }
-.fact-list div:last-child { padding-bottom: 0; }
-
-.fact-list dt {
+.skill-list li {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-card, var(--color-surface));
   font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-.fact-list dd {
-  font-family: var(--font-heading);
-  font-size: var(--text-xl);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-weight: 500;
   color: var(--color-ink);
 }
 
@@ -1159,6 +1106,11 @@ ul[role="list"] {
 .course__meta {
   font-size: var(--text-sm);
   color: var(--color-muted);
+}
+
+/* Background facts: two short cards side by side from tablet up */
+@media (min-width: 760px) {
+  .theme-b .course-list--facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* --- Certificate pop-up (uses the native <dialog> element) --- */
@@ -1229,23 +1181,70 @@ ul[role="list"] {
   border: 1px solid var(--color-line);
 }
 
+/* Two lines:  Company · Industry ........ Dates
+                Role ...................... Location type */
 .job__head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-2);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 4px var(--space-2);
 }
 
-.job__company { font-size: var(--text-lg); }
+.job__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  font-weight: inherit;
+}
+
+.job__company {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.job__industry {
+  font-family: var(--font-sans);   /* same as the other small grey text */
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.job__industry::before {
+  content: "·";
+  margin-right: 10px;
+}
 
 .job__role,
-.job__dates {
+.job__dates,
+.job__location {
   font-size: var(--text-sm);
   color: var(--color-muted);
 }
 
+.job__role { color: var(--color-body); }
+
+.job__dates,
+.job__location { text-align: right; }
+
+/* Phones: one column. Company, industry, role, then dates · location */
+@media (max-width: 600px) {
+  .job__head {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "name name" "role role" "dates loc";
+    gap: 2px 0;
+  }
+  .job__name { grid-area: name; flex-direction: column; gap: 0; }
+  .job__industry::before { content: none; }
+  .job__role { grid-area: role; }
+  .job__dates { grid-area: dates; text-align: left; }
+  .job__location { grid-area: loc; text-align: left; }
+  .job__location::before { content: "·"; margin: 0 8px; }
+}
+
 .job p {
-  margin-top: var(--space-1);
+  margin-top: 1.25rem;
   max-width: 70ch;
 }
 
@@ -1254,39 +1253,62 @@ ul[role="list"] {
    ========================================================================== */
 
 .case-header {
-  padding-block: var(--space-4) var(--space-3);
+  padding-block: var(--space-4) var(--space-6);
 }
 
 .case-header__back {
   display: inline-block;
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
   font-size: var(--text-sm);
   color: var(--color-muted);
   text-decoration: none;
+  transition: color 0.2s ease, transform 0.35s var(--ease-out);
 }
 
-.case-header__back:hover { color: var(--color-ink); }
+.case-header__back:hover {
+  color: var(--color-ink);
+  transform: translateX(-3px);
+}
 
+/* Category above the title, then a one-line summary under it */
+.case-header__eyebrow { margin-bottom: var(--space-2); }
+
+.case-header__lede {
+  max-width: 52ch;
+  margin-top: var(--space-3);
+  font-size: clamp(var(--text-md), 0.95rem + 0.4vw, var(--text-lg));
+  line-height: 1.5;
+  color: var(--color-body);
+}
+
+/* Project facts: Client, My role, Timeline, Tools, Collaboration.
+   Phones: two columns, Collaboration across both. Desktop: one row, with
+   Collaboration taking the space that is left. */
 .case-meta {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-2) var(--space-3);
-  margin-top: var(--space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-6);
   padding-top: var(--space-3);
   border-top: 1px solid var(--color-line);
 }
 
-/* Desktop: each column is as wide as its text, with an even gap between */
-@media (min-width: 760px) {
+.case-meta__wide { grid-column: 1 / -1; }
+
+@media (min-width: 960px) {
   .case-meta {
-    grid-template-columns: repeat(5, auto);
-    justify-content: start;
-    column-gap: var(--space-8);
+    grid-template-columns: repeat(4, auto) minmax(0, 1fr);
+    column-gap: var(--space-6);
   }
+  .case-meta__wide { grid-column: auto; }
 }
 
 .case-meta dt {
+  margin-bottom: 0.25rem;
   font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--color-muted);
 }
 
@@ -1303,6 +1325,65 @@ ul[role="list"] {
 }
 
 .case-cover img { width: 100%; }
+
+/* Project brief: one card with the challenge, the goal and what I delivered,
+   so a reader gets the business story before the details */
+.case-brief { margin-top: var(--space-3); }
+
+.case-brief__card {
+  display: grid;
+  gap: var(--space-4);
+  padding: clamp(var(--space-3), 4vw, var(--space-6));
+  border-radius: var(--radius-lg);
+  background: var(--color-card, var(--color-surface));
+}
+
+@media (min-width: 960px) {
+  .case-brief__card {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+  .case-brief__item + .case-brief__item {
+    padding-left: var(--space-6);
+    border-left: 1px solid var(--color-line);
+  }
+}
+
+.case-brief__label {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.case-brief__item p,
+.case-brief__list {
+  font-size: var(--text-md);
+  color: var(--color-ink);
+}
+
+/* Deliverables: a short list with a thin tick before each line */
+.case-brief__list li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.case-brief__list li + li { margin-top: var(--space-1); }
+
+.case-brief__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.7rem;
+  height: 0.4rem;
+  border-left: 1.5px solid var(--color-muted);
+  border-bottom: 1.5px solid var(--color-muted);
+  transform: rotate(-45deg);
+}
 
 /* Case study sections
    Phone: one column. Desktop: the section title sits on the left with a
@@ -1347,6 +1428,8 @@ ul[role="list"] {
 }
 
 .case-section a { overflow-wrap: anywhere; }
+.case-section .case-cta { margin-top: var(--space-4); }
+.case-section .case-cta .btn { overflow-wrap: normal; text-decoration: none; }
 
 .case-section ul,
 .case-section ol {
@@ -1373,15 +1456,29 @@ ul[role="list"] {
   /* Everything goes in the right column by default */
   .case-section > * { grid-column: 2; }
 
-  /* The section title sits top-left */
+  /* The section title sits top-left. Its first line and the first line of
+     the text beside it share one baseline, so the two columns start level. */
   .case-section > h2 {
+    position: relative;
     grid-column: 1;
     grid-row: 1 / span 3;
-    align-self: start;
+    align-self: baseline;
     margin-top: 0;
   }
 
-  .case-section > h2 + * { margin-top: 0; }
+  .case-section > h2 + * {
+    align-self: baseline;
+    margin-top: 0;
+  }
+
+  /* The small number sits above the title, outside the line-up */
+  .case-section > h2::before {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+  }
+
+  .case-section { padding-top: var(--space-6); }
 
   /* Images and videos use the full width */
   .case-section > .media { grid-column: 1 / -1; }
@@ -1389,7 +1486,7 @@ ul[role="list"] {
 
 /* Images and videos inside a case study */
 .case-section > .media {
-  margin-top: var(--space-3);
+  margin-top: 1.25rem;
   margin-bottom: 0;
 }
 
@@ -1400,23 +1497,31 @@ ul[role="list"] {
   background: var(--color-surface);
 }
 
+/* An embedded prototype (Figma): same width and corners as the images */
+.media--embed {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.media--embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .media--embed { aspect-ratio: 3 / 4; }   /* a phone prototype needs height */
+}
+
 .media figcaption {
   margin-top: var(--space-1);
   font-size: var(--text-sm);
   color: var(--color-muted);
 }
 
-.media-grid {
-  display: grid;
-  gap: var(--space-2);
-  margin-block: var(--space-3);
-}
-
-.media-grid .media { margin: 0; }
-
-@media (min-width: 720px) {
-  .media-grid--2 { grid-template-columns: repeat(2, 1fr); }
-}
 
 /* Previous / next project at the end of a case study */
 .case-nav {
@@ -1483,8 +1588,190 @@ ul[role="list"] {
     transition: none;
   }
 
-  .project-card__media img,
-  .work-row__media img {
+  .work-row__media img,
+  .side-card__media img {
     transition: none;
   }
+}
+
+
+/* 10. Version B, site-wide
+   A very light grey page so white cards pop, plus full-width black bands.
+   Every page's <body> has class="theme-b". Remove it to go back to the
+   plain white style on that page.
+   ========================================================================== */
+
+.theme-b {
+  --color-bg: #f5f5f5;
+  --color-card: #ffffff;
+  --color-band: #141414;
+  --color-band-text: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-b {
+    --color-bg: #141414;
+    --color-card: #1e1e1e;
+    --color-band: #0a0a0a;
+    --color-band-text: #f2f2f2;
+  }
+}
+
+:root[data-theme="dark"] .theme-b {
+  --color-bg: #141414;
+  --color-card: #1e1e1e;
+  --color-band: #0a0a0a;
+  --color-band-text: #f2f2f2;
+}
+
+/* White cards with no outline: they sit on the grey instead */
+.theme-b .testimonial,
+.theme-b .testimonials li:first-child .testimonial,
+.theme-b .panel,
+.theme-b .case-section blockquote,
+.theme-b .case-nav__link {
+  border-color: transparent;
+  background: var(--color-card);
+}
+
+
+/* Work list, experience and courses: each row becomes a white card */
+.theme-b .experience,
+.theme-b .course-list {
+  display: grid;
+  gap: var(--space-1);
+  border-top: 0;
+}
+
+.theme-b .work-row,
+.theme-b .job,
+.theme-b .course {
+  padding: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+}
+
+/* Card hover, the same everywhere on light pages: a thin border, a soft
+   shadow and a small lift. About tiles, Work cards, side projects, and the
+   next/previous project cards all use it. */
+.theme-b .job,
+.theme-b .course,
+.theme-b .work-row,
+.theme-b .case-nav__link,
+.side-card {
+  transition: box-shadow 0.25s ease, transform 0.35s var(--ease-out);
+}
+
+.theme-b .job:hover,
+.theme-b .course:hover,
+.theme-b .work-row:hover,
+.theme-b .case-nav__link:hover,
+.side-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* The whole row is one link: hovering anywhere on it also fills the View
+   button, so it reads as one clickable tile */
+.work-row .btn { transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+.work-row:hover .btn--secondary,
+.work-row:focus-visible .btn--secondary {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+/* Full-width band */
+.band {
+  padding-block: clamp(var(--space-8), 8vw, var(--space-12));
+}
+
+.band--ink {
+  --color-feature-bg: var(--color-band);
+  --color-feature-text: var(--color-band-text);
+  --color-ink: var(--color-band-text);
+  --color-body: color-mix(in srgb, var(--color-band-text) 82%, transparent);
+  --color-muted: color-mix(in srgb, var(--color-band-text) 60%, transparent);
+  background: var(--color-band);
+  color: var(--color-band-text);
+}
+
+.band + .section,
+.section + .band { margin-top: var(--space-4); }
+
+/* Touchpoints inside the band: the band is the black box now */
+.touchpoints--band {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* About intro as a black band right under the header */
+/* About opens on black: the tools, centred, then the two boxes */
+.band.about-intro { padding-block: clamp(var(--space-8), 10vw, var(--space-12)) var(--space-6); }
+.about-hero {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+/* Small note under the tools row (the grid gap above is enough space) */
+.about-hero__title { font-size: var(--text-2xl); letter-spacing: -0.02em; }
+
+.about-hero__note {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.about-intro .about-grid { margin-top: var(--space-8); }
+
+/* Boxes on black: frosted glass, like the skill boxes on Home */
+.band--ink .panel {
+  border-color: color-mix(in srgb, var(--color-band-text) 12%, transparent);
+  background: color-mix(in srgb, var(--color-band-text) 6%, transparent);
+  color: var(--color-body);
+  -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+}
+.band--ink .panel__title { color: var(--color-band-text); }
+.band--ink .icon-row li { background: color-mix(in srgb, var(--color-band-text) 10%, transparent); }
+.about-grid + .section { margin-top: var(--space-4); }
+
+/* Moving "endless" background in the black band (see js/band-bg.js) */
+.band[data-band-bg] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.band[data-band-bg] > .container { position: relative; }
+
+.band-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Boxes are frosted glass: dots passing behind them get blurred */
+.band[data-band-bg] .touchpoints__group {
+  background: color-mix(in srgb, var(--color-band-text) 6%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+}
+
+.band[data-band-bg] .touchpoints__group:hover {
+  background: color-mix(in srgb, var(--color-band-text) 9%, transparent);
+}
+
+/* Tool boxes on black: frosted like the quote boxes, so the dots behind
+   them blur instead of showing through */
+.band--ink .tool-tile {
+  border-color: color-mix(in srgb, var(--color-band-text) 12%, transparent);
+  background: color-mix(in srgb, var(--color-band-text) 5%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
 }

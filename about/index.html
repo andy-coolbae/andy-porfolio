@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About | Andy Nguyen</title>
-  <meta name="description" content="About Andy Nguyen: graphic designer with 8 years of in-house experience in UI and digital visuals.">
-  <meta property="og:title" content="About | Andy Nguyen">
-  <meta property="og:description" content="About Andy Nguyen: graphic designer with 8 years of in-house experience in UI and digital visuals.">
-  <meta property="og:type" content="website">
+  <title>About | Andy Nguyen, Graphic Designer with a UI Background</title>
+  <meta name="description" content="Andy Nguyen is a graphic designer with a UI background based in Ho Chi Minh City, with 8 years of in-house experience in web design, design systems, brand visuals, campaigns and events.">
+  <meta property="og:title" content="About | Andy Nguyen, Graphic Designer with a UI Background">
+  <meta property="og:description" content="Andy Nguyen is a graphic designer with a UI background based in Ho Chi Minh City, with 8 years of in-house experience in web design, design systems, brand visuals, campaigns and events.">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://andyindesign.netlify.app/about/">
+  <meta property="og:site_name" content="Andy Nguyen, Graphic Designer">
   <meta property="og:image" content="https://andyindesign.netlify.app/images/shared/og-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Andy Nguyen, graphic designer with a UI background, next to a wall of project covers">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://andyindesign.netlify.app/about/">
   <link rel="icon" href="/images/shared/favicon.svg" type="image/svg+xml">
 
   <!-- Before the page paints: mark that scripts run (for fade-ups) and restore light/dark choice -->
@@ -25,8 +28,84 @@
 
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/main.js" defer></script>
+  <script src="/js/band-bg.js" defer></script>
+  <link rel="stylesheet" href="/css/motion.css">
+  <script src="/js/motion.js" defer></script>
+
+  <!-- Structured data for search engines (who Andy is, what this page is) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "name": "About Andy Nguyen",
+        "url": "https://andyindesign.netlify.app/about/",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://andyindesign.netlify.app/#andy",
+          "name": "Andy Nguyen",
+          "jobTitle": "Graphic Designer",
+          "description": "Graphic designer with a UI background and 8 years of in-house experience in web design, design systems, brand and campaign visuals, events and product visuals.",
+          "url": "https://andyindesign.netlify.app/",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Ho Chi Minh City",
+            "addressCountry": "VN"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Hong Bang International University"
+          },
+          "knowsAbout": [
+            "Graphic design",
+            "UI design",
+            "Web design",
+            "Design systems",
+            "Brand identity",
+            "Marketing design",
+            "Campaign design",
+            "Social media graphics",
+            "Event and booth design",
+            "Print and POSM",
+            "Packaging design",
+            "Product visuals",
+            "Illustration",
+            "Figma",
+            "Adobe Photoshop",
+            "Adobe Illustrator",
+            "Canva",
+            "HTML and CSS",
+            "AI-assisted design"
+          ],
+          "sameAs": [
+            "https://www.linkedin.com/in/andy-nguyen-640746223/",
+            "https://www.behance.net/andyinspace"
+          ]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://andyindesign.netlify.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About",
+            "item": "https://andyindesign.netlify.app/about/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
-<body>
+<body class="theme-b">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===== Header ===== -->
@@ -43,7 +122,7 @@
             <li><a href="/work/">Work</a></li>
             <li><a href="/about/" aria-current="page">About</a></li>
         </ul>
-        <a class="btn btn--primary btn--small" href="mailto:thanhnha.nguyen04@gmail.com">Contact me</a>
+        <a class="btn btn--primary btn--small" href="https://www.linkedin.com/in/andy-nguyen-640746223/" target="_blank" rel="noopener">Let&#39;s connect</a>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -54,82 +133,106 @@
 
   <!-- ===== Page content ===== -->
   <main id="main">
-    <!-- ===== Intro ===== -->
-    <section class="container about-intro reveal">
-      <p class="eyebrow">About</p>
-      <h1>Hello, I'm Andy Nguyen.</h1>
-      <p>With 8 years of in-house experience, focused on UI and digital visuals, I enjoy turning ideas into thoughtful, practical work, from company websites to campaign, social and event materials. Working closely with the marketing team, I value clear communication, open feedback, and delivering on time.</p>
-    </section>
+    <h1 class="sr-only">About Andy Nguyen, graphic designer with a UI background</h1>
+    <!-- =====================================================================
+         The page opens on black, told as one scroll scene (js/motion.js,
+         css/motion.css): the tools first, then they move up as the two boxes
+         rise in. On phones, with reduced motion or without JavaScript it is
+         a normal page.
+         ===================================================================== -->
+    <section class="scene scene--about band band--ink about-intro" data-scene data-swap="0.3" data-band-bg data-dark aria-labelledby="about-title">
+      <div class="scene__stage">
+        <div class="container about-hero">
+          <p class="eyebrow">Tools I use every day</p>
+          <h2 class="about-hero__title" id="about-title">Figma, Adobe, Canva, and more.</h2>
+          <!-- Tools: one still row. To add a tool, copy an <li>. -->
+          <ul class="tool-row" role="list">
+            <li class="tool-tile" data-spotlight title="Notion"><img src="/images/shared/icons/tool-notion-white.webp" alt="Notion" width="160" height="160" decoding="async"></li>
+            <li class="tool-tile" data-spotlight title="ChatGPT"><img src="/images/shared/icons/tool-chatgpt.webp" alt="ChatGPT" width="160" height="160" decoding="async"></li>
+            <li class="tool-tile" data-spotlight title="Claude"><img src="/images/shared/icons/tool-claude.webp" alt="Claude" width="160" height="160" decoding="async"></li>
+            <li class="tool-tile" data-spotlight title="Photoshop"><img src="/images/shared/icons/tool-photoshop.webp" alt="Photoshop" width="160" height="160" decoding="async"></li>
+            <li class="tool-tile" data-spotlight title="Illustrator"><img src="/images/shared/icons/tool-illustrator.webp" alt="Illustrator" width="160" height="160" decoding="async"></li>
+            <li class="tool-tile" data-spotlight title="Figma"><img src="/images/shared/icons/tool-figma.webp" alt="Figma" width="160" height="160" decoding="async"></li>
+            <li class="tool-tile" data-spotlight title="After Effects"><img src="/images/shared/icons/tool-after-effects.webp" alt="After Effects" width="160" height="160" decoding="async"></li>
+            <li class="tool-tile" data-spotlight title="Premiere Pro"><img src="/images/shared/icons/tool-premiere-pro.webp" alt="Premiere Pro" width="160" height="160" decoding="async"></li>
+            <li class="tool-tile" data-spotlight title="Canva"><img src="/images/shared/icons/tool-canva.webp" alt="Canva" width="160" height="160" decoding="async"></li>
+            <li class="tool-tile" data-spotlight title="Slack"><img src="/images/shared/icons/tool-slack.webp" alt="Slack" width="160" height="160" decoding="async"></li>
+            <li class="tool-tile" data-spotlight title="Google Meet"><img src="/images/shared/icons/tool-google-meet.webp" alt="Google Meet" width="160" height="160" decoding="async"></li>
+          </ul>
+          <p class="about-hero__note">Currently exploring new tools and bringing AI into my workflow.</p>
+        </div>
 
-    <!-- ===== Tools, values, outside the screen, facts ===== -->
-    <section class="container about-grid reveal" aria-label="More about me">
-      <div class="panel">
-        <p class="panel__label">Tools I use every day</p>
-        <h2 class="panel__title">Figma, Adobe, Canva, and more.</h2>
-        <p>Currently expanding to Framer.</p>
-        <!-- Running carousel. To add a tool, add it to BOTH lists (the second
-             copy makes the loop seamless and is hidden from screen readers). -->
-        <div class="marquee">
-          <ul class="icon-row marquee__track" role="list">
-            <li><img src="/images/shared/icons/tool-figma.webp" alt="Figma" width="160" height="160" loading="lazy" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-claude.webp" alt="Claude" width="160" height="160" loading="lazy" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-chatgpt.webp" alt="ChatGPT" width="160" height="160" loading="lazy" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-notion.webp" alt="Notion" width="160" height="160" loading="lazy" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-photoshop.webp" alt="Photoshop" width="160" height="160" loading="lazy" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-illustrator.webp" alt="Illustrator" width="160" height="160" loading="lazy" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-canva.webp" alt="Canva" width="160" height="160" loading="lazy" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-slack.webp" alt="Slack" width="160" height="160" loading="lazy" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-google-meet.webp" alt="Google Meet" width="160" height="160" loading="lazy" decoding="async"></li>
-          </ul>
-          <ul class="icon-row marquee__track" role="list" aria-hidden="true">
-            <li><img src="/images/shared/icons/tool-figma.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-claude.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-chatgpt.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-notion.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-photoshop.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-illustrator.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-canva.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-slack.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></li>
-            <li><img src="/images/shared/icons/tool-google-meet.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></li>
-          </ul>
+        <!-- Then: how I work, outside the screen -->
+        <div class="container about-grid" aria-label="How I work and outside the screen">
+          <div class="panel panel--how" data-spotlight style="--i: 0">
+            <p class="panel__label">How I work</p>
+            <h2 class="panel__title panel__title--big">Design with purpose</h2>
+            <p>Great design is more than looking good. It should solve real problems.</p>
+          </div>
+
+          <div class="panel" data-spotlight style="--i: 1">
+            <p class="panel__label">Outside the screen</p>
+            <h2 class="panel__title">Playing games and making aquariums.</h2>
+            <p>That&rsquo;s where you&rsquo;ll find me when I&rsquo;m not designing.</p>
+            <!-- Simple outline icons, drawn in code so they follow light and dark mode -->
+            <ul class="icon-row icon-row--line" role="list">
+              <li title="Gaming"><span class="sr-only">Gaming</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.2" r=".6" fill="currentColor"/><circle cx="17.8" cy="13.6" r=".6" fill="currentColor"/></svg></li>
+              <li title="Music"><span class="sr-only">Music</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></svg></li>
+              <li title="Aquariums"><span class="sr-only">Aquariums</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12c-2-3.5-5-5.5-8.5-5.5S7 9 6 12c1 3 3 5.5 6.5 5.5S19 15.5 21 12z"/><path d="M6 12 2.5 8.5v7z"/><circle cx="16.5" cy="11" r=".6" fill="currentColor"/></svg></li>
+              <li title="Aquascaping"><span class="sr-only">Aquascaping</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4 2.5-7 7-7 0 4.5-3 7-7 7z"/><path d="M12 15.5c0-3-2-5.5-6-5.5 0 3.5 2.5 5.5 6 5.5z"/></svg></li>
+              <li title="Painting"><span class="sr-only">Painting</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-1.8.4-6.6 4.8-9 7.6l1.4 1.4C15.2 10.6 19.6 5.8 20 4z"/><path d="M10.6 12.2c-2 0-3.4 1.4-3.4 3.3 0 1.4-.9 2.4-2.4 2.9 3.5 1.6 7.9.3 7.2-4.8z"/></svg></li>
+            </ul>
+          </div>
         </div>
       </div>
-
-      <div class="panel panel--ink">
-        <p class="panel__label">How I work</p>
-        <h2 class="panel__title panel__title--big">Design with purpose</h2>
-        <p>Great design is more than looking good. It should solve real problems.</p>
-      </div>
-
-      <div class="panel">
-        <p class="panel__label">Outside the screen</p>
-        <h2 class="panel__title">Playing games and making aquariums.</h2>
-        <p>That&rsquo;s where you&rsquo;ll find me when I&rsquo;m not designing.</p>
-        <!-- Simple outline icons, drawn in code so they follow light and dark mode -->
-        <ul class="icon-row icon-row--line" role="list">
-          <li title="Gaming"><span class="sr-only">Gaming</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.2" r=".6" fill="currentColor"/><circle cx="17.8" cy="13.6" r=".6" fill="currentColor"/></svg></li>
-          <li title="Music"><span class="sr-only">Music</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></svg></li>
-          <li title="Aquariums"><span class="sr-only">Aquariums</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12c-2-3.5-5-5.5-8.5-5.5S7 9 6 12c1 3 3 5.5 6.5 5.5S19 15.5 21 12z"/><path d="M6 12 2.5 8.5v7z"/><circle cx="16.5" cy="11" r=".6" fill="currentColor"/></svg></li>
-          <li title="Aquascaping"><span class="sr-only">Aquascaping</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4 2.5-7 7-7 0 4.5-3 7-7 7z"/><path d="M12 15.5c0-3-2-5.5-6-5.5 0 3.5 2.5 5.5 6 5.5z"/></svg></li>
-          <li title="Painting"><span class="sr-only">Painting</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-1.8.4-6.6 4.8-9 7.6l1.4 1.4C15.2 10.6 19.6 5.8 20 4z"/><path d="M10.6 12.2c-2 0-3.4 1.4-3.4 3.3 0 1.4-.9 2.4-2.4 2.9 3.5 1.6 7.9.3 7.2-4.8z"/></svg></li>
-        </ul>
-      </div>
-
-      <div class="panel">
-        <p class="panel__label">Background</p>
-        <dl class="fact-list">
-          <div>
-            <dt>Years of experience, 2018&ndash;2026</dt>
-            <dd>8 years</dd>
-          </div>
-          <div>
-            <dt>Education</dt>
-            <dd>Hong Bang International University</dd>
-          </div>
-        </dl>
-      </div>
     </section>
 
+    <!-- ===== Background (the light part of the page starts here) ===== -->
+    <section class="container section section--after-black reveal" data-light aria-labelledby="background-title">
+      <div class="section__header">
+        <h2 id="background-title">Background</h2>
+      </div>
+      <p class="about-summary">I&rsquo;m a graphic designer with a UI background, based in Ho Chi Minh City, Vietnam. Over eight years, I&rsquo;ve designed websites, design systems, campaigns, events and product visuals, most recently for almost five years at Gridly, a Swedish localization platform. I work closely with marketing and product teams to turn business goals into clear, on-brand design.</p>
+      <ul class="course-list course-list--facts" role="list">
+        <li class="course">
+          <div>
+            <p class="course__name">8 years</p>
+            <p class="course__meta">Experience, 2018&ndash;2026</p>
+          </div>
+        </li>
+        <li class="course">
+          <div>
+            <p class="course__name">Hong Bang International University</p>
+            <p class="course__meta">Education</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Skills: plain words recruiters search for. Only list what a project shows. ===== -->
+    <section class="container section reveal" aria-labelledby="skills-title">
+      <div class="section__header">
+        <h2 id="skills-title">Skills</h2>
+      </div>
+      <ul class="skill-list" role="list">
+        <li>Web and UI design</li>
+        <li>Design systems</li>
+        <li>Brand identity</li>
+        <li>Landing pages</li>
+        <li>Marketing and campaign design</li>
+        <li>Social media graphics</li>
+        <li>Illustration and mascot design</li>
+        <li>Event and booth design</li>
+        <li>Print and POSM</li>
+        <li>Merchandise</li>
+        <li>Packaging design</li>
+        <li>Product visuals and retouching</li>
+        <li>Pitch decks</li>
+        <li>Motion basics</li>
+        <li>HTML and CSS basics</li>
+        <li>AI-assisted design</li>
+      </ul>
+    </section>
     <!-- ===== Experience ===== -->
     <section class="container section" aria-labelledby="experience-title">
       <div class="section__header">
@@ -140,39 +243,36 @@
           <img class="job__logo" src="/images/shared/icons/logo-gridly.jpg" alt="Gridly logo" width="200" height="200" loading="lazy" decoding="async">
           <div>
             <div class="job__head">
-              <div>
-                <h3 class="job__company">Gridly</h3>
-                <span class="job__role">Graphic Designer - Full Time</span>
-              </div>
-              <span class="job__dates">Jan 2022 - Oct 2026</span>
+              <h3 class="job__name"><span class="job__company">Gridly</span><span class="job__industry">SaaS Localization Platform</span></h3>
+              <span class="job__dates">Jan 2022 &ndash; Oct 2026</span>
+              <span class="job__role">Graphic Designer &middot; Full-time</span>
+              <span class="job__location">Hybrid</span>
             </div>
-            <p>Leads the design and visual direction for the company website, shaping its interface and visual language. Builds out brand visuals across digital, print, and event touchpoints. Partnering with marketing to turn business needs into clear and creative design solutions.</p>
+            <p>I led design and visual direction for the company website and built its design system. I created brand visuals across digital, print and event touchpoints, and partnered with marketing to turn business needs into clear, creative design.</p>
           </div>
         </li>
         <li class="job reveal">
           <img class="job__logo" src="/images/shared/icons/logo-sibai.jpg" alt="SIBAI logo" width="200" height="200" loading="lazy" decoding="async">
           <div>
             <div class="job__head">
-              <div>
-                <h3 class="job__company">SIBAI</h3>
-                <span class="job__role">Graphic Designer - Freelance</span>
-              </div>
-              <span class="job__dates">Jun 2021 - Sep 2021</span>
+              <h3 class="job__name"><span class="job__company">SIBAI</span><span class="job__industry">AI Data-labeling Platform</span></h3>
+              <span class="job__dates">Jun 2021 &ndash; Sep 2021</span>
+              <span class="job__role">Graphic Designer &middot; Freelance</span>
+              <span class="job__location">Remote</span>
             </div>
-            <p>Redesign website interface and logo for SIBAI Vietnam, including color system, visual assets, and marketing materials like brochures and social posts.</p>
+            <p>I redesigned SIBAI Vietnam&rsquo;s website interface and logo, including the color system, visual assets and marketing materials such as brochures and social posts.</p>
           </div>
         </li>
         <li class="job reveal">
           <img class="job__logo" src="/images/shared/icons/logo-nimbus9.jpg" alt="Nimbus9 logo" width="200" height="200" loading="lazy" decoding="async">
           <div>
             <div class="job__head">
-              <div>
-                <h3 class="job__company">Nimbus9</h3>
-                <span class="job__role">Graphic Designer - Full Time</span>
-              </div>
-              <span class="job__dates">Feb 2018 - Apr 2021</span>
+              <h3 class="job__name"><span class="job__company">Nimbus9</span><span class="job__industry">B2B Phone Case Brand</span></h3>
+              <span class="job__dates">Feb 2018 &ndash; Apr 2021</span>
+              <span class="job__role">Graphic Designer &middot; Full-time</span>
+              <span class="job__location">On-site</span>
             </div>
-            <p>Worked across digital content, campaign materials, website design, product packaging, and visual assets. Collaborated with internal teams on created 3D product mockups, enhanced product imagery from 3d to 2d, and produced short-form videos.</p>
+            <p>I designed digital content, campaign materials, website visuals and product packaging. I worked with internal teams to create 3D product mockups, turned 3D renders into polished 2D product images, and produced short-form videos.</p>
           </div>
         </li>
       </ul>
@@ -219,12 +319,12 @@
       <ul class="social-links" role="list">
         <li>
           <a href="https://www.behance.net/andyinspace" target="_blank" rel="noopener" aria-label="Behance">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm-.176-7.218c.465.006.92-.13 1.32-.38a1.322 1.322 0 0 0 .5-1.207 1.501 1.501 0 0 0-.154-.75 1.209 1.209 0 0 0-.415-.452 1.718 1.718 0 0 0-.598-.218 3.694 3.694 0 0 0-.712-.067H3.038v3.074h3.498Zm12.39-.153a2.169 2.169 0 0 0-1.637-.596 2.69 2.69 0 0 0-1.169.226 2.393 2.393 0 0 0-.746.565c-.18.198-.315.433-.395.69a3.006 3.006 0 0 0-.13.6h4.765a3.23 3.23 0 0 0-.688-1.485ZM15.231 5.045h5.97v1.441h-5.97V5.045Z"/></svg>
+            <span class="icon-behance" aria-hidden="true"></span>
           </a>
         </li>
         <li>
           <a href="https://www.linkedin.com/in/andy-nguyen-640746223/" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>
           </a>
         </li>
       </ul>
