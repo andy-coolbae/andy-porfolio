@@ -43,6 +43,15 @@ Tips:
 
 ## Change text
 
+Each case study page starts the same way, so keep this order when you add a project:
+
+1. `case-header`: category line, title, a one-sentence summary, then five facts (Client, My role, Timeline, Tools, Collaboration).
+2. The cover image.
+3. `case-brief`: one card with The challenge, The goal and What I delivered.
+4. The story sections (`case-section`), each with an `h2`, and `h3` for smaller titles inside.
+
+Search engines read the `<title>`, `<meta name="description">` and the `application/ld+json` block at the top of each page. Update them when a project's focus changes, and add new pages to `sitemap.xml`.
+
 Each page is one `index.html` file. Find the sentence and edit it. The header and footer are repeated in every page, so a change there goes in every file.
 
 ## About page icons

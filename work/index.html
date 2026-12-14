@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Work | Andy Nguyen</title>
-  <meta name="description" content="All work by Andy Nguyen: websites, visual identity, events and product campaigns.">
-  <meta property="og:title" content="Work | Andy Nguyen">
-  <meta property="og:description" content="All work by Andy Nguyen: websites, visual identity, events and product campaigns.">
+  <title>Work | Andy Nguyen, Graphic Designer</title>
+  <meta name="description" content="Selected projects by Andy Nguyen: website redesign and design system, brand and campaign visuals, trade show booths and merch, landing pages and product visuals.">
+  <meta property="og:title" content="Work | Andy Nguyen, Graphic Designer">
+  <meta property="og:description" content="Selected projects by Andy Nguyen: website redesign and design system, brand and campaign visuals, trade show booths and merch, landing pages and product visuals.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://andyindesign.netlify.app/work/">
+  <meta property="og:site_name" content="Andy Nguyen, Graphic Designer">
   <meta property="og:image" content="https://andyindesign.netlify.app/images/shared/og-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Andy Nguyen, graphic designer with a UI background, next to a wall of project covers">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://andyindesign.netlify.app/work/">
   <link rel="icon" href="/images/shared/favicon.svg" type="image/svg+xml">
 
   <!-- Before the page paints: mark that scripts run (for fade-ups) and restore light/dark choice -->
@@ -25,6 +28,40 @@
 
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/main.js" defer></script>
+
+  <!-- Structured data for search engines (who Andy is, what this page is) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "All work by Andy Nguyen",
+        "url": "https://andyindesign.netlify.app/work/",
+        "author": {
+          "@id": "https://andyindesign.netlify.app/#andy"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://andyindesign.netlify.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Work",
+            "item": "https://andyindesign.netlify.app/work/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="theme-b">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -55,7 +92,10 @@
   <!-- ===== Page content ===== -->
   <main id="main">
     <section class="container page-intro page-intro--split reveal">
-      <h1>All work</h1>
+      <div>
+        <h1>All work</h1>
+        <p>Selected projects from eight years of designing for global teams: websites, design systems, campaigns, events and product visuals.</p>
+      </div>
 
       <!-- Sort: Latest is the default. The order comes from data-date on each project below. -->
       <div class="sort" role="group" aria-label="Sort projects">
@@ -75,7 +115,7 @@
             <div class="work-row__info">
               <span class="tag">AI</span>
               <h2 class="work-row__title">Motion with Claude</h2>
-              <p class="work-row__role">Graphic Designer</p>
+              <p class="work-row__summary">Rebuilding a SaaS homepage in code with Claude, with motion that explains the product.</p>
             </div>
             <div class="work-row__side">
               <span class="work-row__year">2026</span>
@@ -91,7 +131,7 @@
             <div class="work-row__info">
               <span class="tag">Website / UI</span>
               <h2 class="work-row__title">Gridly Website</h2>
-              <p class="work-row__role">Graphic Designer</p>
+              <p class="work-row__summary">Website redesign and design system for a Swedish localization platform.</p>
             </div>
             <div class="work-row__side">
               <span class="work-row__year">2022–2026</span>
@@ -107,7 +147,7 @@
             <div class="work-row__info">
               <span class="tag">Visual Design</span>
               <h2 class="work-row__title">Digital Identity</h2>
-              <p class="work-row__role">Graphic Designer</p>
+              <p class="work-row__summary">Campaign, social and mascot visuals that keep Gridly on brand in every channel.</p>
             </div>
             <div class="work-row__side">
               <span class="work-row__year">2022–2026</span>
@@ -123,7 +163,7 @@
             <div class="work-row__info">
               <span class="tag">Event / POSM</span>
               <h2 class="work-row__title">Brand Merch &amp; Event</h2>
-              <p class="work-row__role">Graphic Designer</p>
+              <p class="work-row__summary">Trade show booths, merch and print for Gamescom, LocWorld and more.</p>
             </div>
             <div class="work-row__side">
               <span class="work-row__year">2022–2026</span>
@@ -139,7 +179,7 @@
             <div class="work-row__info">
               <span class="tag">Website / UI</span>
               <h2 class="work-row__title">Freelance Landing Pages</h2>
-              <p class="work-row__role">Graphic Designer</p>
+              <p class="work-row__summary">Landing pages for a healthcare company and a data-labeling company.</p>
             </div>
             <div class="work-row__side">
               <span class="work-row__year">2020–2021</span>
@@ -155,7 +195,7 @@
             <div class="work-row__info">
               <span class="tag">Product Campaign</span>
               <h2 class="work-row__title">N9 Product Visual</h2>
-              <p class="work-row__role">Graphic Designer</p>
+              <p class="work-row__summary">Product key visuals and packaging for a US phone case brand.</p>
             </div>
             <div class="work-row__side">
               <span class="work-row__year">2018–2021</span>

@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Motion with Claude | Andy Nguyen</title>
-  <meta name="description" content="Motion with Claude: an AI project by Andy Nguyen, graphic designer.">
-  <meta property="og:title" content="Motion with Claude | Andy Nguyen">
-  <meta property="og:description" content="Motion with Claude: an AI project by Andy Nguyen, graphic designer.">
-  <meta property="og:type" content="website">
+  <title>Motion with Claude: AI-Assisted Homepage Redesign | Andy Nguyen</title>
+  <meta name="description" content="A personal project where I directed Claude to rebuild a SaaS homepage in code, add motion that explains the product, and test new layouts while keeping the brand intact.">
+  <meta property="og:title" content="Motion with Claude: AI-Assisted Homepage Redesign | Andy Nguyen">
+  <meta property="og:description" content="A personal project where I directed Claude to rebuild a SaaS homepage in code, add motion that explains the product, and test new layouts while keeping the brand intact.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://andyindesign.netlify.app/work/vibe-coding-gridly/">
+  <meta property="og:site_name" content="Andy Nguyen, Graphic Designer">
   <meta property="og:image" content="https://andyindesign.netlify.app/images/shared/og-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Andy Nguyen, graphic designer with a UI background, next to a wall of project covers">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://andyindesign.netlify.app/work/vibe-coding-gridly/">
   <link rel="icon" href="/images/shared/favicon.svg" type="image/svg+xml">
 
   <!-- Before the page paints: mark that scripts run (for fade-ups) and restore light/dark choice -->
@@ -25,6 +28,60 @@
 
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/main.js" defer></script>
+
+  <!-- Structured data for search engines (who Andy is, what this page is) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "name": "Motion with Claude",
+        "headline": "Motion with Claude: AI-Assisted Homepage Redesign",
+        "description": "A personal project where I directed Claude to rebuild a SaaS homepage in code, add motion that explains the product, and test new layouts while keeping the brand intact.",
+        "url": "https://andyindesign.netlify.app/work/vibe-coding-gridly/",
+        "image": "https://andyindesign.netlify.app/images/ai-vibe-coding/00-cover.jpg",
+        "creator": {
+          "@type": "Person",
+          "@id": "https://andyindesign.netlify.app/#andy",
+          "name": "Andy Nguyen",
+          "url": "https://andyindesign.netlify.app/"
+        },
+        "about": "AI-assisted web design and motion",
+        "keywords": "AI-assisted design, motion design, vibe coding, web design, prototyping, Claude, Figma",
+        "sourceOrganization": {
+          "@type": "Organization",
+          "name": "Personal project"
+        },
+        "dateCreated": "2026",
+        "temporalCoverage": "2026"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://andyindesign.netlify.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Work",
+            "item": "https://andyindesign.netlify.app/work/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Motion with Claude",
+            "item": "https://andyindesign.netlify.app/work/vibe-coding-gridly/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="theme-b">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -59,28 +116,31 @@
     <article>
       <header class="container case-header reveal">
         <a class="case-header__back" href="/work/">&larr; All work</a>
+        <p class="eyebrow case-header__eyebrow">AI-assisted design &middot; Motion</p>
         <h1>Motion with Claude</h1>
+        <p class="case-header__lede">A personal project: I directed Claude to rebuild a SaaS homepage in code, then used motion to show what the product does.</p>
+        <!-- Project facts. Keep the same five on every project page. -->
         <dl class="case-meta">
-            <div>
-              <dt>Tools</dt>
-              <dd>Claude, Figma</dd>
-            </div>
-            <div>
-              <dt>Category</dt>
-              <dd>AI</dd>
-            </div>
-            <div>
-              <dt>Client</dt>
-              <dd>Personal project</dd>
-            </div>
-            <div>
-              <dt>Project Role</dt>
-              <dd>Graphic Designer</dd>
-            </div>
-            <div>
-              <dt>Location Type</dt>
-              <dd>Remote</dd>
-            </div>
+          <div>
+            <dt>Client</dt>
+            <dd>Personal project</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd>Designer and art director</dd>
+          </div>
+          <div>
+            <dt>Timeline</dt>
+            <dd>2026, about 3 days</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>Claude, Figma</dd>
+          </div>
+          <div class="case-meta__wide">
+            <dt>Collaboration</dt>
+            <dd>Solo, with Claude as my coding partner</dd>
+          </div>
         </dl>
       </header>
 
@@ -90,16 +150,35 @@
         </figure>
       </div>
 
+      <!-- Project brief: the business problem, the goal and what I delivered -->
+      <section class="container case-brief reveal" aria-label="Project brief">
+        <div class="case-brief__card">
+          <div class="case-brief__item">
+            <h2 class="case-brief__label">The challenge</h2>
+            <p>Gridly&#x27;s homepage had strong parts, but it read as a stack of separate blocks, and its static images didn&#x27;t show what the product actually does. I also wanted to see how far AI coding could take a designer.</p>
+          </div>
+          <div class="case-brief__item">
+            <h2 class="case-brief__label">The goal</h2>
+            <p>Rebuild the homepage in code, add motion that explains the product, and test new layouts, all while staying true to Gridly&#x27;s copy and design system.</p>
+          </div>
+          <div class="case-brief__item">
+            <h2 class="case-brief__label">What I delivered</h2>
+            <ul class="case-brief__list" role="list">
+              <li>A working, scrollable homepage prototype</li>
+              <li>Animated product modules and mascot</li>
+              <li>Two hero versions, compared side by side</li>
+              <li>Reworked testimonials, platform and CTA sections</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <div class="container case-body">
         <section class="case-section reveal">
           <h2>Overview</h2>
           <p>I started this project for two reasons: to experiment with motion graphics using Claude, and to see how I&#x27;d improve a website I once designed.</p>
           <p>What does AI do well? It builds fast, matches my design closely, and can quickly build several versions to compare. Where does it still need a designer? Design guidelines, consistency, and noticing when the motion feels off.</p>
-          <ul>
-            <li><strong>Duration:</strong> Roughly 3 days (we only rebuilt the existing page).</li>
-            <li><strong>Tools:</strong> Figma for the source design, Claude to write the code from my prompts and feedback.</li>
-            <li><strong>Output:</strong> A working, scrollable homepage prototype with live motion.</li>
-          </ul>
+          <p>I used Figma for the source design and Claude to write the code from my prompts and feedback. The rebuild took about three days.</p>
           <figure class="media media--video">
             <video src="/images/ai-vibe-coding/01-overview-hero.mp4" poster="/images/ai-vibe-coding/01-overview-hero-poster.jpg" width="1920" height="822" muted loop playsinline preload="metadata" data-autoplay aria-label="Rebuilt Gridly homepage hero with an animated product grid"></video>
           </figure>
@@ -107,8 +186,7 @@
 
         <section class="case-section reveal">
           <h2>The goal</h2>
-          <p>Gridly is a localization platform for game and app teams. Its homepage has good parts: a friendly mascot, clear product screenshots and strong customer logos. But it reads as a stack of separate blocks. Every section has its own style, and the product images just sit there.</p>
-          <p>What I wanted to achieve:</p>
+          <p>Gridly&#x27;s homepage has good parts: a friendly mascot, clear product screenshots and strong customer logos. What I wanted to achieve:</p>
           <ol>
             <li><strong>Cohesion.</strong> A more unified color style and gradient, and images that look consistent.</li>
             <li><strong>Motion that explains.</strong> Let each image show what the product actually does.</li>
@@ -201,11 +279,11 @@
         <section class="case-section reveal">
           <h2>How I directed the work</h2>
           <p>Vibe coding moved my job from executing to directing. It felt like working with a coworker you need to supervise. A change usually came back in minutes, so I could judge it on the real page and decide the next step.</p>
-          <h4>1. Critique first, then decide</h4>
+          <h3>1. Critique first, then decide</h3>
           <blockquote><p>&quot;Does the layout make an impact, or does it need improvement?&quot;</p></blockquote>
-          <h4>2. Test versions side by side</h4>
+          <h3>2. Test versions side by side</h3>
           <p>I rarely judged a version on its own. For the hero, I had two versions built: A with the mascot and B with product UI. A switch on the live page flipped between them, so I could compare them in place before choosing B.</p>
-          <h4>3. Guard the brand</h4>
+          <h3>3. Guard the brand</h3>
           <blockquote><p>AI does make mistakes, <em>like, a lot</em>.</p></blockquote>
         </section>
 

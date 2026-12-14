@@ -58,7 +58,7 @@
   --gutter: clamp(16px, 4vw, 40px);
 
   /* Motion and hover: shared by every card */
-  --ease-out: var(--ease-out);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);   /* every movement: quick start, soft landing */
   --shadow-hover: 0 0 0 1px var(--color-line), 0 18px 40px -24px rgba(20, 20, 20, 0.25);
 }
 
@@ -755,7 +755,7 @@ ul[role="list"] {
   color: var(--color-on-ink);
 }
 
-/* Project cards: cover on top, then tag + year, title, role + View.
+/* Project cards: cover on top, then tag + year, title, summary + View.
    One column on phones, two from tablet up. */
 .work-list {
   display: grid;
@@ -802,7 +802,9 @@ ul[role="list"] {
   font-size: var(--text-xl);
 }
 
-.work-row__role {
+/* One line on what the project is, so the card says more than its title */
+.work-row__summary {
+  max-width: 44ch;
   margin-top: 0.25rem;
   font-size: var(--text-sm);
   color: var(--color-muted);
@@ -1034,6 +1036,32 @@ ul[role="list"] {
 }
 
 
+/* --- Background summary and skills --- */
+
+.about-summary {
+  max-width: 62ch;
+  margin-bottom: var(--space-4);
+  font-size: clamp(var(--text-md), 0.95rem + 0.4vw, var(--text-lg));
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+
+/* Skills: plain pills, not links, so they have no hover */
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.skill-list li {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-card, var(--color-surface));
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
 /* --- Certificates & courses --- */
 
 .course-list {
@@ -1060,6 +1088,11 @@ ul[role="list"] {
 .course__meta {
   font-size: var(--text-sm);
   color: var(--color-muted);
+}
+
+/* Background facts: two short cards side by side from tablet up */
+@media (min-width: 760px) {
+  .theme-b .course-list--facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* --- Certificate pop-up (uses the native <dialog> element) --- */
@@ -1202,39 +1235,62 @@ ul[role="list"] {
    ========================================================================== */
 
 .case-header {
-  padding-block: var(--space-4) var(--space-3);
+  padding-block: var(--space-4) var(--space-6);
 }
 
 .case-header__back {
   display: inline-block;
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
   font-size: var(--text-sm);
   color: var(--color-muted);
   text-decoration: none;
+  transition: color 0.2s ease, transform 0.35s var(--ease-out);
 }
 
-.case-header__back:hover { color: var(--color-ink); }
+.case-header__back:hover {
+  color: var(--color-ink);
+  transform: translateX(-3px);
+}
 
+/* Category above the title, then a one-line summary under it */
+.case-header__eyebrow { margin-bottom: var(--space-2); }
+
+.case-header__lede {
+  max-width: 52ch;
+  margin-top: var(--space-3);
+  font-size: clamp(var(--text-md), 0.95rem + 0.4vw, var(--text-lg));
+  line-height: 1.5;
+  color: var(--color-body);
+}
+
+/* Project facts: Client, My role, Timeline, Tools, Collaboration.
+   Phones: two columns, Collaboration across both. Desktop: one row, with
+   Collaboration taking the space that is left. */
 .case-meta {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-2) var(--space-3);
-  margin-top: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-6);
   padding-top: var(--space-3);
   border-top: 1px solid var(--color-line);
 }
 
-/* Desktop: each column is as wide as its text, with an even gap between */
-@media (min-width: 760px) {
+.case-meta__wide { grid-column: 1 / -1; }
+
+@media (min-width: 960px) {
   .case-meta {
-    grid-template-columns: repeat(5, auto);
-    justify-content: start;
-    column-gap: var(--space-8);
+    grid-template-columns: repeat(4, auto) minmax(0, 1fr);
+    column-gap: var(--space-6);
   }
+  .case-meta__wide { grid-column: auto; }
 }
 
 .case-meta dt {
+  margin-bottom: 0.25rem;
   font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--color-muted);
 }
 
@@ -1251,6 +1307,65 @@ ul[role="list"] {
 }
 
 .case-cover img { width: 100%; }
+
+/* Project brief: one card with the challenge, the goal and what I delivered,
+   so a reader gets the business story before the details */
+.case-brief { margin-top: var(--space-3); }
+
+.case-brief__card {
+  display: grid;
+  gap: var(--space-4);
+  padding: clamp(var(--space-3), 4vw, var(--space-6));
+  border-radius: var(--radius-lg);
+  background: var(--color-card, var(--color-surface));
+}
+
+@media (min-width: 960px) {
+  .case-brief__card {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+  .case-brief__item + .case-brief__item {
+    padding-left: var(--space-6);
+    border-left: 1px solid var(--color-line);
+  }
+}
+
+.case-brief__label {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.case-brief__item p,
+.case-brief__list {
+  font-size: var(--text-md);
+  color: var(--color-ink);
+}
+
+/* Deliverables: a short list with a thin tick before each line */
+.case-brief__list li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.case-brief__list li + li { margin-top: var(--space-1); }
+
+.case-brief__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.7rem;
+  height: 0.4rem;
+  border-left: 1.5px solid var(--color-muted);
+  border-bottom: 1.5px solid var(--color-muted);
+  transform: rotate(-45deg);
+}
 
 /* Case study sections
    Phone: one column. Desktop: the section title sits on the left with a
@@ -1552,6 +1667,8 @@ ul[role="list"] {
 }
 
 /* Small note under the tools row (the grid gap above is enough space) */
+.about-hero__title { font-size: var(--text-2xl); letter-spacing: -0.02em; }
+
 .about-hero__note {
   font-size: var(--text-sm);
   color: var(--color-muted);

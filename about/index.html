@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About | Andy Nguyen</title>
-  <meta name="description" content="About Andy Nguyen: graphic designer with 8 years of in-house experience in UI and digital visuals.">
-  <meta property="og:title" content="About | Andy Nguyen">
-  <meta property="og:description" content="About Andy Nguyen: graphic designer with 8 years of in-house experience in UI and digital visuals.">
-  <meta property="og:type" content="website">
+  <title>About | Andy Nguyen, Graphic Designer with a UI Background</title>
+  <meta name="description" content="Andy Nguyen is a graphic designer with a UI background based in Ho Chi Minh City, with 8 years of in-house experience in web design, design systems, brand visuals, campaigns and events.">
+  <meta property="og:title" content="About | Andy Nguyen, Graphic Designer with a UI Background">
+  <meta property="og:description" content="Andy Nguyen is a graphic designer with a UI background based in Ho Chi Minh City, with 8 years of in-house experience in web design, design systems, brand visuals, campaigns and events.">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://andyindesign.netlify.app/about/">
+  <meta property="og:site_name" content="Andy Nguyen, Graphic Designer">
   <meta property="og:image" content="https://andyindesign.netlify.app/images/shared/og-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Andy Nguyen, graphic designer with a UI background, next to a wall of project covers">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://andyindesign.netlify.app/about/">
   <link rel="icon" href="/images/shared/favicon.svg" type="image/svg+xml">
 
   <!-- Before the page paints: mark that scripts run (for fade-ups) and restore light/dark choice -->
@@ -28,6 +31,79 @@
   <script src="/js/band-bg.js" defer></script>
   <link rel="stylesheet" href="/css/motion.css">
   <script src="/js/motion.js" defer></script>
+
+  <!-- Structured data for search engines (who Andy is, what this page is) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "name": "About Andy Nguyen",
+        "url": "https://andyindesign.netlify.app/about/",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://andyindesign.netlify.app/#andy",
+          "name": "Andy Nguyen",
+          "jobTitle": "Graphic Designer",
+          "description": "Graphic designer with a UI background and 8 years of in-house experience in web design, design systems, brand and campaign visuals, events and product visuals.",
+          "url": "https://andyindesign.netlify.app/",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Ho Chi Minh City",
+            "addressCountry": "VN"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Hong Bang International University"
+          },
+          "knowsAbout": [
+            "Graphic design",
+            "UI design",
+            "Web design",
+            "Design systems",
+            "Brand identity",
+            "Marketing design",
+            "Campaign design",
+            "Social media graphics",
+            "Event and booth design",
+            "Print and POSM",
+            "Packaging design",
+            "Product visuals",
+            "Illustration",
+            "Figma",
+            "Adobe Photoshop",
+            "Adobe Illustrator",
+            "Canva",
+            "HTML and CSS",
+            "AI-assisted design"
+          ],
+          "sameAs": [
+            "https://www.linkedin.com/in/andy-nguyen-640746223/",
+            "https://www.behance.net/andyinspace"
+          ]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://andyindesign.netlify.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About",
+            "item": "https://andyindesign.netlify.app/about/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="theme-b">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -57,6 +133,7 @@
 
   <!-- ===== Page content ===== -->
   <main id="main">
+    <h1 class="sr-only">About Andy Nguyen, graphic designer with a UI background</h1>
     <!-- =====================================================================
          The page opens on black, told as one scroll scene (js/motion.js,
          css/motion.css): the tools first, then they move up as the two boxes
@@ -67,7 +144,7 @@
       <div class="scene__stage">
         <div class="container about-hero">
           <p class="eyebrow">Tools I use every day</p>
-          <h1 id="about-title">Figma, Adobe, Canva, and more.</h1>
+          <h2 class="about-hero__title" id="about-title">Figma, Adobe, Canva, and more.</h2>
           <!-- Tools: one still row. To add a tool, copy an <li>. -->
           <ul class="tool-row" role="list">
             <li class="tool-tile" data-spotlight title="Notion"><img src="/images/shared/icons/tool-notion-white.webp" alt="Notion" width="160" height="160" decoding="async"></li>
@@ -113,11 +190,12 @@
       <div class="section__header">
         <h2 id="background-title">Background</h2>
       </div>
-      <ul class="course-list" role="list">
+      <p class="about-summary">I&rsquo;m a graphic designer with a UI background, based in Ho Chi Minh City, Vietnam. Over eight years, I&rsquo;ve designed websites, design systems, campaigns, events and product visuals, most recently for almost five years at Gridly, a Swedish localization platform. I work closely with marketing and product teams to turn business goals into clear, on-brand design.</p>
+      <ul class="course-list course-list--facts" role="list">
         <li class="course">
           <div>
             <p class="course__name">8 years</p>
-            <p class="course__meta">Years of experience, 2018&ndash;2026</p>
+            <p class="course__meta">Experience, 2018&ndash;2026</p>
           </div>
         </li>
         <li class="course">
@@ -129,6 +207,30 @@
       </ul>
     </section>
 
+    <!-- ===== Skills: plain words recruiters search for. Only list what a project shows. ===== -->
+    <section class="container section reveal" aria-labelledby="skills-title">
+      <div class="section__header">
+        <h2 id="skills-title">Skills</h2>
+      </div>
+      <ul class="skill-list" role="list">
+        <li>Web and UI design</li>
+        <li>Design systems</li>
+        <li>Brand identity</li>
+        <li>Landing pages</li>
+        <li>Marketing and campaign design</li>
+        <li>Social media graphics</li>
+        <li>Illustration and mascot design</li>
+        <li>Event and booth design</li>
+        <li>Print and POSM</li>
+        <li>Merchandise</li>
+        <li>Packaging design</li>
+        <li>Product visuals and retouching</li>
+        <li>Pitch decks</li>
+        <li>Motion basics</li>
+        <li>HTML and CSS basics</li>
+        <li>AI-assisted design</li>
+      </ul>
+    </section>
     <!-- ===== Experience ===== -->
     <section class="container section" aria-labelledby="experience-title">
       <div class="section__header">
@@ -140,11 +242,11 @@
           <div>
             <div class="job__head">
               <h3 class="job__name"><span class="job__company">Gridly</span><span class="job__industry">SaaS Localization Platform</span></h3>
-              <span class="job__dates">Jan 2022 - Oct 2026</span>
-              <span class="job__role">Graphic Designer - Full Time</span>
+              <span class="job__dates">Jan 2022 &ndash; Oct 2026</span>
+              <span class="job__role">Graphic Designer &middot; Full-time</span>
               <span class="job__location">Hybrid</span>
             </div>
-            <p>Leads the design and visual direction for the company website, shaping its interface and visual language. Builds out brand visuals across digital, print, and event touchpoints. Partnering with marketing to turn business needs into clear and creative design solutions.</p>
+            <p>I led design and visual direction for the company website and built its design system. I created brand visuals across digital, print and event touchpoints, and partnered with marketing to turn business needs into clear, creative design.</p>
           </div>
         </li>
         <li class="job reveal">
@@ -152,11 +254,11 @@
           <div>
             <div class="job__head">
               <h3 class="job__name"><span class="job__company">SIBAI</span><span class="job__industry">AI Data-labeling Platform</span></h3>
-              <span class="job__dates">Jun 2021 - Sep 2021</span>
-              <span class="job__role">Graphic Designer - Freelance</span>
+              <span class="job__dates">Jun 2021 &ndash; Sep 2021</span>
+              <span class="job__role">Graphic Designer &middot; Freelance</span>
               <span class="job__location">Remote</span>
             </div>
-            <p>Redesign website interface and logo for SIBAI Vietnam, including color system, visual assets, and marketing materials like brochures and social posts.</p>
+            <p>I redesigned SIBAI Vietnam&rsquo;s website interface and logo, including the color system, visual assets and marketing materials such as brochures and social posts.</p>
           </div>
         </li>
         <li class="job reveal">
@@ -164,11 +266,11 @@
           <div>
             <div class="job__head">
               <h3 class="job__name"><span class="job__company">Nimbus9</span><span class="job__industry">B2B Phone Case Brand</span></h3>
-              <span class="job__dates">Feb 2018 - Apr 2021</span>
-              <span class="job__role">Graphic Designer - Full Time</span>
+              <span class="job__dates">Feb 2018 &ndash; Apr 2021</span>
+              <span class="job__role">Graphic Designer &middot; Full-time</span>
               <span class="job__location">On-site</span>
             </div>
-            <p>Worked across digital content, campaign materials, website design, product packaging, and visual assets. Collaborated with internal teams on created 3D product mockups, enhanced product imagery from 3d to 2d, and produced short-form videos.</p>
+            <p>I designed digital content, campaign materials, website visuals and product packaging. I worked with internal teams to create 3D product mockups, turned 3D renders into polished 2D product images, and produced short-form videos.</p>
           </div>
         </li>
       </ul>
