@@ -1012,11 +1012,16 @@ ul[role="list"] {
 .tool-tile {
   display: grid;
   place-items: center;
-  width: clamp(64px, 6.5vw, 96px);
+  width: clamp(56px, 5.6vw, 84px);   /* 11 tools fit one row on laptops */
   aspect-ratio: 1;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
   background: var(--color-card);
+}
+
+/* Phones: four a row (4, 4, 3) so no icon sits alone on the last line */
+@media (max-width: 600px) {
+  .tool-row { max-width: 20rem; }
 }
 
 .tool-tile img {
@@ -1438,15 +1443,29 @@ ul[role="list"] {
   /* Everything goes in the right column by default */
   .case-section > * { grid-column: 2; }
 
-  /* The section title sits top-left */
+  /* The section title sits top-left. Its first line and the first line of
+     the text beside it share one baseline, so the two columns start level. */
   .case-section > h2 {
+    position: relative;
     grid-column: 1;
     grid-row: 1 / span 3;
-    align-self: start;
+    align-self: baseline;
     margin-top: 0;
   }
 
-  .case-section > h2 + * { margin-top: 0; }
+  .case-section > h2 + * {
+    align-self: baseline;
+    margin-top: 0;
+  }
+
+  /* The small number sits above the title, outside the line-up */
+  .case-section > h2::before {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+  }
+
+  .case-section { padding-top: var(--space-6); }
 
   /* Images and videos use the full width */
   .case-section > .media { grid-column: 1 / -1; }
